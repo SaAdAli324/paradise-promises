@@ -1,0 +1,333 @@
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+::view-transition-old(.nav-forward) {
+  --slide-offset: -20px;
+  animation:
+    160ms ease-in both pp-fade reverse,
+    380ms var(--ease-standard) both pp-slide reverse;
+}
+
+::view-transition-new(.nav-forward) {
+  --slide-offset: 20px;
+  animation:
+    260ms ease-out 110ms both pp-fade,
+    420ms var(--ease-standard) both pp-slide;
+}
+
+::view-transition-old(.nav-back) {
+  --slide-offset: 20px;
+  animation:
+    160ms ease-in both pp-fade reverse,
+    380ms var(--ease-standard) both pp-slide reverse;
+}
+
+::view-transition-new(.nav-back) {
+  --slide-offset: -20px;
+  animation:
+    260ms ease-out 110ms both pp-fade,
+    420ms var(--ease-standard) both pp-slide;
+}
+
+/* Logical inline-start transform origin (RTL safe) */
+.pp-origin-inline-start {
+  transform-origin: left center;
+}
+
+[dir="rtl"] .pp-origin-inline-start {
+  transform-origin: right center;
+}
+
+/* Sovereign Gold route-transition progress rail (synced to 1s transition) */
+.pp-route-rail-bar {
+  background-image: linear-gradient(
+    90deg,
+    var(--brand-gold) 0%,
+    var(--brand-gold-bright) 55%,
+    var(--brand-gold) 100%
+  );
+  animation: pp-route-sweep 1000ms var(--ease-standard) both;
+}
+
+/* 1-second branded navigation curtain (runs on client route changes only; never blocks SSR LCP) */
+.pp-nav-curtain {
+  animation: pp-curtain-lifecycle 1000ms var(--ease-standard) forwards;
+}
+
+/* Synchronized architectural entrance — begins as the 1s loader curtain lifts */
+.pp-reveal {
+  animation: pp-rise 520ms var(--ease-standard) 680ms both;
+}
+
+.pp-reveal-stagger-0 {
+  animation: pp-panel-rise 560ms var(--ease-standard) 740ms both;
+}
+
+.pp-reveal-stagger-1 {
+  animation: pp-panel-rise 560ms var(--ease-standard) 830ms both;
+}
+
+.pp-reveal-stagger-2 {
+  animation: pp-panel-rise 560ms var(--ease-standard) 920ms both;
+}
+
+/* Branded dual-ring crest loader */
+.pp-loader-orbit {
+  animation: pp-spin 1.15s cubic-bezier(0.55, 0.15, 0.45, 0.85) infinite;
+}
+
+.pp-loader-orbit-reverse {
+  animation: pp-spin-reverse 2.4s linear infinite;
+}
+
+.pp-loader-shimmer {
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--brand-gold) 50%,
+    transparent 100%
+  );
+  animation: pp-shimmer 1.3s ease-in-out infinite;
+}
+
+/* Metallic gold foil crest animations (synced to 1s loader window, GPU-only) */
+.pp-seal-breathe {
+  animation:
+    pp-logo-entrance 760ms var(--ease-standard) both,
+    pp-seal-breathe 2.2s ease-in-out 760ms infinite;
+}
+
+.pp-seal-halo {
+  animation: pp-seal-halo 1000ms var(--ease-standard) infinite;
+}
+
+.pp-seal-sheen::after {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  pointer-events: none;
+  background-image: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(245, 222, 166, 0.72) 50%,
+    transparent 70%
+  );
+  transform: translateX(-140%);
+}
+
+.pp-seal-sheen-loop::after {
+  animation: pp-foil-sweep 950ms var(--ease-standard) 120ms infinite;
+}
+
+.pp-seal-sheen-hover::after {
+  transition: transform 680ms var(--ease-standard);
+}
+
+.group:hover .pp-seal-sheen-hover::after,
+.group:focus-visible .pp-seal-sheen-hover::after {
+  transform: translateX(140%);
+}
+
+@keyframes pp-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pp-slide {
+  from {
+    translate: var(--slide-offset);
+  }
+  to {
+    translate: 0;
+  }
+}
+
+@keyframes pp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pp-panel-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pp-route-sweep {
+  0% {
+    opacity: 1;
+    transform: scaleX(0);
+  }
+  70% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes pp-curtain-lifecycle {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+    pointer-events: auto;
+  }
+  66% {
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+    pointer-events: auto;
+  }
+  68% {
+    pointer-events: none;
+  }
+  99% {
+    opacity: 0;
+    transform: translateY(-14px);
+    visibility: visible;
+    pointer-events: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px);
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@keyframes pp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pp-spin-reverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes pp-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes pp-logo-entrance {
+  0% {
+    opacity: 0;
+    transform: scale(0.74) rotate(-8deg);
+  }
+  58% {
+    opacity: 1;
+    transform: scale(1.06) rotate(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes pp-seal-breathe {
+  0%,
+  100% {
+    transform: scale(0.98);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes pp-seal-halo {
+  0% {
+    opacity: 0.75;
+    transform: scale(0.88);
+  }
+  75%,
+  100% {
+    opacity: 0;
+    transform: scale(1.32);
+  }
+}
+
+@keyframes pp-foil-sweep {
+  0% {
+    transform: translateX(-140%);
+  }
+  68%,
+  100% {
+    transform: translateX(140%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+
+  .pp-reveal,
+  .pp-reveal-stagger-0,
+  .pp-reveal-stagger-1,
+  .pp-reveal-stagger-2,
+  .pp-route-rail-bar,
+  .pp-loader-orbit,
+  .pp-loader-orbit-reverse,
+  .pp-loader-shimmer,
+  .pp-seal-breathe,
+  .pp-seal-halo,
+  .pp-seal-sheen-loop::after,
+  .pp-seal-sheen-hover::after {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .pp-seal-sheen::after,
+  .pp-seal-halo,
+  .pp-route-rail-bar {
+    opacity: 0 !important;
+  }
+
+  .pp-nav-curtain {
+    display: none !important;
+  }
+}

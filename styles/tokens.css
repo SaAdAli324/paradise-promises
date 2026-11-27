@@ -1,0 +1,109 @@
+:root {
+  /* Default Palette: Saudi Emerald & Burnished Gold (Warm Alabaster Canvas) */
+  --surface-page: #faf8f3;
+  --surface-card: #ffffff;
+  --surface-subtle: #f1ede4;
+  --surface-seal: #050506;
+
+  /* Header & Footer Surfaces (harmonized with logo gold & dark seal) */
+  --header-bg: #0b3d2e;
+  --header-top-stripe: #c89b3c;
+  --header-border: rgba(200, 155, 60, 0.36);
+  --header-brand-text: #f3dc9b;
+  --header-muted: #c4d6cf;
+  --header-cta-bg: #d8a850;
+  --header-cta-hover: #e7c070;
+  --header-cta-text: #07291f;
+  --header-cta-border: #d8a850;
+  --header-outline-text: #f7f3ea;
+  --header-outline-border: rgba(231, 200, 123, 0.5);
+  --header-outline-hover-bg: rgba(231, 200, 123, 0.14);
+
+  --footer-bg: #07291f;
+  --footer-border: rgba(200, 155, 60, 0.3);
+  --footer-text: #dce6e1;
+  --footer-muted: #a8bfb6;
+  --footer-link-hover: #f0d090;
+
+  /* Primary Brand & Accent Tokens */
+  --brand-primary: #0b3d2e;
+  --brand-primary-deep: #07291f;
+  --brand-primary-hover: #0f4f3c;
+  --brand-primary-tint: #e8f2ee;
+
+  --brand-gold: #d8a850;
+  --brand-gold-bright: #f0d090;
+  --brand-gold-hover: #c5953c;
+  --brand-gold-text: #856117;
+  --brand-gold-tint: #f8f2e4;
+
+  /* Accessible Ink Scales */
+  --text-primary: #10201b;
+  --text-secondary: #41524c;
+  --text-muted: #5d6d67;
+  --text-on-primary: #ffffff;
+  --text-on-primary-secondary: #dce6e2;
+  --text-on-primary-muted: #b8cac3;
+
+  /* Borders & Hairlines */
+  --border-subtle: #e3ddd0;
+  --border-strong: #c7bfb0;
+  --border-primary-subtle: rgba(11, 61, 46, 0.18);
+  --border-gold-ring: rgba(216, 168, 80, 0.72);
+  --border-gold-soft: rgba(200, 155, 60, 0.34);
+  --border-white-soft: rgba(255, 255, 255, 0.48);
+
+  /* Photographic Editorial Scrims */
+  --scrim-panel-rest: linear-gradient(
+    180deg,
+    rgba(7, 41, 31, 0.34) 0%,
+    rgba(7, 41, 31, 0.08) 34%,
+    rgba(7, 41, 31, 0.72) 66%,
+    rgba(7, 41, 31, 0.96) 100%
+  );
+  --scrim-panel-hover: linear-gradient(
+    180deg,
+    rgba(7, 41, 31, 0.24) 0%,
+    rgba(7, 41, 31, 0.05) 36%,
+    rgba(7, 41, 31, 0.65) 66%,
+    rgba(7, 41, 31, 0.94) 100%
+  );
+
+  /* Semantic Statuses */
+  --status-active-bg: #e7f4ee;
+  --status-active-text: #0b4a36;
+  --status-dev-bg: #f6f1e4;
+  --status-dev-text: #825f16;
+
+  /* Focus Rings */
+  --focus-ring-light: #0b3d2e;
+  --focus-ring-dark: #f0d090;
+
+  /* Radii */
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-pill: 9999px;
+
+  /* Elevation */
+  --shadow-card: 0 1px 3px rgba(11, 61, 46, 0.06), 0 12px 30px -14px rgba(11, 61, 46, 0.14);
+  --shadow-panel: 0 12px 32px -14px rgba(10, 18, 15, 0.32);
+  --shadow-panel-hover: 0 22px 48px -16px rgba(7, 25, 20, 0.45);
+  --shadow-seal: 0 4px 14px rgba(0, 0, 0, 0.34);
+
+  /* Motion */
+  --duration-fast: 160ms;
+  --duration-base: 280ms;
+  --duration-slow: 500ms;
+  --duration-accordion: 680ms;
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-silky: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Z-index layers */
+  --z-header: 40;
+  --z-preview: 50;
+  --z-curtain: 52;
+  --z-progress: 55;
+  --z-skip-link: 60;
+}

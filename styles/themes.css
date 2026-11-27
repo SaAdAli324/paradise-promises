@@ -1,0 +1,350 @@
+/* Vertical hooks (ready for per-department overrides later) */
+[data-vertical="gateway"],
+[data-vertical="formation"],
+[data-vertical="travel"],
+[data-vertical="third"] {
+  --vertical-accent: var(--brand-primary);
+  --vertical-gold: var(--brand-gold);
+}
+
+/* 1. Royal Saudi Emerald & Burnished Gold (Default) */
+html[data-palette="royal-emerald"] {
+  --surface-page: #faf8f3;
+  --surface-card: #ffffff;
+  --surface-subtle: #f1ede4;
+  --header-bg: #0b3d2e;
+  --header-top-stripe: #c89b3c;
+  --header-border: rgba(200, 155, 60, 0.38);
+  --header-brand-text: #f3dc9b;
+  --header-muted: #c4d6cf;
+  --header-cta-bg: #d8a850;
+  --header-cta-hover: #e7c070;
+  --header-cta-text: #07291f;
+  --header-cta-border: #d8a850;
+  --header-outline-text: #f7f3ea;
+  --header-outline-border: rgba(231, 200, 123, 0.5);
+  --header-outline-hover-bg: rgba(231, 200, 123, 0.14);
+  --footer-bg: #07291f;
+  --footer-border: rgba(200, 155, 60, 0.32);
+  --footer-text: #dce6e1;
+  --footer-muted: #a8bfb6;
+  --footer-link-hover: #f0d090;
+  --brand-primary: #0b3d2e;
+  --brand-primary-deep: #07291f;
+  --brand-primary-hover: #0f4f3c;
+  --brand-primary-tint: #e8f2ee;
+  --text-primary: #10201b;
+  --text-secondary: #41524c;
+  --text-muted: #5d6d67;
+  --border-subtle: #e3ddd0;
+  --border-strong: #c7bfb0;
+  --scrim-panel-rest: linear-gradient(
+    180deg,
+    rgba(7, 41, 31, 0.34) 0%,
+    rgba(7, 41, 31, 0.08) 34%,
+    rgba(7, 41, 31, 0.72) 66%,
+    rgba(7, 41, 31, 0.96) 100%
+  );
+  --scrim-panel-hover: linear-gradient(
+    180deg,
+    rgba(7, 41, 31, 0.24) 0%,
+    rgba(7, 41, 31, 0.05) 36%,
+    rgba(7, 41, 31, 0.65) 66%,
+    rgba(7, 41, 31, 0.94) 100%
+  );
+}
+
+/* 2. Obsidian Crest & Warm Ivory (Exact Black-and-Gold Logo Match) */
+html[data-palette="obsidian-ivory"] {
+  --surface-page: #faf7f0;
+  --surface-card: #ffffff;
+  --surface-subtle: #f2ece0;
+  --header-bg: #11100e;
+  --header-top-stripe: #d8a850;
+  --header-border: rgba(216, 168, 80, 0.36);
+  --header-brand-text: #f0d090;
+  --header-muted: #c4bcae;
+  --header-cta-bg: #d8a850;
+  --header-cta-hover: #e7c070;
+  --header-cta-text: #11100e;
+  --header-cta-border: #d8a850;
+  --header-outline-text: #f7f3ea;
+  --header-outline-border: rgba(240, 208, 144, 0.48);
+  --header-outline-hover-bg: rgba(216, 168, 80, 0.14);
+  --footer-bg: #11100e;
+  --footer-border: rgba(216, 168, 80, 0.32);
+  --footer-text: #e6dfd2;
+  --footer-muted: #b0a798;
+  --footer-link-hover: #f0d090;
+  --brand-primary: #1a1814;
+  --brand-primary-deep: #11100e;
+  --brand-primary-hover: #2c2821;
+  --brand-primary-tint: #f3ede0;
+  --text-primary: #181612;
+  --text-secondary: #4e4940;
+  --text-muted: #6c655a;
+  --border-subtle: #e5dfd2;
+  --border-strong: #cbc2b2;
+  --focus-ring-light: #856117;
+  --scrim-panel-rest: linear-gradient(
+    180deg,
+    rgba(17, 16, 14, 0.36) 0%,
+    rgba(17, 16, 14, 0.08) 34%,
+    rgba(17, 16, 14, 0.74) 66%,
+    rgba(17, 16, 14, 0.96) 100%
+  );
+  --scrim-panel-hover: linear-gradient(
+    180deg,
+    rgba(17, 16, 14, 0.24) 0%,
+    rgba(17, 16, 14, 0.05) 36%,
+    rgba(17, 16, 14, 0.66) 66%,
+    rgba(17, 16, 14, 0.94) 100%
+  );
+}
+
+/* 3. Sovereign Midnight Navy & Gold (International Advisory) */
+html[data-palette="sovereign-navy"] {
+  --surface-page: #f8f9fb;
+  --surface-card: #ffffff;
+  --surface-subtle: #eef1f6;
+  --header-bg: #0d1b2a;
+  --header-top-stripe: #d8a850;
+  --header-border: rgba(216, 168, 80, 0.36);
+  --header-brand-text: #f0d090;
+  --header-muted: #b9c5d4;
+  --header-cta-bg: #d8a850;
+  --header-cta-hover: #e7c070;
+  --header-cta-text: #0d1b2a;
+  --header-cta-border: #d8a850;
+  --header-outline-text: #f5f7fa;
+  --header-outline-border: rgba(240, 208, 144, 0.48);
+  --header-outline-hover-bg: rgba(216, 168, 80, 0.14);
+  --footer-bg: #09131e;
+  --footer-border: rgba(216, 168, 80, 0.3);
+  --footer-text: #dce3ec;
+  --footer-muted: #9eb0c4;
+  --footer-link-hover: #f0d090;
+  --brand-primary: #0d1b2a;
+  --brand-primary-deep: #09131e;
+  --brand-primary-hover: #172b42;
+  --brand-primary-tint: #ebf0f6;
+  --text-primary: #0f1b28;
+  --text-secondary: #435163;
+  --text-muted: #607085;
+  --border-subtle: #dfe4ec;
+  --border-strong: #c2ccd9;
+  --focus-ring-light: #0d1b2a;
+  --scrim-panel-rest: linear-gradient(
+    180deg,
+    rgba(9, 19, 30, 0.36) 0%,
+    rgba(9, 19, 30, 0.08) 34%,
+    rgba(9, 19, 30, 0.74) 66%,
+    rgba(9, 19, 30, 0.96) 100%
+  );
+  --scrim-panel-hover: linear-gradient(
+    180deg,
+    rgba(9, 19, 30, 0.24) 0%,
+    rgba(9, 19, 30, 0.05) 36%,
+    rgba(9, 19, 30, 0.66) 66%,
+    rgba(9, 19, 30, 0.94) 100%
+  );
+}
+
+/* 4. Riyadh Warm Limestone & Espresso (Sunlit Architectural Luxury) */
+html[data-palette="warm-limestone"] {
+  --surface-page: #fbf9f4;
+  --surface-card: #ffffff;
+  --surface-subtle: #f2ece0;
+  --header-bg: #efe8d8;
+  --header-top-stripe: #1e1914;
+  --header-border: rgba(133, 97, 23, 0.28);
+  --header-brand-text: #1e1914;
+  --header-muted: #5c5346;
+  --header-cta-bg: #1e1914;
+  --header-cta-hover: #352c23;
+  --header-cta-text: #f8f2e4;
+  --header-cta-border: #1e1914;
+  --header-outline-text: #1e1914;
+  --header-outline-border: rgba(30, 25, 20, 0.35);
+  --header-outline-hover-bg: rgba(30, 25, 20, 0.07);
+  --footer-bg: #efe8d8;
+  --footer-border: rgba(133, 97, 23, 0.28);
+  --footer-text: #2a241d;
+  --footer-muted: #5c5346;
+  --footer-link-hover: #856117;
+  --brand-primary: #1e1914;
+  --brand-primary-deep: #15110d;
+  --brand-primary-hover: #352c23;
+  --brand-primary-tint: #f2ece0;
+  --text-primary: #1e1914;
+  --text-secondary: #524a3f;
+  --text-muted: #6e6456;
+  --border-subtle: #e3dac8;
+  --border-strong: #c8bca6;
+  --focus-ring-light: #856117;
+  --scrim-panel-rest: linear-gradient(
+    180deg,
+    rgba(24, 19, 14, 0.34) 0%,
+    rgba(24, 19, 14, 0.08) 34%,
+    rgba(24, 19, 14, 0.72) 66%,
+    rgba(24, 19, 14, 0.96) 100%
+  );
+  --scrim-panel-hover: linear-gradient(
+    180deg,
+    rgba(24, 19, 14, 0.24) 0%,
+    rgba(24, 19, 14, 0.05) 36%,
+    rgba(24, 19, 14, 0.65) 66%,
+    rgba(24, 19, 14, 0.94) 100%
+  );
+}
+
+/* 5. Champagne Linen & Imperial Pine (Light Editorial + Saudi Green) */
+html[data-palette="champagne-pine"] {
+  --surface-page: #ffffff;
+  --surface-card: #ffffff;
+  --surface-subtle: #f5f2ea;
+  --header-bg: #f4eee1;
+  --header-top-stripe: #0b3d2e;
+  --header-border: rgba(200, 155, 60, 0.36);
+  --header-brand-text: #0b3d2e;
+  --header-muted: #53605a;
+  --header-cta-bg: #0b3d2e;
+  --header-cta-hover: #0f4f3c;
+  --header-cta-text: #ffffff;
+  --header-cta-border: #0b3d2e;
+  --header-outline-text: #0b3d2e;
+  --header-outline-border: rgba(11, 61, 46, 0.35);
+  --header-outline-hover-bg: rgba(11, 61, 46, 0.07);
+  --footer-bg: #f4eee1;
+  --footer-border: rgba(200, 155, 60, 0.36);
+  --footer-text: #10201b;
+  --footer-muted: #53605a;
+  --footer-link-hover: #0b3d2e;
+  --brand-primary: #0b3d2e;
+  --brand-primary-deep: #07291f;
+  --brand-primary-hover: #0f4f3c;
+  --brand-primary-tint: #e8f2ee;
+  --text-primary: #10201b;
+  --text-secondary: #41524c;
+  --text-muted: #5d6d67;
+  --border-subtle: #e5dfd0;
+  --border-strong: #c8c0af;
+  --focus-ring-light: #0b3d2e;
+  --scrim-panel-rest: linear-gradient(
+    180deg,
+    rgba(7, 41, 31, 0.32) 0%,
+    rgba(7, 41, 31, 0.08) 34%,
+    rgba(7, 41, 31, 0.72) 66%,
+    rgba(7, 41, 31, 0.96) 100%
+  );
+  --scrim-panel-hover: linear-gradient(
+    180deg,
+    rgba(7, 41, 31, 0.22) 0%,
+    rgba(7, 41, 31, 0.05) 36%,
+    rgba(7, 41, 31, 0.64) 66%,
+    rgba(7, 41, 31, 0.94) 100%
+  );
+}
+
+/* Preview bar swatch tokens (keeps components token-only) */
+.pp-swatch-obsidian-header { background-color: #11100e; }
+.pp-swatch-obsidian-accent { background-color: #d8a850; }
+.pp-swatch-obsidian-canvas { background-color: #faf7f0; }
+
+.pp-swatch-emerald-header { background-color: #0b3d2e; }
+.pp-swatch-emerald-accent { background-color: #d8a850; }
+.pp-swatch-emerald-canvas { background-color: #faf8f3; }
+
+.pp-swatch-navy-header { background-color: #0d1b2a; }
+.pp-swatch-navy-accent { background-color: #d8a850; }
+.pp-swatch-navy-canvas { background-color: #f8f9fb; }
+
+.pp-swatch-limestone-header { background-color: #efe8d8; }
+.pp-swatch-limestone-accent { background-color: #1e1914; }
+.pp-swatch-limestone-canvas { background-color: #fbf9f4; }
+
+.pp-swatch-champagne-header { background-color: #f4eee1; }
+.pp-swatch-champagne-accent { background-color: #0b3d2e; }
+.pp-swatch-champagne-canvas { background-color: #ffffff; }
+
+/* Live font pairing preview tokens */
+html[data-font="editorial-heritage"] {
+  --font-display: var(--font-playfair);
+  --font-body: var(--font-jakarta);
+}
+
+html[data-font="royal-monument"] {
+  --font-display: var(--font-cinzel);
+  --font-body: var(--font-manrope);
+}
+
+html[data-font="modern-consulting"] {
+  --font-display: var(--font-dm-serif);
+  --font-body: var(--font-inter);
+}
+
+html[data-font="minimal-executive"] {
+  --font-display: var(--font-outfit);
+  --font-body: var(--font-jakarta);
+}
+
+/* Gateway & page background tone overrides */
+html[data-gateway-bg="pure-white"] {
+  --surface-page: #ffffff;
+}
+
+html[data-gateway-bg="warm-ivory"] {
+  --surface-page: #f5f0e6;
+}
+
+html[data-gateway-bg="riyadh-sand"] {
+  --surface-page: #ede5d4;
+}
+
+html[data-gateway-bg="sky-sand"],
+html[data-gateway-bg="custom-horizon"] {
+  --surface-page: #f5f0e6;
+}
+
+.pp-gateway-horizon,
+.pp-gateway-custom-horizon {
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-standard);
+}
+
+html[data-gateway-bg="sky-sand"] .pp-gateway-horizon {
+  opacity: 1;
+}
+
+html[data-gateway-bg="custom-horizon"] .pp-gateway-custom-horizon {
+  opacity: 1;
+}
+
+.pp-horizon-veil {
+  background-image: linear-gradient(
+    180deg,
+    rgba(252, 250, 245, 0.45) 0%,
+    rgba(252, 250, 245, 0.08) 45%,
+    rgba(240, 226, 200, 0.06) 100%
+  );
+}
+
+.pp-custom-horizon-veil {
+  background-image: linear-gradient(
+    180deg,
+    rgba(252, 250, 245, 0.84) 0%,
+    rgba(252, 250, 245, 0.52) 22%,
+    rgba(252, 250, 245, 0.08) 46%,
+    rgba(240, 226, 200, 0.04) 100%
+  );
+}
+
+.pp-bg-swatch-custom-horizon {
+  background: linear-gradient(135deg, #4b5d3b 0%, #c6dff0 45%, #d6b272 100%);
+}
+.pp-bg-swatch-sky-sand {
+  background: linear-gradient(180deg, #dce9ef 0%, #f6efe2 66%, #d5bd95 100%);
+}
+.pp-bg-swatch-warm-ivory { background-color: #f5f0e6; }
+.pp-bg-swatch-pure-white { background-color: #ffffff; }
+.pp-bg-swatch-riyadh-sand { background-color: #ede5d4; }

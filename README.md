@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Paradise Promises
 
-## Getting Started
+Multi-department Next.js platform for **Paradise Promises**, governing **Paradise Formations**, **Paradise Promises Travels and Tours**, and **Shirka Daman Almaladh**. All engineering, design, copy, SEO, accessibility, and security rules are defined in [`AGENTS.md`](./AGENTS.md).
 
-First, run the development server:
+## Tech Stack
+
+- **Next.js**: `16.4.6` (App Router, Turbopack, View Transitions)
+- **React**: `19.3.0`
+- **TypeScript**: `^5` (`strict: true`)
+- **Tailwind CSS**: `4.3.3` (`@tailwindcss/turbopack`)
+- **ESLint**: `^9` (`eslint-config-next`)
+
+## Running Locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Available Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run dev` — Start the development server
+- `npm run build` — Build for production
+- `npm run start` — Start the production server
+- `npm run lint` — Run ESLint
+- `npx tsc --noEmit` — Run TypeScript typechecking
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+- `app/(gateway)/` — Root department gateway (`/`)
+- `app/(formation)/formation/` — **Paradise Formations** portal (`/formation`)
+- `app/(travel)/travel/` — **Paradise Promises Travels and Tours** (`/travel`)
+- `app/(third)/shirka-daman-almaladh/` — **Shirka Daman Almaladh** (`/shirka-daman-almaladh`)
+- `components/` — Split into `ui/`, `layout/` (per vertical + shared), and `sections/` (per vertical + shared)
+- `content/` — Typed content and data-access functions per vertical
+- `config/` — Central site and department configuration
+- `styles/` — Design tokens (`tokens.css`), per-vertical themes (`themes.css`), and View Transitions (`transitions.css`)
+- `lib/` — SEO and metadata helpers
+- `types/` — Shared TypeScript interfaces
+- `public/` — Static logo assets organized by department folder
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deployment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Targets a Node.js host or Vercel (`output: "standalone"` to be configured in `next.config.ts` when preparing deployment).
