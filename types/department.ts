@@ -45,15 +45,6 @@ export interface DepartmentHeaderContent {
   statusLabel: string;
 }
 
-export interface FormationHomeContent {
-  eyebrow: string;
-  heading: string;
-  summary: string;
-  scopeNote: string;
-  backLabel: string;
-  backHref: string;
-}
-
 export interface UnderDevelopmentContent {
   eyebrow: string;
   heading: string;

@@ -12,6 +12,18 @@ export interface BreadcrumbItem {
   path: string;
 }
 
+export interface ServiceJsonLdInput {
+  name: string;
+  description: string;
+  areaServed: string;
+  path: string;
+}
+
+export interface FaqJsonLdItem {
+  question: string;
+  answer: string;
+}
+
 export function buildPageMetadata({
   title,
   description,
@@ -56,6 +68,37 @@ export function buildBreadcrumbJsonLd(items: readonly BreadcrumbItem[]) {
       position: index + 1,
       name: item.name,
       ...(baseUrl ? { item: `${baseUrl}${item.path}` } : {}),
+    })),
+  };
+}
+
+export function buildServiceJsonLd(input: ServiceJsonLdInput) {
+  const baseUrl = siteConfig.canonicalBaseUrl ?? "";
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: input.name,
+    description: input.description,
+    areaServed: input.areaServed,
+    provider: {
+      "@type": "Organization",
+      name: siteConfig.brandName,
+    },
+    ...(baseUrl ? { url: `${baseUrl}${input.path}` } : {}),
+  };
+}
+
+export function buildFaqJsonLd(items: readonly FaqJsonLdItem[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
     })),
   };
 }
