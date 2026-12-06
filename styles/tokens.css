@@ -2,7 +2,7 @@
   /* Default Palette: Saudi Emerald & Burnished Gold (Warm Alabaster Canvas) */
   --surface-page: #faf8f3;
   --surface-card: #ffffff;
-  --surface-subtle: #f1ede4;
+  --surface-subtle: #ece5d6;
   --surface-seal: #050506;
 
   /* Header & Footer Surfaces (harmonized with logo gold & dark seal) */
@@ -34,7 +34,7 @@
   --brand-gold: #d8a850;
   --brand-gold-bright: #f0d090;
   --brand-gold-hover: #c5953c;
-  --brand-gold-text: #856117;
+  --brand-gold-text: #7a5712;
   --brand-gold-tint: #f8f2e4;
 
   /* Accessible Ink Scales */

@@ -1,6 +1,8 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { FormationMobileDrawer } from "@/components/layout/formation/formation-mobile-drawer";
 import { FormationNavDropdown } from "@/components/layout/formation/formation-nav-dropdown";
+import { FormationNavLink } from "@/components/layout/formation/formation-nav-link";
 import { ActionLink } from "@/components/ui/action-link";
 import { DepartmentSeal } from "@/components/ui/department-seal";
 import { getDepartmentById } from "@/config/departments";
@@ -10,6 +12,24 @@ export function FormationHeader() {
   const department = getDepartmentById("formation");
   const nav = getFormationNavigationData();
   const [homeLink, aboutLink, ...remainingLinks] = nav.primaryLinks;
+
+  function renderNavLink(item: (typeof nav.primaryLinks)[number]) {
+    const fallback = (
+      <Link
+        href={item.href}
+        prefetch={false}
+        className="border-b-2 border-transparent px-2 py-1.5 text-[13px] font-semibold whitespace-nowrap text-header-outline-text"
+      >
+        {item.label}
+      </Link>
+    );
+
+    return (
+      <Suspense key={item.href} fallback={fallback}>
+        <FormationNavLink href={item.href} label={item.label} />
+      </Suspense>
+    );
+  }
 
   return (
     <header
@@ -28,47 +48,22 @@ export function FormationHeader() {
             monogram={department.monogram}
             size="sm"
           />
-          <span className="font-serif text-lg leading-tight font-bold tracking-[0.04em] text-header-brand sm:text-xl">
+          <span className="font-serif text-lg leading-tight font-bold tracking-[0.04em] whitespace-nowrap text-header-brand sm:text-xl">
             {department.name}
           </span>
         </Link>
 
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-2 xl:flex 2xl:gap-4"
+          className="hidden items-center gap-1 xl:flex 2xl:gap-2.5"
         >
-          {homeLink ? (
-            <Link
-              href={homeLink.href}
-              className="border-b-2 border-gold px-2.5 py-1.5 text-[13px] font-semibold text-header-brand transition-colors hover:text-gold-bright"
-            >
-              {homeLink.label}
-            </Link>
-          ) : null}
-
-          {aboutLink ? (
-            <Link
-              href={aboutLink.href}
-              prefetch={false}
-              className="border-b-2 border-transparent px-2.5 py-1.5 text-[13px] font-semibold text-header-outline-text transition-colors hover:border-gold/70 hover:text-gold-bright"
-            >
-              {aboutLink.label}
-            </Link>
-          ) : null}
+          {homeLink ? renderNavLink(homeLink) : null}
+          {aboutLink ? renderNavLink(aboutLink) : null}
 
           <FormationNavDropdown group={nav.servicesDropdown} />
           <FormationNavDropdown group={nav.licensesDropdown} />
 
-          {remainingLinks.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              prefetch={false}
-              className="border-b-2 border-transparent px-2.5 py-1.5 text-[13px] font-semibold text-header-outline-text transition-colors hover:border-gold/70 hover:text-gold-bright"
-            >
-              {item.label}
-            </Link>
-          ))}
+          {remainingLinks.map((item) => renderNavLink(item))}
         </nav>
 
         <div className="flex items-center gap-3">

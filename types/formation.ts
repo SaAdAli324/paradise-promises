@@ -1,3 +1,5 @@
+import type { StaticImageData } from "next/image";
+
 export interface NavLinkItem {
   label: string;
   href: string;
@@ -23,8 +25,40 @@ export interface FormationNavigationData {
   footerLicenseHeading: string;
   footerServicesHeading: string;
   footerContactHeading: string;
-  footerCopyrightNote: string;
+  footerLegalLinks: readonly NavLinkItem[];
 }
+
+export type FormationIconKey =
+  | "landmark"
+  | "file-check"
+  | "stamp"
+  | "receipt"
+  | "shield-check"
+  | "building-2"
+  | "award"
+  | "id-card"
+  | "users"
+  | "calculator"
+  | "briefcase"
+  | "message-square"
+  | "compass"
+  | "folder-check"
+  | "send"
+  | "key-round"
+  | "package"
+  | "cpu"
+  | "hard-hat"
+  | "truck"
+  | "stethoscope"
+  | "utensils"
+  | "factory"
+  | "building"
+  | "graduation-cap"
+  | "globe-2"
+  | "trending-up"
+  | "badge-check"
+  | "user-check"
+  | "scale";
 
 export interface MetricItem {
   value: string;
@@ -32,20 +66,41 @@ export interface MetricItem {
   sourceNote?: string;
 }
 
+export interface AuthorityPortalItem {
+  name: string;
+  subtitle: string;
+  icon: FormationIconKey;
+}
+
+export interface HeroSlide {
+  image: StaticImageData;
+  alt: string;
+}
+
 export interface NumberedPoint {
-  number: string;
+  number?: string;
   title: string;
-  description: string;
+  description?: string;
+  icon?: FormationIconKey;
 }
 
 export interface ServiceCardItem extends NumberedPoint {
+  description: string;
   href: string;
+  icon: FormationIconKey;
+  featured?: boolean;
+}
+
+export interface IndustryItem {
+  name: string;
+  icon: FormationIconKey;
 }
 
 export interface TestimonialItem {
   id: string;
   ratingLabel: string;
   ratingValue: number;
+  icon?: FormationIconKey;
   quote: string;
   photoLabel: string;
   clientName: string;
@@ -65,15 +120,22 @@ export interface FormationHomeData {
     paragraph: string;
     whatsappCtaLabel: string;
     whatsappPrefillMessage: string;
+    secondaryCtaLabel?: string;
+    secondaryCtaHref?: string;
     trustBadges: readonly string[];
+    slides: readonly HeroSlide[];
     photoPlaceholderLabel: string;
     approvalsHeading: string;
-    approvalLogos: readonly string[];
+    authorityPortals: readonly AuthorityPortalItem[];
   };
   aboutMission: {
     label: string;
+    regionLabel: string;
+    photoCaption: string;
     heading: string;
     missionStatement: string;
+    photo?: StaticImageData;
+    photoAlt?: string;
     photoPlaceholderLabel: string;
     metrics: readonly [MetricItem, MetricItem];
     aboutLinkLabel: string;
@@ -82,7 +144,7 @@ export interface FormationHomeData {
   introVision: {
     label: string;
     heading: string;
-    paragraph: string;
+    paragraph?: string;
     visionLabel: string;
     visionStatement: string;
     keyPoints: readonly NumberedPoint[];
@@ -90,7 +152,8 @@ export interface FormationHomeData {
   services: {
     label: string;
     heading: string;
-    intro: string;
+    intro?: string;
+    cardCtaLabel: string;
     viewAllLabel: string;
     viewAllHref: string;
     items: readonly ServiceCardItem[];
@@ -98,24 +161,27 @@ export interface FormationHomeData {
   process: {
     label: string;
     heading: string;
+    backgroundPhoto?: StaticImageData;
     steps: readonly NumberedPoint[];
   };
   industries: {
     label: string;
     heading: string;
-    intro: string;
-    industries: readonly string[];
+    intro?: string;
+    industries: readonly IndustryItem[];
     countriesHeading: string;
     countries: readonly string[];
+    photo?: StaticImageData;
+    photoAlt?: string;
     photoPlaceholderLabel: string;
     completionTimeLabel: string;
     completionTimeValue: string;
-    completionTimeNote: string;
+    completionTimeNote?: string;
   };
   whyChooseUs: {
     label: string;
     heading: string;
-    intro: string;
+    intro?: string;
     reasons: readonly NumberedPoint[];
     ctaLabel: string;
     ctaHref: string;
@@ -124,6 +190,7 @@ export interface FormationHomeData {
     label: string;
     heading: string;
     paragraph: string;
+    backgroundPhoto?: StaticImageData;
     primaryCtaLabel: string;
     primaryCtaHref: string;
     secondaryCtaLabel: string;
@@ -134,24 +201,30 @@ export interface FormationHomeData {
   testimonials: {
     label: string;
     heading: string;
-    intro: string;
+    intro?: string;
     items: readonly TestimonialItem[];
   };
   faq: {
     label: string;
     heading: string;
-    intro: string;
+    intro?: string;
     items: readonly FaqItem[];
+    photo?: StaticImageData;
+    photoAlt?: string;
     photoPlaceholderLabel: string;
     helpBoxHeading: string;
-    helpBoxBody: string;
+    helpBoxBody?: string;
     helpBoxCtaLabel: string;
     helpBoxCtaHref: string;
   };
   finalCta: {
+    label: string;
     heading: string;
     summaryLine: string;
     ctaLabel: string;
     ctaHref: string;
+    whatsappCtaLabel: string;
+    whatsappPrefillMessage: string;
+    backgroundPhoto?: StaticImageData;
   };
 }

@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { MessageCircle, ShieldCheck } from "lucide-react";
-import { PlaceholderFrame } from "@/components/ui/placeholder-frame";
+import { ArrowUpRight, MessageCircle, ShieldCheck } from "lucide-react";
+import { FormationHeroAuthoritiesPanel } from "@/components/sections/formation/formation-hero-authorities-panel";
+import { FormationHeroBackground } from "@/components/sections/formation/formation-hero-background";
 import { buildWhatsAppHref } from "@/config/site";
 import type { FormationHomeData } from "@/types/formation";
 
@@ -9,120 +10,111 @@ interface FormationHeroSectionProps {
 }
 
 export function FormationHeroSection({ hero }: FormationHeroSectionProps) {
-  const whatsappHref = buildWhatsAppHref(hero.whatsappPrefillMessage);
+  const whatsappHref = buildWhatsAppHref(
+    hero.whatsappPrefillMessage,
+    "formation"
+  );
   const isExternalWhatsApp = whatsappHref.startsWith("https://");
 
-  const ctaClasses =
-    "group inline-flex min-h-12 items-center gap-3 rounded-[var(--radius-sm)] border border-gold bg-gold px-6 py-3 text-xs font-semibold tracking-[0.15em] text-primary-deep uppercase transition-colors duration-[var(--duration-fast)] hover:border-gold-bright hover:bg-gold-bright";
+  const primaryCtaClasses =
+    "group inline-flex min-h-[3.25rem] items-center gap-3 rounded-[var(--radius-xs)] bg-gold px-8 py-4 text-[13px] font-semibold tracking-[0.16em] text-primary-deep uppercase transition-colors duration-[var(--duration-fast)] hover:bg-gold-bright";
 
   return (
     <section
       data-surface="dark"
       aria-labelledby="formation-hero-heading"
-      className="relative overflow-hidden border-b border-border-gold-soft bg-primary text-on-primary transition-colors duration-[var(--duration-base)] motion-reduce:transition-none"
+      className="relative flex flex-col text-on-primary lg:min-h-[calc(100svh-7.375rem)]"
     >
-      <div
-        aria-hidden="true"
-        className="pp-arch-grid pointer-events-none absolute inset-0"
-      />
+      {hero.slides.length > 0 ? (
+        <FormationHeroBackground slides={hero.slides} />
+      ) : null}
 
-      <div className="pp-reveal relative z-10 mx-auto max-w-[1440px] px-5 pt-12 pb-12 sm:px-8 lg:pt-20 lg:pb-16">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-          <div className="text-start lg:col-span-7">
-            <div className="inline-flex items-center gap-3 border-s-2 border-gold ps-3.5">
-              <span
-                aria-hidden="true"
-                className="h-1.5 w-1.5 rotate-45 bg-gold-bright"
-              />
-              <p className="text-[11px] font-semibold tracking-[0.22em] text-gold-bright uppercase">
-                {hero.label}
-              </p>
-            </div>
-
-            <h1
-              id="formation-hero-heading"
-              className="mt-6 font-serif text-4xl leading-[1.06] font-semibold tracking-tight text-on-primary sm:text-5xl lg:text-[3.4rem]"
-            >
-              {hero.heading}
-            </h1>
-
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-on-primary-secondary sm:text-lg">
-              {hero.paragraph}
+      <div className="pp-reveal relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 items-center px-5 pt-12 pb-6 sm:px-8 lg:pt-10 lg:pb-6">
+        <div className="max-w-[49rem] text-start">
+          <div className="inline-flex items-center gap-3.5">
+            <span aria-hidden="true" className="h-px w-11 bg-gold" />
+            <p className="text-xs font-semibold tracking-[0.26em] text-gold-bright uppercase">
+              {hero.label}
             </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              {isExternalWhatsApp ? (
-                <a
-                  href={whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={ctaClasses}
-                >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  <span>{hero.whatsappCtaLabel}</span>
-                  <span
-                    aria-hidden="true"
-                    className="pp-origin-inline-start h-0.5 w-5 bg-primary-deep transition-transform duration-[var(--duration-base)] group-hover:scale-x-150 motion-reduce:transition-none"
-                  />
-                </a>
-              ) : (
-                <Link href={whatsappHref} className={ctaClasses}>
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  <span>{hero.whatsappCtaLabel}</span>
-                  <span
-                    aria-hidden="true"
-                    className="pp-origin-inline-start h-0.5 w-5 bg-primary-deep transition-transform duration-[var(--duration-base)] group-hover:scale-x-150 motion-reduce:transition-none"
-                  />
-                </Link>
-              )}
-            </div>
-
-            <ul className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-[var(--radius-sm)] border border-border-gold-soft bg-border-gold-soft sm:grid-cols-3">
-              {hero.trustBadges.map((badge) => (
-                <li
-                  key={badge}
-                  className="flex items-center gap-2.5 bg-primary-deep/85 px-4 py-3.5 text-xs font-medium text-on-primary-secondary"
-                >
-                  <ShieldCheck
-                    className="h-4 w-4 shrink-0 text-gold-bright"
-                    aria-hidden="true"
-                  />
-                  <span>{badge}</span>
-                </li>
-              ))}
-            </ul>
           </div>
 
-          <div className="relative lg:col-span-5">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -inset-2.5 hidden rounded-[var(--radius-lg)] border border-border-gold-soft sm:block"
-            />
-            <PlaceholderFrame
-              label={hero.photoPlaceholderLabel}
-              aspect="4/3"
-              tone="dark"
-              className="relative z-10 shadow-[var(--shadow-panel)]"
-            />
-          </div>
-        </div>
+          <h1
+            id="formation-hero-heading"
+            className="mt-7 font-serif text-4xl leading-[1.06] font-semibold tracking-[-0.02em] text-on-primary sm:text-5xl lg:text-[4rem] xl:text-[4.6rem]"
+          >
+            {hero.heading}
+          </h1>
 
-        <div className="mt-14 rounded-[var(--radius-md)] border border-border-gold-soft bg-primary-deep/70 p-5 sm:p-6">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-8">
-            <p className="shrink-0 border-s-2 border-gold ps-3 text-start text-[11px] font-semibold tracking-[0.2em] text-gold-bright uppercase lg:max-w-[16ch]">
-              {hero.approvalsHeading}
-            </p>
-            <div className="grid flex-1 grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-              {hero.approvalLogos.map((logoLabel) => (
-                <PlaceholderFrame
-                  key={logoLabel}
-                  label={logoLabel}
-                  aspect="logo"
-                  tone="dark"
+          <p className="mt-6 max-w-2xl text-base leading-[1.68] text-on-primary-secondary sm:text-lg xl:text-[1.1875rem]">
+            {hero.paragraph}
+          </p>
+
+          <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+            {isExternalWhatsApp ? (
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={primaryCtaClasses}
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <span>{hero.whatsappCtaLabel}</span>
+                <span
+                  aria-hidden="true"
+                  className="pp-origin-inline-start h-0.5 w-5 bg-primary-deep transition-transform duration-[var(--duration-base)] group-hover:scale-x-150 motion-reduce:transition-none"
                 />
-              ))}
-            </div>
+              </a>
+            ) : (
+              <Link href={whatsappHref} className={primaryCtaClasses}>
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <span>{hero.whatsappCtaLabel}</span>
+              </Link>
+            )}
+
+            {hero.secondaryCtaLabel && hero.secondaryCtaHref ? (
+              <Link
+                href={hero.secondaryCtaHref}
+                className="group inline-flex min-h-[3.25rem] items-center gap-2 border-b border-border-white-soft pb-1 text-[13px] font-semibold tracking-[0.16em] text-on-primary uppercase transition-colors hover:border-gold-bright hover:text-gold-bright"
+              >
+                <span>{hero.secondaryCtaLabel}</span>
+                <ArrowUpRight
+                  className="h-4 w-4 transition-transform duration-[var(--duration-fast)] group-hover:-translate-y-0.5 motion-reduce:transition-none"
+                  aria-hidden="true"
+                />
+              </Link>
+            ) : null}
           </div>
+
+          <ul className="mt-11 grid grid-cols-1 gap-4 border-t border-border-white-soft/45 pt-6 sm:grid-cols-3 sm:gap-7">
+            {hero.trustBadges.map((badge) => (
+              <li
+                key={badge}
+                className="flex items-start gap-2.5 text-sm leading-snug font-medium text-on-primary"
+              >
+                <ShieldCheck
+                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-gold-bright"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <span>{badge}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-3.5 text-start sm:px-8">
+        <div className="inline-flex items-center gap-3">
+          <span aria-hidden="true" className="h-px w-8 bg-gold" />
+          <p className="text-[11px] font-semibold tracking-[0.24em] text-gold-bright uppercase">
+            {hero.approvalsHeading}
+          </p>
+        </div>
+      </div>
+
+      <div className="relative z-10 bg-linear-to-b from-transparent from-15% to-card to-15% lg:from-40% lg:to-40%">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
+          <FormationHeroAuthoritiesPanel portals={hero.authorityPortals} />
         </div>
       </div>
     </section>

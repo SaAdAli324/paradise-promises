@@ -11,7 +11,7 @@
 html[data-palette="royal-emerald"] {
   --surface-page: #faf8f3;
   --surface-card: #ffffff;
-  --surface-subtle: #f1ede4;
+  --surface-subtle: #ece5d6;
   --header-bg: #0b3d2e;
   --header-top-stripe: #c89b3c;
   --header-border: rgba(200, 155, 60, 0.38);
@@ -58,7 +58,7 @@ html[data-palette="royal-emerald"] {
 html[data-palette="obsidian-ivory"] {
   --surface-page: #faf7f0;
   --surface-card: #ffffff;
-  --surface-subtle: #f2ece0;
+  --surface-subtle: #ece4d4;
   --header-bg: #11100e;
   --header-top-stripe: #d8a850;
   --header-border: rgba(216, 168, 80, 0.36);
@@ -106,7 +106,7 @@ html[data-palette="obsidian-ivory"] {
 html[data-palette="sovereign-navy"] {
   --surface-page: #f8f9fb;
   --surface-card: #ffffff;
-  --surface-subtle: #eef1f6;
+  --surface-subtle: #e7ecf3;
   --header-bg: #0d1b2a;
   --header-top-stripe: #d8a850;
   --header-border: rgba(216, 168, 80, 0.36);
@@ -154,7 +154,7 @@ html[data-palette="sovereign-navy"] {
 html[data-palette="warm-limestone"] {
   --surface-page: #fbf9f4;
   --surface-card: #ffffff;
-  --surface-subtle: #f2ece0;
+  --surface-subtle: #ece4d3;
   --header-bg: #efe8d8;
   --header-top-stripe: #1e1914;
   --header-border: rgba(133, 97, 23, 0.28);
@@ -202,7 +202,7 @@ html[data-palette="warm-limestone"] {
 html[data-palette="champagne-pine"] {
   --surface-page: #ffffff;
   --surface-card: #ffffff;
-  --surface-subtle: #f5f2ea;
+  --surface-subtle: #eee7d9;
   --header-bg: #f4eee1;
   --header-top-stripe: #0b3d2e;
   --header-border: rgba(200, 155, 60, 0.36);

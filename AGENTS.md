@@ -115,6 +115,15 @@ Every page MUST have a real, crawlable, SEO-friendly `kebab-case` URL (`/formati
 - Deliver a **premium corporate aesthetic** suited to a Saudi Arabian company-formation consultancy serving Pakistani and international owners: authoritative, structured, generous spacing, refined hierarchy, and hand-crafted by a senior designer.
 - **Brand colors, fonts, and logo**: **Wait for the logo, then derive the palette and brand typography from it.** Keep neutral placeholder tokens until official brand assets arrive.
 
+### Owner-Approved Section & Visual Style Preferences
+
+- **Bright, full-viewport heroes**: Prefer bright daylight architectural photography (never dark or muddy overlays), fill the initial desktop viewport cleanly without trailing white gaps, and scale hero typography generously so copy holds strong visual weight alongside the imagery.
+- **Structured floating transitions**: When straddling elements across section seams (such as a `40% / 60%` hero-to-content overlap), use crisp elevated architectural cards with gold top accents and clean spacing—avoid heavy dark shapes, oversized circles, or stranded floating pills over photography.
+- **Split equal-height cards & deliberate focus**: Prefer individually spaced, equal-height cards over flat joined grids, and highlight flagship cards as active by default with an inverted hover state where appropriate.
+- **Bare icons & purposeful numbering**: Render generously sized, clearly visible standalone icons (`lucide-react`) with no boxes, fills, or border frames around them. Use sequential numbering (`01`, `02`, ...) **only** where order matters (such as process timelines)—never add decorative numbering to unordered cards or lists.
+- **Tonal rhythm & restrained textures**: Alternate distinct section surfaces (white, warm limestone sandstone, deep emerald, soft sage tint) for clear separation, and keep decorative textures subtle and localized (such as corner-only wave dot accents framing open margins, or fixed-background reveal bands) without cluttering center copy.
+- **Calm, executive motion**: Use smooth, GPU-composited scroll-triggered reveals (`data-reveal` observed via `ScrollRevealObserver` inside `PageTransition`), subtle hover lifts, and gentle hero slide motion—all strictly respecting `prefers-reduced-motion: reduce`.
+
 ---
 
 ## 7. Banned "AI Look" Patterns

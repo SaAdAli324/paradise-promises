@@ -24,7 +24,7 @@ import {
 export const metadata: Metadata = buildPageMetadata({
   title: "Paradise Formations — Saudi Arabia Company Formation",
   description:
-    "Company formation and corporate licensing structure for Paradise Formations in Saudi Arabia.",
+    "Paradise Promises guides foreign and Pakistani investors through Saudi Arabia company formation, licensing, registration, and business setup.",
   canonicalPath: "/formation",
 });
 

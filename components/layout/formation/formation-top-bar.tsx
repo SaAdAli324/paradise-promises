@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { ArrowLeft, Mail, Phone } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Mail, Phone } from "lucide-react";
 import { SocialIconLinks } from "@/components/ui/social-icon-links";
-import { siteConfig } from "@/config/site";
+import { getDepartmentContact, siteConfig } from "@/config/site";
 import { getFormationNavigationData } from "@/content/formation/formation-navigation";
 
 export function FormationTopBar() {
   const nav = getFormationNavigationData();
+  const contact = getDepartmentContact("formation");
 
   return (
     <div
@@ -14,7 +15,7 @@ export function FormationTopBar() {
     >
       <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-2 text-xs sm:px-8">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
-          {siteConfig.phones.map((phone) => (
+          {contact.phones.map((phone) => (
             <span
               key={phone.id}
               className="inline-flex items-center gap-1.5 text-on-primary-secondary"
@@ -26,12 +27,15 @@ export function FormationTopBar() {
               {phone.href ? (
                 <a
                   href={phone.href}
+                  dir="ltr"
                   className="transition-colors hover:text-gold-bright"
                 >
                   {phone.display}
                 </a>
               ) : (
-                <span className="font-mono text-[11px]">{phone.display}</span>
+                <span dir="ltr" className="font-mono text-[11px]">
+                  {phone.display}
+                </span>
               )}
             </span>
           ))}
@@ -67,14 +71,18 @@ export function FormationTopBar() {
           </Link>
 
           <div className="hidden lg:block">
-            <SocialIconLinks items={siteConfig.socials} tone="dark" />
+            <SocialIconLinks items={contact.socials} tone="dark" />
           </div>
 
           <Link
             href={nav.topBarCtaHref}
-            className="inline-flex min-h-8 items-center rounded-[var(--radius-xs)] border border-gold bg-gold px-3 py-1 text-[11px] font-semibold tracking-[0.12em] text-primary-deep uppercase transition-colors hover:border-gold-bright hover:bg-gold-bright"
+            className="group inline-flex min-h-7 items-center gap-1 border-b border-gold/60 pb-0.5 text-[11px] font-semibold tracking-[0.14em] text-gold-bright uppercase transition-colors hover:border-gold-bright hover:text-on-primary"
           >
-            {nav.topBarCtaLabel}
+            <span>{nav.topBarCtaLabel}</span>
+            <ArrowUpRight
+              className="h-3 w-3 transition-transform duration-[var(--duration-fast)] group-hover:-translate-y-0.5 motion-reduce:transition-none"
+              aria-hidden="true"
+            />
           </Link>
         </div>
       </div>

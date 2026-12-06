@@ -50,11 +50,25 @@ export function buildPageMetadata({
 }
 
 export function buildOrganizationJsonLd() {
+  const primaryOffice = siteConfig.offices[0];
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: siteConfig.brandName,
     ...(siteConfig.canonicalBaseUrl ? { url: siteConfig.canonicalBaseUrl } : {}),
+    ...(siteConfig.contactEmailHref ? { email: siteConfig.contactEmail } : {}),
+    ...(primaryOffice
+      ? {
+          address: {
+            "@type": "PostalAddress",
+            streetAddress:
+              "Suite No. 4, Mezzanine Floor, 7637 King Abdullah Branch Rd, Al Fath",
+            addressLocality: "Madinah",
+            postalCode: "42312",
+            addressCountry: "SA",
+          },
+        }
+      : {}),
   };
 }
 

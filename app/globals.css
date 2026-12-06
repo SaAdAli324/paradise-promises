@@ -87,12 +87,17 @@ body {
   background-image: var(--scrim-panel-rest);
 }
 
-/* Subtle token-driven architectural hairline drafting surfaces (no neon or blobs) */
-.pp-arch-grid {
-  background-image:
-    linear-gradient(to right, rgba(216, 168, 80, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(216, 168, 80, 0.08) 1px, transparent 1px);
-  background-size: 48px 48px;
+.pp-fixed-bg {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: scroll;
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .pp-fixed-bg {
+    background-attachment: fixed;
+  }
 }
 
 .pp-placeholder-light {

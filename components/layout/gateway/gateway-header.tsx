@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { ActionLink } from "@/components/ui/action-link";
+import { DepartmentSeal } from "@/components/ui/department-seal";
+import { siteConfig } from "@/config/site";
 import { getGatewayHeaderMeta } from "@/content/gateway/gateway-content";
 
 export function GatewayHeader() {
@@ -14,11 +16,14 @@ export function GatewayHeader() {
         <Link
           href="/"
           transitionTypes={["nav-back"]}
-          className="flex min-w-0 items-center gap-3 py-0.5 text-start"
+          className="group flex min-w-0 items-center gap-3 py-0.5 text-start"
         >
-          <span
-            aria-hidden="true"
-            className="h-2.5 w-2.5 shrink-0 rotate-45 bg-gold"
+          <DepartmentSeal
+            logo={siteConfig.logo}
+            alt={siteConfig.logoAlt}
+            monogram="PP"
+            size="sm"
+            logoFit="standard"
           />
           <span className="font-serif text-xl font-bold tracking-[0.06em] text-header-brand sm:text-2xl">
             {header.departmentName}

@@ -1,3 +1,5 @@
+import { getFormationIcon } from "@/lib/formation-icons";
+import { buildOptimizedBackgroundImage } from "@/lib/image-background";
 import type { FormationHomeData } from "@/types/formation";
 
 interface FormationProcessSectionProps {
@@ -7,59 +9,95 @@ interface FormationProcessSectionProps {
 export function FormationProcessSection({
   data,
 }: FormationProcessSectionProps) {
+  const backgroundImage = data.backgroundPhoto
+    ? buildOptimizedBackgroundImage(data.backgroundPhoto)
+    : undefined;
+
   return (
     <section
+      data-surface="dark"
       aria-labelledby="process-heading"
-      className="border-y border-border-subtle bg-card py-16 lg:py-24"
+      className="relative overflow-hidden border-y border-border-gold-soft bg-primary py-20 text-on-primary transition-colors duration-[var(--duration-base)] motion-reduce:transition-none lg:py-32"
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
-        <div className="flex flex-col gap-3 text-start lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <p className="text-[11px] font-semibold tracking-[0.22em] text-gold-text uppercase">
-              {data.label}
-            </p>
+      {backgroundImage ? (
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <div
+            className="pp-fixed-bg absolute inset-0 opacity-40"
+            style={{ backgroundImage }}
+          />
+          <div className="absolute inset-0 bg-linear-to-b from-primary/78 via-primary/65 to-primary-deep/88" />
+        </div>
+      ) : null}
+
+      <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8">
+        <div className="text-start">
+          <div data-reveal="up" className="max-w-2xl">
+            <div className="inline-flex items-center gap-3">
+              <span aria-hidden="true" className="h-px w-8 bg-gold" />
+              <p className="text-[11px] font-semibold tracking-[0.24em] text-gold-bright uppercase">
+                {data.label}
+              </p>
+            </div>
             <h2
               id="process-heading"
-              className="mt-3 font-serif text-3xl leading-[1.12] font-semibold tracking-tight text-primary sm:text-4xl"
+              className="mt-5 font-serif text-3xl leading-[1.08] font-semibold tracking-[-0.02em] text-on-primary sm:text-4xl lg:text-[2.9rem]"
             >
               {data.heading}
             </h2>
           </div>
-          <p className="font-mono text-xs font-semibold tracking-[0.2em] text-ink-muted uppercase">
-            01 — 05
-          </p>
         </div>
 
-        <div className="relative mt-12">
+        <div className="relative mt-16">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-8 top-5 hidden h-px bg-border-gold-ring lg:block"
+            data-reveal="line"
+            className="pp-origin-inline-start pointer-events-none absolute inset-x-0 top-6 hidden h-px bg-gold/50 lg:block"
           />
 
-          <ol className="grid grid-cols-1 gap-6 lg:grid-cols-5 lg:gap-4">
-            {data.steps.map((step) => (
-              <li
-                key={step.number}
-                className="group relative flex flex-col border-s border-border-gold-ring ps-6 text-start lg:border-s-0 lg:ps-0"
-              >
-                <span
-                  aria-hidden="true"
-                  className="absolute -start-[5px] top-1.5 h-2.5 w-2.5 rotate-45 border border-gold bg-card transition-colors group-hover:bg-gold lg:static lg:mb-6 lg:ms-2 lg:h-3 lg:w-3"
-                />
+          <ol className="grid grid-cols-1 gap-10 lg:grid-cols-5 lg:gap-8">
+            {data.steps.map((step, index) => {
+              const StepIcon = step.icon ? getFormationIcon(step.icon) : null;
 
-                <div className="flex flex-1 flex-col rounded-[var(--radius-md)] border border-border-subtle bg-page p-5 transition-colors duration-[var(--duration-fast)] group-hover:border-gold group-hover:bg-card motion-reduce:transition-none">
-                  <span className="font-serif text-3xl leading-none font-semibold text-gold-text">
+              return (
+                <li
+                  key={step.number ?? step.title}
+                  data-reveal="up"
+                  data-reveal-delay={String(Math.min(index, 4))}
+                  className="group relative border-s border-gold/45 ps-10 text-start lg:border-s-0 lg:ps-0"
+                >
+                  {StepIcon ? (
+                    <span
+                      aria-hidden="true"
+                      className="absolute -start-6 top-0 flex h-12 w-12 items-center justify-center rounded-full border border-gold/80 bg-primary-deep text-gold-bright transition-colors group-hover:border-gold-bright group-hover:bg-gold group-hover:text-primary-deep lg:static lg:mb-7"
+                    >
+                      <StepIcon
+                        className="h-5 w-5 lg:h-[22px] lg:w-[22px]"
+                        strokeWidth={1.7}
+                      />
+                    </span>
+                  ) : (
+                    <span
+                      aria-hidden="true"
+                      className="absolute -start-[5px] top-1.5 h-2.5 w-2.5 rotate-45 border border-gold bg-primary transition-colors group-hover:bg-gold-bright lg:static lg:mb-8 lg:block lg:h-3 lg:w-3"
+                    />
+                  )}
+
+                  <span className="font-serif text-5xl leading-none font-semibold text-gold-bright/90 transition-colors group-hover:text-gold-bright">
                     {step.number}
                   </span>
-                  <h3 className="mt-4 font-serif text-lg font-semibold text-primary">
+
+                  <h3 className="mt-5 font-serif text-xl leading-snug font-semibold text-on-primary">
                     {step.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
-                    {step.description}
-                  </p>
-                </div>
-              </li>
-            ))}
+
+                  {step.description ? (
+                    <p className="mt-3 text-sm leading-relaxed text-on-primary-secondary">
+                      {step.description}
+                    </p>
+                  ) : null}
+                </li>
+              );
+            })}
           </ol>
         </div>
       </div>

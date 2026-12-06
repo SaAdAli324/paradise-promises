@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { FormationFooter } from "@/components/layout/formation/formation-footer";
 import { FormationHeader } from "@/components/layout/formation/formation-header";
 import { FormationTopBar } from "@/components/layout/formation/formation-top-bar";
+import { FloatingWhatsAppButton } from "@/components/ui/floating-whatsapp-button";
 
 export default function FormationLayout({
   children,
@@ -17,6 +18,7 @@ export default function FormationLayout({
         {children}
       </main>
       <FormationFooter />
+      <FloatingWhatsAppButton />
     </div>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-// Client design-review control — defaults to Recommended (Royal Emerald + Outfit & Jakarta + Palm & Plane).
+// Client design-review control — defaults to Recommended (Royal Emerald + Playfair & Jakarta + Palm & Plane).
 import { useState } from "react";
 import { LoaderPreviewOverlay } from "@/components/ui/loader-preview-overlay";
 import { PreviewSection } from "@/components/ui/preview-section";
@@ -51,7 +51,7 @@ export function ThemePreviewBar() {
   });
 
   const [activeFont, setActiveFont] = usePreviewPreference<FontPairingId>({
-    storageKey: "pp-font-preview-v3",
+    storageKey: "pp-font-preview-v4",
     eventName: "pp-font-change",
     attributeName: "data-font",
     defaultValue: defaultFontPairingId,

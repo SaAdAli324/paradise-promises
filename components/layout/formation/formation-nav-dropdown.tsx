@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import type { NavDropdownGroup } from "@/types/formation";
@@ -13,6 +13,12 @@ export function FormationNavDropdown({ group }: FormationNavDropdownProps) {
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const menuId = useId();
+
+  const isWideMenu = group.items.length > 6;
+
+  useLayoutEffect(() => {
+    return () => setIsOpen(false);
+  }, []);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -61,16 +67,35 @@ export function FormationNavDropdown({ group }: FormationNavDropdownProps) {
       {isOpen ? (
         <div
           id={menuId}
-          className="absolute start-0 top-full z-[var(--z-header)] mt-2 w-60 rounded-[var(--radius-md)] border border-border-subtle bg-card p-2 shadow-[var(--shadow-panel)]"
+          className={`absolute start-0 top-full z-[var(--z-header)] mt-2 rounded-[var(--radius-md)] border border-border-subtle bg-card p-2.5 shadow-[var(--shadow-panel)] ${
+            isWideMenu ? "w-[31rem]" : "w-60"
+          }`}
         >
-          <ul className="flex flex-col gap-0.5">
-            {group.items.map((item) => (
-              <li key={item.href}>
+          <ul
+            className={
+              isWideMenu
+                ? "grid grid-cols-2 gap-x-1.5 gap-y-0.5"
+                : "flex flex-col gap-0.5"
+            }
+          >
+            {group.items.map((item, index) => (
+              <li
+                key={item.href}
+                className={
+                  isWideMenu && index === 0
+                    ? "col-span-2 mb-1 border-b border-border-subtle pb-1.5"
+                    : undefined
+                }
+              >
                 <Link
                   href={item.href}
                   prefetch={false}
                   onClick={() => setIsOpen(false)}
-                  className="block rounded-[var(--radius-sm)] px-3 py-2 text-start text-xs font-medium text-ink transition-colors hover:bg-primary-tint hover:text-primary"
+                  className={`block rounded-[var(--radius-sm)] px-3 py-2 text-start text-xs transition-colors hover:bg-primary-tint hover:text-primary ${
+                    isWideMenu && index === 0
+                      ? "font-semibold text-primary"
+                      : "font-medium text-ink"
+                  }`}
                 >
                   {item.label}
                 </Link>

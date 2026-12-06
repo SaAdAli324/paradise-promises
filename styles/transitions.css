@@ -295,6 +295,97 @@
   }
 }
 
+/* Hero background crossfade + slow zoom: 4 slides × 7s = 28s cycle.
+   Negative delays start every slide mid-cycle so slide 0 is visible on first paint. */
+.pp-hero-slide {
+  animation: pp-hero-slide 28s linear infinite both;
+  will-change: opacity, transform;
+}
+.pp-hero-slide-0 {
+  animation-delay: -28s;
+}
+.pp-hero-slide-1 {
+  animation-delay: -21s;
+}
+.pp-hero-slide-2 {
+  animation-delay: -14s;
+}
+.pp-hero-slide-3 {
+  animation-delay: -7s;
+}
+
+@keyframes pp-hero-slide {
+  0% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+  25% {
+    opacity: 1;
+  }
+  29% {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+  96% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+/* Progressive scroll-triggered section & card reveals (SSR stays visible) */
+[data-reveal][data-reveal-state="hidden"] {
+  opacity: 0;
+}
+
+[data-reveal="up"][data-reveal-state="hidden"] {
+  transform: translate3d(0, 26px, 0);
+}
+
+[data-reveal="scale"][data-reveal-state="hidden"] {
+  transform: translate3d(0, 20px, 0) scale(0.97);
+}
+
+[data-reveal="line"][data-reveal-state="hidden"] {
+  opacity: 1;
+  transform: scaleX(0);
+}
+
+[data-reveal][data-reveal-state="revealing"] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 720ms var(--ease-silky) var(--pp-reveal-delay, 0ms),
+    transform 760ms var(--ease-silky) var(--pp-reveal-delay, 0ms);
+}
+
+[data-reveal="line"][data-reveal-state="revealing"] {
+  transition: transform 900ms var(--ease-silky) var(--pp-reveal-delay, 0ms);
+}
+
+[data-reveal-delay="1"] {
+  --pp-reveal-delay: 90ms;
+}
+
+[data-reveal-delay="2"] {
+  --pp-reveal-delay: 180ms;
+}
+
+[data-reveal-delay="3"] {
+  --pp-reveal-delay: 270ms;
+}
+
+[data-reveal-delay="4"] {
+  --pp-reveal-delay: 360ms;
+}
+
+[data-reveal-delay="5"] {
+  --pp-reveal-delay: 450ms;
+}
+
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(*),
   ::view-transition-new(*),
@@ -329,5 +420,28 @@
 
   .pp-nav-curtain {
     display: none !important;
+  }
+
+  .pp-hero-slide {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .pp-hero-slide:not(.pp-hero-slide-0) {
+    opacity: 0 !important;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }

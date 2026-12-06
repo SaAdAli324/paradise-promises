@@ -1,360 +1,442 @@
+import { verifiedClientReviews } from "@/content/formation/clients-gallery-content";
+import faqDealSigning from "@/public/images/formation/faq-deal-signing.jpg";
+import heroExecutiveHandshakeDaylight from "@/public/images/formation/hero-executive-handshake-daylight.jpg";
+import heroRiyadhDaylight from "@/public/images/formation/hero-riyadh-daylight.jpg";
+import heroRiyadhKafdWide from "@/public/images/formation/hero-riyadh-kafd-wide.jpg";
+import heroRiyadhKingFahdRoad from "@/public/images/formation/hero-riyadh-king-fahd-road.jpg";
+import heroSaudiBusinessPlaza from "@/public/images/formation/hero-saudi-business-plaza.jpg";
+import industriesSaudiBoulevard from "@/public/images/formation/industries-saudi-boulevard.jpg";
+import processBoardroomTwilight from "@/public/images/formation/process-boardroom-twilight.jpg";
+import whoWeArePartnership from "@/public/images/formation/who-we-are-partnership.jpg";
 import type { FormationHomeData } from "@/types/formation";
 
-// STRUCTURE ONLY — All text, metrics, logos, testimonials, and photos are explicit TODO placeholders.
+// Original copy for Paradise Promises. All 4 non-testimonial editorial photos are wired.
 const formationHomeData: FormationHomeData = {
   hero: {
-    label: "[TODO: Hero Eyebrow Label]",
-    heading: "[TODO: Primary H1 Headline for Paradise Formations]",
+    label: "Company Formation · Saudi Arabia",
+    heading: "Establish your Saudi company with clarity and full compliance",
     paragraph:
-      "[TODO: Short 2–3 line introductory paragraph explaining Saudi company formation scope for Pakistani and international owners.]",
-    whatsappCtaLabel: "[TODO: WhatsApp Consultation CTA]",
+      "Paradise Promises advises Pakistani and international investors through MISA investment licensing, commercial registration, and ongoing corporate governance across the Kingdom.",
+    whatsappCtaLabel: "Chat on WhatsApp",
     whatsappPrefillMessage:
-      "Hello Paradise Formations, I would like to inquire about company formation in Saudi Arabia.",
+      "Hello Paradise Promises, I would like to inquire about company formation in Saudi Arabia.",
+    secondaryCtaLabel: "See our services",
+    secondaryCtaHref: "/formation#services",
     trustBadges: [
-      "[TODO: Trust Badge 1]",
-      "[TODO: Trust Badge 2]",
-      "[TODO: Trust Badge 3]",
+      "100% foreign ownership guidance",
+      "MISA, CR & PRO under one roof",
+      "Pakistani & global founder desk",
     ],
-    photoPlaceholderLabel:
-      "[TODO: Hero Architectural / Corporate Photo — 4:3]",
-    approvalsHeading: "[TODO: Recognition & Approvals Strip Label]",
-    approvalLogos: [
-      "[TODO: Approval Logo 1]",
-      "[TODO: Approval Logo 2]",
-      "[TODO: Approval Logo 3]",
-      "[TODO: Approval Logo 4]",
-      "[TODO: Approval Logo 5]",
+    slides: [
+      {
+        image: heroRiyadhDaylight,
+        alt: "Riyadh's King Abdullah Financial District towers under a bright clear blue daytime sky",
+      },
+      {
+        image: heroRiyadhKingFahdRoad,
+        alt: "Modern Riyadh office towers along King Fahd Road in bright daylight",
+      },
+      {
+        image: heroSaudiBusinessPlaza,
+        alt: "Sunlit Saudi commercial plaza with limestone buildings and date palms",
+      },
+      {
+        image: heroExecutiveHandshakeDaylight,
+        alt: "Saudi executive and international founder shaking hands in a bright Riyadh office",
+      },
+    ],
+    photoPlaceholderLabel: "Hero Architectural Photo — 4:3",
+    approvalsHeading: "Coordinated across key Saudi authorities",
+    authorityPortals: [
+      {
+        name: "MISA",
+        subtitle: "Ministry of Investment",
+        icon: "landmark",
+      },
+      {
+        name: "Ministry of Commerce",
+        subtitle: "Commercial Registration",
+        icon: "file-check",
+      },
+      {
+        name: "Chamber of Commerce",
+        subtitle: "Entity Attestation",
+        icon: "stamp",
+      },
+      {
+        name: "ZATCA",
+        subtitle: "Zakat, Tax & Customs",
+        icon: "receipt",
+      },
+      {
+        name: "Qiwa & GOSI",
+        subtitle: "Labor & Social Insurance",
+        icon: "shield-check",
+      },
     ],
   },
   aboutMission: {
-    label: "[TODO: About & Mission Label]",
-    heading: "[TODO: About and Mission Section Heading]",
+    label: "Who We Are",
+    regionLabel: "Kingdom of Saudi Arabia",
+    photoCaption: "Madinah · Corporate Advisory Desk",
+    heading: "Your guide through Saudi company setup",
     missionStatement:
-      "[TODO: Client-verified mission statement describing how Paradise Formations supports founders entering Saudi Arabia.]",
-    photoPlaceholderLabel: "[TODO: About / Office / Advisory Photo — 4:3]",
+      "With 11 years of experience, Paradise Formations provides professional company formation, CR registration, business licensing, government registrations, and corporate solutions in Saudi Arabia. We make the business setup process simple, smooth, and hassle-free—explaining each requirement in plain language and following every filing through to approval.",
+    photo: whoWeArePartnership,
+    photoAlt:
+      "Saudi corporate advisor and international business founder shaking hands across a boardroom table overlooking Riyadh towers",
+    photoPlaceholderLabel: "Advisory Suite Photo — 4:3",
     metrics: [
-      { value: "[TODO: #1]", label: "[TODO: Verified Key Metric 1 Label]" },
-      { value: "[TODO: #2]", label: "[TODO: Verified Key Metric 2 Label]" },
+      {
+        value: "11 Years",
+        label: "Experience in Saudi company formation & business licensing",
+      },
+      {
+        value: "50K+",
+        label: "Clients served across CR registration & corporate solutions",
+      },
     ],
-    aboutLinkLabel: "[TODO: Learn More About Us]",
+    aboutLinkLabel: "About Paradise Promises",
     aboutLinkHref: "/formation/about",
   },
   introVision: {
-    label: "[TODO: Company Intro & Vision Label]",
-    heading: "[TODO: Company Introduction Heading]",
+    label: "Our Promise",
+    heading: "Starting a business in Saudi Arabia should not feel confusing",
     paragraph:
-      "[TODO: Concise factual overview of Paradise Formations, parent group background, and client advisory model.]",
-    visionLabel: "[TODO: Our Vision Label]",
+      "Registering a foreign-owned company involves multiple ministries, attested documents, and activity codes. We structure the process into clear stages so you always know what has been filed, what is under review, and what comes next.",
+    visionLabel: "Our Vision",
     visionStatement:
-      "[TODO: Client-verified long-term vision statement for Paradise Formations.]",
+      "To be a dependable ground partner in Saudi Arabia for Pakistani and international business owners—making market entry transparent, compliant, and practical from initial license to day-to-day operations.",
     keyPoints: [
       {
-        number: "01",
-        title: "[TODO: Key Point 01 Title]",
-        description: "[TODO: Concise factual detail for key point 01.]",
+        title: "Right structure from the start",
+        description:
+          "Practical advice on matching your business activity, ownership structure, and MISA license before you commit.",
+        icon: "compass",
       },
       {
-        number: "02",
-        title: "[TODO: Key Point 02 Title]",
-        description: "[TODO: Concise factual detail for key point 02.]",
+        title: "Documents verified before filing",
+        description:
+          "Every passport, parent-company record, and attestation is checked carefully to prevent avoidable portal rejections.",
+        icon: "file-check",
       },
       {
-        number: "03",
-        title: "[TODO: Key Point 03 Title]",
-        description: "[TODO: Concise factual detail for key point 03.]",
+        title: "One dedicated point of contact",
+        description:
+          "Work with a single coordinator who tracks your licensing, commercial registration, and government filings end to end.",
+        icon: "user-check",
       },
       {
-        number: "04",
-        title: "[TODO: Key Point 04 Title]",
-        description: "[TODO: Concise factual detail for key point 04.]",
+        title: "Clear timelines and costs",
+        description:
+          "You receive a written breakdown of government fees, advisory scope, and realistic milestones before we begin.",
+        icon: "scale",
       },
     ],
   },
   services: {
-    label: "[TODO: Services Label]",
-    heading: "[TODO: Core Company Formation Services Heading]",
+    label: "Services",
+    heading: "Everything your company needs from day one",
     intro:
-      "[TODO: Short introductory line outlining the primary Saudi company formation and corporate services offered.]",
-    viewAllLabel: "[TODO: View All Services]",
+      "From securing your MISA investment license to managing visas, payroll, and tax filings, we cover every stage of operating in the Kingdom.",
+    cardCtaLabel: "Explore",
+    viewAllLabel: "View all services",
     viewAllHref: "/formation/services",
     items: [
       {
-        number: "01",
-        title: "[TODO: Service Card 01 Title]",
-        description: "[TODO: 1–2 sentence factual summary for service 01.]",
-        href: "/formation/services/service-01",
+        title: "Company formation",
+        description:
+          "Entity structuring, trade name reservation, Commercial Registration (CR), and Chamber of Commerce setup for LLCs and foreign branches.",
+        href: "/formation/services/company-formation",
+        icon: "building-2",
+        featured: true,
       },
       {
-        number: "02",
-        title: "[TODO: Service Card 02 Title]",
-        description: "[TODO: 1–2 sentence factual summary for service 02.]",
-        href: "/formation/services/service-02",
+        title: "Licensing",
+        description:
+          "MISA investment licenses across services, trading, industrial, entrepreneurial, professional, real estate, and transport activities.",
+        href: "/formation/services/licensing",
+        icon: "award",
       },
       {
-        number: "03",
-        title: "[TODO: Service Card 03 Title]",
-        description: "[TODO: 1–2 sentence factual summary for service 03.]",
-        href: "/formation/services/service-03",
+        title: "PRO and visas",
+        description:
+          "Investor and employee visas, Iqama issuance, Qiwa, Muqeem, and ongoing Saudi government portal transactions.",
+        href: "/formation/services/pro-and-visas",
+        icon: "id-card",
       },
       {
-        number: "04",
-        title: "[TODO: Service Card 04 Title]",
-        description: "[TODO: 1–2 sentence factual summary for service 04.]",
-        href: "/formation/services/service-04",
+        title: "HR and payroll services",
+        description:
+          "GOSI registration, employment contracts, WPS payroll administration, Saudization tracking, and staff onboarding.",
+        href: "/formation/services/hr-services",
+        icon: "users",
       },
       {
-        number: "05",
-        title: "[TODO: Service Card 05 Title]",
-        description: "[TODO: 1–2 sentence factual summary for service 05.]",
-        href: "/formation/services/service-05",
+        title: "Accounting and compliance",
+        description:
+          "Bookkeeping, ZATCA VAT and zakat filings, corporate tax compliance, and annual financial reporting support.",
+        href: "/formation/services/accounting-and-compliance",
+        icon: "calculator",
       },
       {
-        number: "06",
-        title: "[TODO: Service Card 06 Title]",
-        description: "[TODO: 1–2 sentence factual summary for service 06.]",
-        href: "/formation/services/service-06",
+        title: "Corporate services",
+        description:
+          "Corporate bank account assistance, license renewals, share transfers, MoA amendments, and orderly company closures.",
+        href: "/formation/services/corporate-services",
+        icon: "briefcase",
       },
     ],
   },
   process: {
-    label: "[TODO: Process Label]",
-    heading: "[TODO: 5-Step Company Formation Process Heading]",
+    label: "How We Work",
+    heading: "Five steps from initial plan to active registration",
+    backgroundPhoto: processBoardroomTwilight,
     steps: [
       {
         number: "01",
-        title: "[TODO: Step 01 Title]",
-        description: "[TODO: Verified stage 1 action and client deliverable.]",
+        title: "Free consultation",
+        description:
+          "Share your business model, ownership structure, and goals so we can confirm eligibility and map out requirements.",
+        icon: "message-square",
       },
       {
         number: "02",
-        title: "[TODO: Step 02 Title]",
-        description: "[TODO: Verified stage 2 action and client deliverable.]",
+        title: "Structure and activity",
+        description:
+          "We match your business activities to official ISIC codes and recommend the right entity type and MISA license.",
+        icon: "compass",
       },
       {
         number: "03",
-        title: "[TODO: Step 03 Title]",
-        description: "[TODO: Verified stage 3 action and client deliverable.]",
+        title: "Document preparation",
+        description:
+          "You receive a tailored document checklist, including guidance on parent-company attestations and Arabic translations.",
+        icon: "folder-check",
       },
       {
         number: "04",
-        title: "[TODO: Step 04 Title]",
-        description: "[TODO: Verified stage 4 action and client deliverable.]",
+        title: "Filing and follow-up",
+        description:
+          "We submit applications across MISA, the Ministry of Commerce, and supporting portals, tracking every stage until approval.",
+        icon: "send",
       },
       {
         number: "05",
-        title: "[TODO: Step 05 Title]",
-        description: "[TODO: Verified stage 5 action and client deliverable.]",
+        title: "Handover and next steps",
+        description:
+          "You receive your Commercial Registration, core portal access, and a practical plan for banking, visas, and compliance.",
+        icon: "key-round",
       },
     ],
   },
   industries: {
-    label: "[TODO: Industries & Jurisdictions Label]",
-    heading: "[TODO: Industries We Support Heading]",
+    label: "Industries We Serve",
+    heading: "Sectors we help launch in Saudi Arabia",
     intro:
-      "[TODO: Short overview of regulated and commercial sectors supported across Saudi Arabia.]",
+      "We support founders and established companies entering high-demand Saudi sectors with full MISA and municipal licensing coordination.",
     industries: [
-      "[TODO: Industry 01]",
-      "[TODO: Industry 02]",
-      "[TODO: Industry 03]",
-      "[TODO: Industry 04]",
-      "[TODO: Industry 05]",
-      "[TODO: Industry 06]",
-      "[TODO: Industry 07]",
-      "[TODO: Industry 08]",
-      "[TODO: Industry 09]",
-      "[TODO: Industry 10]",
+      { name: "Trading & Import/Export", icon: "package" },
+      { name: "IT, Software & E-Commerce", icon: "cpu" },
+      { name: "Construction & Contracting", icon: "hard-hat" },
+      { name: "Consulting & Professional Services", icon: "briefcase" },
+      { name: "Logistics & Transportation", icon: "truck" },
+      { name: "Healthcare & Medical Services", icon: "stethoscope" },
+      { name: "Hospitality, Restaurants & F&B", icon: "utensils" },
+      { name: "Manufacturing & Industrial", icon: "factory" },
+      { name: "Real Estate & Property Development", icon: "building" },
+      { name: "Education, Media & Marketing", icon: "graduation-cap" },
     ],
-    countriesHeading: "[TODO: Parent-Company Support Countries Label]",
+    countriesHeading: "Support for foreign parent companies from",
     countries: [
-      "[TODO: Country 1 — e.g. Pakistan]",
-      "[TODO: Country 2]",
-      "[TODO: Country 3]",
-      "[TODO: Country 4]",
-      "[TODO: Country 5]",
-      "[TODO: Country 6]",
+      "Pakistan",
+      "United Arab Emirates",
+      "United Kingdom",
+      "United States",
+      "Qatar",
+      "Bahrain",
+      "Kuwait",
+      "Oman",
+      "Jordan",
+      "Egypt",
+      "Europe & International",
     ],
-    photoPlaceholderLabel: "[TODO: Saudi Industries / Commercial Photo — 4:5]",
-    completionTimeLabel: "[TODO: Average Completion Time Label]",
-    completionTimeValue: "[TODO: Verified Timeframe]",
+    photo: industriesSaudiBoulevard,
+    photoAlt:
+      "Modern Saudi Arabian commercial boulevard with bronze-glass skyscrapers, limestone colonnades, date palms, and corporate professionals",
+    photoPlaceholderLabel: "Saudi Industries Photo — 4:5",
+    completionTimeLabel: "Setup schedule",
+    completionTimeValue: "Stage-by-Stage",
     completionTimeNote:
-      "[TODO: Client-verified condition or dependency note for timeline.]",
+      "Confirmed upfront during your consultation based on license category and parent-company attestation readiness.",
   },
   whyChooseUs: {
-    label: "[TODO: Why Choose Us Label]",
-    heading: "[TODO: Why Choose Paradise Formations Heading]",
+    label: "Why Choose Us",
+    heading: "What you can expect from us",
     intro:
-      "[TODO: Concise framing paragraph introducing the three verified client advantages.]",
+      "Founders choose an advisory partner for accuracy, accountability, and continuity long after the registration certificate is issued.",
     reasons: [
       {
-        number: "01",
-        title: "[TODO: Reason 01 Title]",
-        description: "[TODO: Plain factual explanation for reason 01.]",
+        title: "Transparent scope and pricing",
+        description:
+          "You receive a clear breakdown of government fees and advisory charges upfront, with no surprise add-ons mid-process.",
+        icon: "receipt",
       },
       {
-        number: "02",
-        title: "[TODO: Reason 02 Title]",
-        description: "[TODO: Plain factual explanation for reason 02.]",
+        title: "Single point of accountability",
+        description:
+          "One dedicated coordinator manages your filings across ministries and keeps you updated at every milestone.",
+        icon: "user-check",
       },
       {
-        number: "03",
-        title: "[TODO: Reason 03 Title]",
-        description: "[TODO: Plain factual explanation for reason 03.]",
+        title: "Continuity after registration",
+        description:
+          "Company formation is only day one—we stay with you for corporate banking, visas, GOSI, ZATCA filings, and annual renewals.",
+        icon: "shield-check",
       },
     ],
-    ctaLabel: "[TODO: Speak With an Advisor]",
+    ctaLabel: "Speak to an advisor",
     ctaHref: "/formation#consultation",
   },
   vision2030: {
-    label: "[TODO: Vision 2030 Label]",
-    heading: "[TODO: Saudi Vision 2030 Alignment Heading]",
+    label: "Saudi Vision 2030",
+    heading: "A decisive time to establish your business in Saudi Arabia",
     paragraph:
-      "[TODO: Verified paragraph outlining how foreign company establishment aligns with Saudi Vision 2030 priorities.]",
-    primaryCtaLabel: "[TODO: Primary Action Button]",
+      "Saudi Arabia is expanding foreign ownership across commercial and service sectors, digitizing government business portals, and channeling long-term investment into non-oil growth. We help you enter the Kingdom with the right legal foundation.",
+    backgroundPhoto: heroRiyadhKafdWide,
+    primaryCtaLabel: "Book a consultation",
     primaryCtaHref: "/formation#consultation",
-    secondaryCtaLabel: "[TODO: Secondary Action Button]",
-    secondaryCtaHref: "/formation/services",
+    secondaryCtaLabel: "Read our guides",
+    secondaryCtaHref: "/formation/blog",
     pillars: [
       {
-        number: "01",
-        title: "[TODO: Pillar 01 Title]",
-        description: "[TODO: Concise pillar 01 summary.]",
+        title: "100% foreign ownership access",
+        description:
+          "Many service, trading, technology, and industrial activities now allow full foreign shareholding without a local sponsor.",
       },
       {
-        number: "02",
-        title: "[TODO: Pillar 02 Title]",
-        description: "[TODO: Concise pillar 02 summary.]",
+        title: "Digital government portals",
+        description:
+          "Unified platforms across MISA, the Ministry of Commerce, ZATCA, and Qiwa make ongoing corporate administration clearer to manage.",
       },
       {
-        number: "03",
-        title: "[TODO: Pillar 03 Title]",
-        description: "[TODO: Concise pillar 03 summary.]",
+        title: "Non-oil sector expansion",
+        description:
+          "Sustained national investment across infrastructure, logistics, technology, healthcare, and tourism creates real demand for international firms.",
       },
       {
-        number: "04",
-        title: "[TODO: Pillar 04 Title]",
-        description: "[TODO: Concise pillar 04 summary.]",
+        title: "Regional hub advantages",
+        description:
+          "Positioned between Asia, Europe, and Africa, the Kingdom provides direct access to the largest consumer and enterprise market in the GCC.",
       },
     ],
     statistics: [
       {
-        value: "[TODO: Stat 1]",
-        label: "[TODO: Verified Metric 1 Label]",
-        sourceNote: "[TODO: Official Source]",
+        value: "65%",
+        label: "Private sector share of GDP target",
+        sourceNote: "Source: Saudi Vision 2030 (vision2030.gov.sa)",
       },
       {
-        value: "[TODO: Stat 2]",
-        label: "[TODO: Verified Metric 2 Label]",
-        sourceNote: "[TODO: Official Source]",
+        value: "35%",
+        label: "SME contribution to GDP target",
+        sourceNote: "Source: Saudi Vision 2030 (vision2030.gov.sa)",
       },
       {
-        value: "[TODO: Stat 3]",
-        label: "[TODO: Verified Metric 3 Label]",
-        sourceNote: "[TODO: Official Source]",
+        value: "5.7%",
+        label: "Foreign direct investment to GDP target",
+        sourceNote: "Source: Saudi Vision 2030 (vision2030.gov.sa)",
       },
       {
-        value: "[TODO: Stat 4]",
-        label: "[TODO: Verified Metric 4 Label]",
-        sourceNote: "[TODO: Official Source]",
+        value: "50%",
+        label: "Non-oil exports share of non-oil GDP target",
+        sourceNote: "Source: Saudi Vision 2030 (vision2030.gov.sa)",
       },
     ],
   },
   testimonials: {
-    label: "[TODO: Client Feedback Label]",
-    heading: "[TODO: Client Testimonials Heading]",
-    intro: "[TODO: Short intro line for verified founder testimonials.]",
-    items: [
-      {
-        id: "testimonial-1",
-        ratingLabel: "[TODO: Rating 1]",
-        ratingValue: 5,
-        quote:
-          "[TODO: Verbatim client-approved testimonial quote #1 — do not fabricate.]",
-        photoLabel: "[TODO: Client 1 Photo]",
-        clientName: "[TODO: Client 1 Name]",
-        clientRole: "[TODO: Role, Company]",
-      },
-      {
-        id: "testimonial-2",
-        ratingLabel: "[TODO: Rating 2]",
-        ratingValue: 5,
-        quote:
-          "[TODO: Verbatim client-approved testimonial quote #2 — do not fabricate.]",
-        photoLabel: "[TODO: Client 2 Photo]",
-        clientName: "[TODO: Client 2 Name]",
-        clientRole: "[TODO: Role, Company]",
-      },
-      {
-        id: "testimonial-3",
-        ratingLabel: "[TODO: Rating 3]",
-        ratingValue: 5,
-        quote:
-          "[TODO: Verbatim client-approved testimonial quote #3 — do not fabricate.]",
-        photoLabel: "[TODO: Client 3 Photo]",
-        clientName: "[TODO: Client 3 Name]",
-        clientRole: "[TODO: Role, Company]",
-      },
-    ],
+    label: "Client Reviews",
+    heading: "Verified feedback from our clients",
+    intro:
+      "Real messages shared by clients we have served across Saudi Arabia and internationally.",
+    items: verifiedClientReviews,
   },
   faq: {
-    label: "[TODO: FAQ Label]",
-    heading: "[TODO: Frequently Asked Questions Heading]",
+    label: "Frequently Asked Questions",
+    heading: "Practical answers before you register",
     intro:
-      "[TODO: Short intro covering common questions on Saudi licensing, ownership, and timelines.]",
+      "Clear answers to the questions international and Pakistani founders ask most often before starting a Saudi entity.",
     items: [
       {
         id: "faq-1",
-        question: "[TODO: FAQ Question 01]",
-        answer: "[TODO: Verified factual answer 01 from client.]",
+        question: "Can a foreign investor own 100% of a Saudi company?",
+        answer:
+          "In most eligible sectors—including services, technology, contracting, industrial, and qualifying trading activities—yes. A limited list of restricted activities requires Saudi participation or special approvals, so we verify your exact activity during the initial consultation.",
       },
       {
         id: "faq-2",
-        question: "[TODO: FAQ Question 02]",
-        answer: "[TODO: Verified factual answer 02 from client.]",
+        question:
+          "What is the difference between a MISA investment license and a Commercial Registration (CR)?",
+        answer:
+          "The MISA investment license authorizes a foreign individual or parent company to own and invest in a Saudi business. The Commercial Registration (CR), issued by the Ministry of Commerce, is the company's legal registration to operate and trade. Foreign-owned companies require both.",
       },
       {
         id: "faq-3",
-        question: "[TODO: FAQ Question 03]",
-        answer: "[TODO: Verified factual answer 03 from client.]",
+        question: "Where do I start?",
+        answer:
+          "Book a free consultation or message us on WhatsApp. We review your business activity, ownership structure, and home-country documents, then outline the exact steps, license category, and expected costs.",
       },
       {
         id: "faq-4",
-        question: "[TODO: FAQ Question 04]",
-        answer: "[TODO: Verified factual answer 04 from client.]",
+        question: "Can I set up my company from outside Saudi Arabia?",
+        answer:
+          "Many early formation stages—including document review, MISA license filing, and initial registration steps—can be coordinated remotely with properly attested paperwork. Certain steps, such as final corporate bank account activation or resident visa biometrics, may require an in-person visit or an authorized local representative.",
       },
       {
         id: "faq-5",
-        question: "[TODO: FAQ Question 05]",
-        answer: "[TODO: Verified factual answer 05 from client.]",
+        question: "How long does company formation take?",
+        answer:
+          "Timelines vary based on your license category, business activity approvals, and how quickly parent-company documents are attested in your home country. After reviewing your case, we give you a realistic stage-by-stage schedule before filing.",
       },
       {
         id: "faq-6",
-        question: "[TODO: FAQ Question 06]",
-        answer: "[TODO: Verified factual answer 06 from client.]",
+        question: "Which documents do I need?",
+        answer:
+          "Requirements depend on whether you register through an existing foreign parent company or under an entrepreneurial route. Typically, you will need passport copies for shareholders and the general manager, plus attested corporate registration and financial records where a foreign parent company is involved.",
       },
       {
         id: "faq-7",
-        question: "[TODO: FAQ Question 07]",
-        answer: "[TODO: Verified factual answer 07 from client.]",
+        question: "Which license is right for my business?",
+        answer:
+          "Your license depends on your core business activity, whether you sell services or physical goods, your ownership structure, and any sector-specific regulator involved (such as transport or real estate). We match your activity to the right MISA category during our first call.",
       },
       {
         id: "faq-8",
-        question: "[TODO: FAQ Question 08]",
-        answer: "[TODO: Verified factual answer 08 from client.]",
+        question: "Where are your offices?",
+        answer:
+          "Our office is located at Suite No. 4, Mezzanine Floor, 7637 King Abdullah Branch Rd, Al Fath, Madinah 42312, Saudi Arabia.",
       },
     ],
-    photoPlaceholderLabel: "[TODO: Consultation / Advisory Photo — 4:3]",
-    helpBoxHeading: "[TODO: Still Have Questions?]",
+    photo: faqDealSigning,
+    photoAlt:
+      "International executive signing company incorporation papers with a fountain pen across a walnut and travertine desk with a Saudi advisor",
+    photoPlaceholderLabel: "Deal Confirmation Photo — 4:3",
+    helpBoxHeading: "Still have questions?",
     helpBoxBody:
-      "[TODO: One-line prompt inviting founders to request a direct consultation.]",
-    helpBoxCtaLabel: "[TODO: Request Consultation]",
+      "Speak directly with an advisor about your business activity, licensing route, and document checklist.",
+    helpBoxCtaLabel: "Talk to us",
     helpBoxCtaHref: "/formation#consultation",
   },
   finalCta: {
-    heading: "[TODO: Final Call-to-Action Heading]",
+    label: "Start Your Formation",
+    heading: "Ready to register your company in Saudi Arabia?",
     summaryLine:
-      "[TODO: Single clear closing line inviting owners to start their Saudi setup review.]",
-    ctaLabel: "[TODO: Schedule Consultation]",
+      "Tell us about your business activity and ownership goals, and we will map out the right license, legal structure, and next steps.",
+    ctaLabel: "Book a free consultation",
     ctaHref: "/formation#consultation",
+    whatsappCtaLabel: "Chat on WhatsApp",
+    whatsappPrefillMessage:
+      "Hello Paradise Promises, I would like to book a consultation for company formation in Saudi Arabia.",
+    backgroundPhoto: heroRiyadhKafdWide,
   },
 };
 

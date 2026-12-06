@@ -1,5 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ActionLink } from "@/components/ui/action-link";
+import { ArrowUpRight } from "lucide-react";
 import type { FormationHomeData } from "@/types/formation";
 
 interface FormationVision2030SectionProps {
@@ -11,75 +12,83 @@ export function FormationVision2030Section({
 }: FormationVision2030SectionProps) {
   return (
     <section
+      data-surface="dark"
       aria-labelledby="vision-2030-heading"
-      className="border-b border-border-subtle bg-subtle py-16 lg:py-24"
+      className="relative overflow-hidden border-y border-border-gold-soft bg-primary py-20 text-on-primary transition-colors duration-[var(--duration-base)] motion-reduce:transition-none lg:py-32"
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl border-s-[3px] border-gold ps-5 text-start">
-            <p className="text-[11px] font-semibold tracking-[0.22em] text-gold-text uppercase">
-              {data.label}
-            </p>
+      {data.backgroundPhoto ? (
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <Image
+            src={data.backgroundPhoto}
+            alt=""
+            fill
+            sizes="100vw"
+            placeholder="blur"
+            className="object-cover object-center opacity-20"
+          />
+          <div className="absolute inset-0 bg-linear-to-b from-primary/88 via-primary/80 to-primary-deep/94" />
+        </div>
+      ) : null}
+
+      <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8">
+        <div
+          data-reveal="up"
+          className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between"
+        >
+          <div className="max-w-2xl text-start">
+            <div className="inline-flex items-center gap-3">
+              <span aria-hidden="true" className="h-px w-8 bg-gold" />
+              <p className="text-[11px] font-semibold tracking-[0.24em] text-gold-bright uppercase">
+                {data.label}
+              </p>
+            </div>
             <h2
               id="vision-2030-heading"
-              className="mt-2 font-serif text-3xl leading-[1.12] font-semibold tracking-tight text-primary sm:text-4xl lg:text-[2.5rem]"
+              className="mt-5 font-serif text-3xl leading-[1.08] font-semibold tracking-[-0.02em] text-on-primary sm:text-4xl lg:text-[2.9rem]"
             >
               {data.heading}
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-ink-secondary">
+            <p className="mt-5 text-base leading-relaxed text-on-primary-secondary sm:text-lg">
               {data.paragraph}
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-3">
-            <ActionLink href={data.primaryCtaHref} variant="primary">
+          <div className="flex flex-wrap items-center gap-x-7 gap-y-4">
+            <Link
+              href={data.primaryCtaHref}
+              className="inline-flex min-h-12 items-center justify-center rounded-[var(--radius-xs)] bg-gold px-6 py-3 text-xs font-semibold tracking-[0.16em] text-primary-deep uppercase transition-colors hover:bg-gold-bright"
+            >
               {data.primaryCtaLabel}
-            </ActionLink>
+            </Link>
             <Link
               href={data.secondaryCtaHref}
               prefetch={false}
-              className="inline-flex min-h-11 items-center justify-center rounded-[var(--radius-sm)] border border-border-strong bg-card px-5 py-2.5 text-xs font-semibold tracking-[0.14em] text-primary uppercase transition-colors hover:border-primary hover:bg-primary-tint"
+              className="group inline-flex min-h-12 items-center gap-2 border-b border-border-white-soft pb-1 text-xs font-semibold tracking-[0.16em] text-on-primary uppercase transition-colors hover:border-gold-bright hover:text-gold-bright"
             >
-              {data.secondaryCtaLabel}
+              <span>{data.secondaryCtaLabel}</span>
+              <ArrowUpRight
+                className="h-4 w-4 transition-transform duration-[var(--duration-fast)] group-hover:-translate-y-0.5 motion-reduce:transition-none"
+                aria-hidden="true"
+              />
             </Link>
           </div>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {data.pillars.map((pillar) => (
-            <article
-              key={pillar.number}
-              className="flex flex-col justify-between rounded-[var(--radius-md)] border border-border-subtle border-t-[3px] border-t-gold bg-card p-6 text-start shadow-[var(--shadow-card)]"
-            >
-              <span className="font-mono text-xs font-semibold tracking-[0.22em] text-gold-text">
-                {pillar.number}
-              </span>
-              <div className="mt-6">
-                <h3 className="font-serif text-xl font-semibold text-primary">
-                  {pillar.title}
-                </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
-                  {pillar.description}
-                </p>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <dl
-          data-surface="dark"
-          className="mt-8 grid grid-cols-1 gap-px overflow-hidden rounded-[var(--radius-lg)] border border-border-gold-soft bg-border-gold-soft shadow-[var(--shadow-panel)] sm:grid-cols-2 lg:grid-cols-4"
-        >
-          {data.statistics.map((stat) => (
+        <dl className="mt-16 grid grid-cols-1 gap-10 border-y border-border-gold-soft/65 py-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+          {data.statistics.map((stat, index) => (
             <div
               key={stat.label}
-              className="flex flex-col justify-between bg-primary p-7 text-start text-on-primary"
+              data-reveal="up"
+              data-reveal-delay={String(Math.min(index, 4))}
+              className={`flex flex-col justify-between text-start ${
+                index > 0 ? "lg:border-s lg:border-border-gold-soft/45 lg:ps-8" : ""
+              }`}
             >
               <div>
-                <dd className="font-serif text-4xl font-semibold text-gold-bright">
+                <dd className="font-serif text-5xl leading-none font-semibold tracking-tight text-gold-bright lg:text-[3.75rem]">
                   {stat.value}
                 </dd>
-                <dt className="mt-2 text-xs font-semibold tracking-[0.14em] text-on-primary-secondary uppercase">
+                <dt className="mt-3.5 text-sm leading-snug font-medium text-on-primary">
                   {stat.label}
                 </dt>
               </div>
@@ -91,6 +100,26 @@ export function FormationVision2030Section({
             </div>
           ))}
         </dl>
+
+        <div className="mt-14 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+          {data.pillars.map((pillar, index) => (
+            <article
+              key={pillar.title}
+              data-reveal="up"
+              data-reveal-delay={String(Math.min(index, 4))}
+              className="border-t-2 border-gold/80 pt-6 text-start"
+            >
+              <h3 className="mt-0 font-serif text-xl leading-snug font-semibold text-on-primary">
+                {pillar.title}
+              </h3>
+              {pillar.description ? (
+                <p className="mt-3 text-sm leading-relaxed text-on-primary-secondary">
+                  {pillar.description}
+                </p>
+              ) : null}
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );

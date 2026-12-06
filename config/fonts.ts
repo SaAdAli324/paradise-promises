@@ -1,6 +1,6 @@
 export type FontPairingId =
-  | "minimal-executive"
   | "editorial-heritage"
+  | "minimal-executive"
   | "royal-monument"
   | "modern-consulting";
 
@@ -11,28 +11,28 @@ export interface FontPairingOption {
   recommended?: boolean;
 }
 
-export const defaultFontPairingId: FontPairingId = "minimal-executive";
+export const defaultFontPairingId: FontPairingId = "editorial-heritage";
 
 export const fontPairingOptions: readonly FontPairingOption[] = [
   {
-    id: "minimal-executive",
-    label: "Outfit & Jakarta",
-    subtitle: "Recommended — Contemporary architectural all-sans Vision 2030 style",
-    recommended: true,
-  },
-  {
     id: "editorial-heritage",
     label: "Playfair & Jakarta",
-    subtitle: "High-contrast editorial serif + warm geometric sans",
-  },
-  {
-    id: "royal-monument",
-    label: "Cinzel & Manrope",
-    subtitle: "Classical engraved crest serif + crisp modern sans",
+    subtitle: "Recommended — Authoritative international editorial serif + crisp sans",
+    recommended: true,
   },
   {
     id: "modern-consulting",
     label: "DM Serif & Inter",
     subtitle: "Sculptural corporate serif + precision advisory UI sans",
+  },
+  {
+    id: "minimal-executive",
+    label: "Outfit & Jakarta",
+    subtitle: "Contemporary architectural all-sans Vision 2030 style",
+  },
+  {
+    id: "royal-monument",
+    label: "Cinzel & Manrope",
+    subtitle: "Classical engraved crest serif + crisp modern sans",
   },
 ] as const;

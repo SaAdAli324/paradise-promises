@@ -1,4 +1,7 @@
-import { ActionLink } from "@/components/ui/action-link";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight, MessageCircle } from "lucide-react";
+import { buildWhatsAppHref } from "@/config/site";
 import type { FormationHomeData } from "@/types/formation";
 
 interface FormationFinalCtaSectionProps {
@@ -8,50 +11,80 @@ interface FormationFinalCtaSectionProps {
 export function FormationFinalCtaSection({
   data,
 }: FormationFinalCtaSectionProps) {
+  const whatsappHref = buildWhatsAppHref(
+    data.whatsappPrefillMessage,
+    "formation"
+  );
+  const isExternalWhatsApp = whatsappHref.startsWith("https://");
+
   return (
     <section
       id="consultation"
+      data-surface="dark"
       aria-labelledby="final-cta-heading"
-      className="mx-auto w-full max-w-[1440px] px-5 py-16 sm:px-8 lg:py-24"
+      className="relative overflow-hidden border-t border-border-gold-soft bg-primary py-24 text-on-primary lg:py-32"
     >
-      <div
-        data-surface="dark"
-        className="relative overflow-hidden rounded-[var(--radius-lg)] border border-border-gold-ring bg-primary p-8 text-start text-on-primary shadow-[var(--shadow-panel)] sm:p-14"
-      >
-        <div
-          aria-hidden="true"
-          className="pp-arch-grid pointer-events-none absolute inset-0"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-3 rounded-[var(--radius-md)] border border-border-gold-soft"
-        />
+      {data.backgroundPhoto ? (
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <Image
+            src={data.backgroundPhoto}
+            alt=""
+            fill
+            sizes="100vw"
+            placeholder="blur"
+            className="object-cover object-center opacity-25"
+          />
+          <div className="absolute inset-0 bg-linear-to-r from-primary via-primary/92 to-primary/70 rtl:bg-linear-to-l" />
+        </div>
+      ) : null}
 
-        <div className="relative z-10 flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
-          <div className="max-w-2xl">
-            <span
-              aria-hidden="true"
-              className="mb-4 block h-2.5 w-2.5 rotate-45 bg-gold-bright"
-            />
+      <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8">
+        <div className="flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-end">
+          <div data-reveal="up" className="max-w-2xl text-start">
+            <div className="inline-flex items-center gap-3">
+              <span aria-hidden="true" className="h-px w-8 bg-gold" />
+              <p className="text-[11px] font-semibold tracking-[0.24em] text-gold-bright uppercase">
+                {data.label}
+              </p>
+            </div>
             <h2
               id="final-cta-heading"
-              className="font-serif text-3xl leading-[1.12] font-semibold tracking-tight text-on-primary sm:text-4xl lg:text-[2.6rem]"
+              className="mt-5 font-serif text-3xl leading-[1.06] font-semibold tracking-[-0.02em] text-on-primary sm:text-4xl lg:text-[3.1rem]"
             >
               {data.heading}
             </h2>
-            <p className="mt-3.5 text-base leading-relaxed text-on-primary-secondary sm:text-lg">
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-on-primary-secondary sm:text-lg">
               {data.summaryLine}
             </p>
           </div>
 
-          <div className="shrink-0">
-            <ActionLink
+          <div
+            data-reveal="up"
+            data-reveal-delay="2"
+            className="flex flex-wrap items-center gap-x-7 gap-y-4"
+          >
+            <Link
               href={data.ctaHref}
-              variant="gold"
-              className="min-h-12 px-7 py-3"
+              className="group inline-flex min-h-12 items-center gap-2.5 rounded-[var(--radius-xs)] bg-gold px-7 py-3.5 text-xs font-semibold tracking-[0.16em] text-primary-deep uppercase transition-colors hover:bg-gold-bright"
             >
-              {data.ctaLabel}
-            </ActionLink>
+              <span>{data.ctaLabel}</span>
+              <ArrowUpRight
+                className="h-4 w-4 transition-transform duration-[var(--duration-fast)] group-hover:-translate-y-0.5 motion-reduce:transition-none"
+                aria-hidden="true"
+              />
+            </Link>
+
+            {isExternalWhatsApp ? (
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-12 items-center gap-2 border-b border-border-white-soft pb-1 text-xs font-semibold tracking-[0.16em] text-on-primary uppercase transition-colors hover:border-gold-bright hover:text-gold-bright"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <span>{data.whatsappCtaLabel}</span>
+              </a>
+            ) : null}
           </div>
         </div>
       </div>

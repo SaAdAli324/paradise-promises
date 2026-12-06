@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { DepartmentContactBox } from "@/components/sections/shared/department-contact-box";
 import { ActionLink } from "@/components/ui/action-link";
 import { DepartmentSeal } from "@/components/ui/department-seal";
 import { StatusBadge } from "@/components/ui/status-badge";
@@ -79,6 +80,8 @@ export function UnderDevelopmentSection({
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-ink-secondary sm:text-base">
             {content.summary}
           </p>
+
+          <DepartmentContactBox departmentId={department.id} />
 
           <div className="mt-7 flex flex-wrap gap-3 border-t border-border-subtle pt-6">
             <ActionLink
