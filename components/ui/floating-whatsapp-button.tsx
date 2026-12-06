@@ -23,7 +23,7 @@ export function FloatingWhatsAppButton({
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with Paradise Formations on WhatsApp"
-      className="fixed end-4 bottom-20 z-[var(--z-header)] inline-flex min-h-11 items-center gap-2.5 rounded-[var(--radius-pill)] border border-gold bg-primary px-4 py-2.5 text-xs font-semibold tracking-[0.12em] text-on-primary uppercase shadow-[var(--shadow-panel)] transition-all duration-[var(--duration-fast)] hover:-translate-y-0.5 hover:bg-primary-hover motion-reduce:transition-none motion-reduce:hover:translate-y-0 print:hidden"
+      className="fixed end-4 bottom-20 z-[var(--z-header)] inline-flex min-h-11 items-center gap-2.5 rounded-[var(--radius-pill)] border border-gold bg-primary px-4 py-2.5 text-xs font-semibold tracking-[0.12em] text-on-primary uppercase shadow-[var(--shadow-panel)] transition-[transform,background-color] duration-[var(--duration-fast)] hover:-translate-y-0.5 hover:bg-primary-hover motion-reduce:transition-none motion-reduce:hover:translate-y-0 print:hidden"
     >
       <MessageCircle className="h-4 w-4 text-gold-bright" aria-hidden="true" />
       <span className="hidden sm:inline">WhatsApp</span>

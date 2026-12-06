@@ -45,13 +45,14 @@ export function DepartmentLoader({
           monogram={monogram}
           size="xl"
           motion="loader"
+          preload
         />
       </div>
 
-      <p className="pp-reveal mt-7 font-serif text-2xl font-semibold tracking-tight text-primary sm:text-3xl">
+      <p className="pp-loader-text mt-7 font-serif text-2xl font-semibold tracking-tight text-primary sm:text-3xl">
         {title}
       </p>
-      <p className="pp-reveal mt-1.5 text-[11px] font-semibold tracking-[0.22em] text-gold-text uppercase">
+      <p className="pp-loader-text mt-1.5 text-[11px] font-semibold tracking-[0.22em] text-gold-text uppercase">
         {subtitle}
       </p>
 

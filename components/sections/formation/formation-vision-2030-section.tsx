@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { AnimatedMetricValue } from "@/components/ui/animated-metric-value";
 import type { FormationHomeData } from "@/types/formation";
 
 interface FormationVision2030SectionProps {
@@ -86,7 +87,7 @@ export function FormationVision2030Section({
             >
               <div>
                 <dd className="font-serif text-5xl leading-none font-semibold tracking-tight text-gold-bright lg:text-[3.75rem]">
-                  {stat.value}
+                  <AnimatedMetricValue value={stat.value} />
                 </dd>
                 <dt className="mt-3.5 text-sm leading-snug font-medium text-on-primary">
                   {stat.label}

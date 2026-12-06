@@ -2,8 +2,14 @@
 
 // Client design-review control — defaults to Recommended (Royal Emerald + Playfair & Jakarta + Palm & Plane).
 import { useState } from "react";
-import { LoaderPreviewOverlay } from "@/components/ui/loader-preview-overlay";
+import dynamic from "next/dynamic";
 import { PreviewSection } from "@/components/ui/preview-section";
+
+const LoaderPreviewOverlay = dynamic(() =>
+  import("@/components/ui/loader-preview-overlay").then(
+    (mod) => mod.LoaderPreviewOverlay
+  )
+);
 import {
   backgroundOptions,
   defaultBackgroundId,

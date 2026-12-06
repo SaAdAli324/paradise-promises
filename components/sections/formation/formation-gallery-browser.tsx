@@ -90,7 +90,7 @@ export function FormationGalleryBrowser({
               key={item.id}
               type="button"
               onClick={() => setLightboxId(item.id)}
-              className="group flex flex-col overflow-hidden rounded-[var(--radius-sm)] border border-border-strong/60 bg-page text-start shadow-[var(--shadow-card)] transition-all hover:-translate-y-0.5 hover:border-gold"
+              className="group flex flex-col overflow-hidden rounded-[var(--radius-sm)] border border-border-strong/60 bg-page text-start shadow-[var(--shadow-card)] transition-[transform,border-color] hover:-translate-y-0.5 hover:border-gold"
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden">
                 {item.image ? (

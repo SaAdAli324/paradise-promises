@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import { GatewayLaunchCard } from "@/components/sections/gateway/gateway-launch-card";
 import { DepartmentSeal } from "@/components/ui/department-seal";
 import { StatusBadge } from "@/components/ui/status-badge";
 import type { GatewayDepartmentCardContent } from "@/types/department";
@@ -21,10 +21,9 @@ export function DepartmentCard({ card, staggerIndex }: DepartmentCardProps) {
   const revealClass = staggerClasses[staggerIndex] ?? "pp-reveal";
 
   return (
-    <Link
+    <GatewayLaunchCard
+      departmentId={department.id}
       href={department.href}
-      transitionTypes={["nav-forward"]}
-      data-surface="dark"
       className={`group relative flex min-h-[380px] min-w-0 basis-0 flex-col justify-between overflow-hidden rounded-[var(--radius-md)] border border-border-primary-subtle bg-primary-deep text-start shadow-[var(--shadow-panel)] transition-[flex-grow,border-color,box-shadow] duration-[var(--duration-accordion)] ease-[var(--ease-silky)] hover:border-gold hover:shadow-[var(--shadow-panel-hover)] focus-visible:border-gold motion-reduce:transition-none sm:min-h-[420px] lg:min-h-0 ${revealClass} ${
         isActive
           ? "lg:flex-[1.3] lg:hover:flex-[1.72] lg:focus-visible:flex-[1.72]"
@@ -33,7 +32,7 @@ export function DepartmentCard({ card, staggerIndex }: DepartmentCardProps) {
     >
       <span
         aria-hidden="true"
-        className={`pp-origin-inline-start pointer-events-none absolute inset-x-0 top-0 z-20 h-[3px] bg-gold will-change-transform transition-transform duration-[var(--duration-accordion)] ease-[var(--ease-silky)] motion-reduce:transition-none ${
+        className={`pp-origin-inline-start pointer-events-none absolute inset-x-0 top-0 z-20 h-[3px] bg-gold transition-transform duration-[var(--duration-accordion)] ease-[var(--ease-silky)] motion-reduce:transition-none ${
           isActive
             ? "scale-x-100"
             : "scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100"
@@ -44,10 +43,10 @@ export function DepartmentCard({ card, staggerIndex }: DepartmentCardProps) {
         src={department.showcaseImage}
         alt={department.showcaseImageAlt}
         fill
-        sizes="(max-width: 1023px) 100vw, 42vw"
+        sizes="(max-width: 1023px) 100vw, 36vw"
         placeholder="blur"
-        priority
-        className="object-cover object-center will-change-transform transition-transform duration-[760ms] ease-[var(--ease-silky)] group-hover:scale-[1.05] group-focus-visible:scale-[1.05] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+        preload={staggerIndex === 0}
+        className="object-cover object-center transition-transform duration-[760ms] ease-[var(--ease-silky)] group-hover:scale-[1.05] group-focus-visible:scale-[1.05] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
       />
 
       <div
@@ -62,6 +61,7 @@ export function DepartmentCard({ card, staggerIndex }: DepartmentCardProps) {
           monogram={department.monogram}
           logoFit={department.logoFit}
           size="md"
+          preload={staggerIndex === 0}
         />
 
         <div className="flex flex-col items-end gap-2">
@@ -110,7 +110,7 @@ export function DepartmentCard({ card, staggerIndex }: DepartmentCardProps) {
             <span className="truncate">{ctaLabel}</span>
             <span
               aria-hidden="true"
-              className={`pp-origin-inline-start h-0.5 w-6 shrink-0 will-change-transform transition-transform duration-[450ms] ease-[var(--ease-silky)] group-hover:scale-x-150 motion-reduce:transition-none motion-reduce:group-hover:scale-x-100 ${
+              className={`pp-origin-inline-start h-0.5 w-6 shrink-0 transition-transform duration-[450ms] ease-[var(--ease-silky)] group-hover:scale-x-150 motion-reduce:transition-none motion-reduce:group-hover:scale-x-100 ${
                 isActive
                   ? "bg-primary-deep"
                   : "bg-gold-bright group-hover:bg-primary-deep"
@@ -119,6 +119,6 @@ export function DepartmentCard({ card, staggerIndex }: DepartmentCardProps) {
           </span>
         </div>
       </div>
-    </Link>
+    </GatewayLaunchCard>
   );
 }

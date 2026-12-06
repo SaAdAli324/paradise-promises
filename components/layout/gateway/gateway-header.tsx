@@ -24,6 +24,7 @@ export function GatewayHeader() {
             monogram="PP"
             size="sm"
             logoFit="standard"
+            preload
           />
           <span className="font-serif text-xl font-bold tracking-[0.06em] text-header-brand sm:text-2xl">
             {header.departmentName}

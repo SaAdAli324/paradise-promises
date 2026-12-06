@@ -1,3 +1,4 @@
+import { AnimatedMetricValue } from "@/components/ui/animated-metric-value";
 import { FormationSectionHeader } from "@/components/sections/formation/formation-section-header";
 import { getFormationIcon } from "@/lib/formation-icons";
 import type { FormationAboutData } from "@/types/formation-pages";
@@ -36,7 +37,7 @@ export function FormationAboutTrustSections({
                 }
               >
                 <dd className="font-serif text-4xl font-semibold tracking-tight text-primary">
-                  {item.value}
+                  <AnimatedMetricValue value={item.value} />
                 </dd>
                 <dt className="mt-3 text-sm leading-relaxed font-medium text-ink-secondary">
                   {item.label}

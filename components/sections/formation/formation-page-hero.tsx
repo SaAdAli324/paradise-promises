@@ -44,7 +44,7 @@ export function FormationPageHero({
           src={photo}
           alt=""
           fill
-          priority
+          preload
           sizes="100vw"
           placeholder="blur"
           className="object-cover object-center"

@@ -87,19 +87,6 @@ body {
   background-image: var(--scrim-panel-rest);
 }
 
-.pp-fixed-bg {
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: scroll;
-}
-
-@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  .pp-fixed-bg {
-    background-attachment: fixed;
-  }
-}
-
 .pp-placeholder-light {
   background-image: linear-gradient(
     135deg,

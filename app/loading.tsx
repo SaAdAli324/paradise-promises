@@ -4,7 +4,7 @@ import { siteConfig } from "@/config/site";
 export default function RootLoading() {
   return (
     <DepartmentLoader
-      title={siteConfig.brandName}
+      title={siteConfig.groupName}
       subtitle="Corporate Department Gateway"
       logo={siteConfig.logo}
       logoAlt={siteConfig.logoAlt}

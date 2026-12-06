@@ -47,6 +47,7 @@ export function FormationHeader() {
             logoFit={department.logoFit}
             monogram={department.monogram}
             size="sm"
+            preload
           />
           <span className="font-serif text-lg leading-tight font-bold tracking-[0.04em] whitespace-nowrap text-header-brand sm:text-xl">
             {department.name}

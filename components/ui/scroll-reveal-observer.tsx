@@ -62,7 +62,7 @@ export function ScrollRevealObserver() {
       const timerId = window.setTimeout(() => {
         fallbackTimers.delete(timerId);
         finishReveal();
-      }, 950 + delayStep * 95);
+      }, 750 + delayStep * 70);
 
       fallbackTimers.add(timerId);
     };
@@ -80,11 +80,15 @@ export function ScrollRevealObserver() {
           }
         }
       },
-      { rootMargin: "0px 0px -7% 0px", threshold: 0.08 }
+      { rootMargin: "0px 0px -4% 0px", threshold: 0.01 }
     );
 
-    for (const el of elements) {
-      if (el.getBoundingClientRect().top < foldLine) {
+    // Batch all layout reads before DOM writes to prevent forced synchronous reflows.
+    const tops = elements.map((el) => el.getBoundingClientRect().top);
+    for (let i = 0; i < elements.length; i += 1) {
+      const el = elements[i];
+      if (!el) continue;
+      if ((tops[i] ?? 0) < foldLine) {
         el.dataset.revealState = "done";
       } else {
         el.dataset.revealState = "hidden";

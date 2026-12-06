@@ -15,6 +15,19 @@
   animation: none;
 }
 
+::view-transition-group(pp-route-curtain) {
+  animation: none;
+  z-index: 200;
+}
+
+::view-transition-old(pp-route-curtain) {
+  display: none;
+}
+
+::view-transition-new(pp-route-curtain) {
+  animation: none;
+}
+
 ::view-transition-old(.nav-forward) {
   --slide-offset: -20px;
   animation:
@@ -52,7 +65,7 @@
   transform-origin: right center;
 }
 
-/* Sovereign Gold route-transition progress rail (synced to 1s transition) */
+/* Sovereign Gold route-transition progress rail */
 .pp-route-rail-bar {
   background-image: linear-gradient(
     90deg,
@@ -60,29 +73,28 @@
     var(--brand-gold-bright) 55%,
     var(--brand-gold) 100%
   );
-  animation: pp-route-sweep 1000ms var(--ease-standard) both;
+  animation: pp-route-sweep 480ms var(--ease-standard) both;
 }
 
-/* 1-second branded navigation curtain (runs on client route changes only; never blocks SSR LCP) */
-.pp-nav-curtain {
-  animation: pp-curtain-lifecycle 1000ms var(--ease-standard) forwards;
+.pp-loader-text {
+  animation: pp-rise 220ms var(--ease-standard) both;
 }
 
-/* Synchronized architectural entrance — begins as the 1s loader curtain lifts */
+/* Synchronized architectural entrance */
 .pp-reveal {
-  animation: pp-rise 520ms var(--ease-standard) 680ms both;
+  animation: pp-rise 420ms var(--ease-standard) both;
 }
 
 .pp-reveal-stagger-0 {
-  animation: pp-panel-rise 560ms var(--ease-standard) 740ms both;
+  animation: pp-panel-rise 440ms var(--ease-standard) 40ms both;
 }
 
 .pp-reveal-stagger-1 {
-  animation: pp-panel-rise 560ms var(--ease-standard) 830ms both;
+  animation: pp-panel-rise 440ms var(--ease-standard) 100ms both;
 }
 
 .pp-reveal-stagger-2 {
-  animation: pp-panel-rise 560ms var(--ease-standard) 920ms both;
+  animation: pp-panel-rise 440ms var(--ease-standard) 160ms both;
 }
 
 /* Branded dual-ring crest loader */
@@ -197,36 +209,6 @@
   }
 }
 
-@keyframes pp-curtain-lifecycle {
-  0% {
-    opacity: 1;
-    transform: translateY(0);
-    visibility: visible;
-    pointer-events: auto;
-  }
-  66% {
-    opacity: 1;
-    transform: translateY(0);
-    visibility: visible;
-    pointer-events: auto;
-  }
-  68% {
-    pointer-events: none;
-  }
-  99% {
-    opacity: 0;
-    transform: translateY(-14px);
-    visibility: visible;
-    pointer-events: none;
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-14px);
-    visibility: hidden;
-    pointer-events: none;
-  }
-}
-
 @keyframes pp-spin {
   to {
     transform: rotate(360deg);
@@ -299,7 +281,10 @@
    Negative delays start every slide mid-cycle so slide 0 is visible on first paint. */
 .pp-hero-slide {
   animation: pp-hero-slide 28s linear infinite both;
-  will-change: opacity, transform;
+}
+
+[data-hero-paused="true"] .pp-hero-slide {
+  animation-play-state: paused;
 }
 .pp-hero-slide-0 {
   animation-delay: -28s;
@@ -357,33 +342,34 @@
 [data-reveal][data-reveal-state="revealing"] {
   opacity: 1;
   transform: none;
+  will-change: opacity, transform;
   transition:
-    opacity 720ms var(--ease-silky) var(--pp-reveal-delay, 0ms),
-    transform 760ms var(--ease-silky) var(--pp-reveal-delay, 0ms);
+    opacity 560ms var(--ease-silky) var(--pp-reveal-delay, 0ms),
+    transform 600ms var(--ease-silky) var(--pp-reveal-delay, 0ms);
 }
 
 [data-reveal="line"][data-reveal-state="revealing"] {
-  transition: transform 900ms var(--ease-silky) var(--pp-reveal-delay, 0ms);
+  transition: transform 720ms var(--ease-silky) var(--pp-reveal-delay, 0ms);
 }
 
 [data-reveal-delay="1"] {
-  --pp-reveal-delay: 90ms;
+  --pp-reveal-delay: 65ms;
 }
 
 [data-reveal-delay="2"] {
-  --pp-reveal-delay: 180ms;
+  --pp-reveal-delay: 130ms;
 }
 
 [data-reveal-delay="3"] {
-  --pp-reveal-delay: 270ms;
+  --pp-reveal-delay: 195ms;
 }
 
 [data-reveal-delay="4"] {
-  --pp-reveal-delay: 360ms;
+  --pp-reveal-delay: 260ms;
 }
 
 [data-reveal-delay="5"] {
-  --pp-reveal-delay: 450ms;
+  --pp-reveal-delay: 325ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -398,6 +384,7 @@
   .pp-reveal-stagger-0,
   .pp-reveal-stagger-1,
   .pp-reveal-stagger-2,
+  .pp-loader-text,
   .pp-route-rail-bar,
   .pp-loader-orbit,
   .pp-loader-orbit-reverse,
@@ -416,10 +403,6 @@
   .pp-seal-halo,
   .pp-route-rail-bar {
     opacity: 0 !important;
-  }
-
-  .pp-nav-curtain {
-    display: none !important;
   }
 
   .pp-hero-slide {

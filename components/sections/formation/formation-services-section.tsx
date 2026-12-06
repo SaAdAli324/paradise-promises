@@ -113,7 +113,7 @@ export function FormationServicesSection({
                         aria-hidden="true"
                       />
                       <ArrowUpRight
-                        className={`h-4 w-4 transition-all duration-[var(--duration-fast)] group-hover:-translate-y-0.5 motion-reduce:transition-none ${tone.arrow}`}
+                        className={`h-4 w-4 transition-[transform,color] duration-[var(--duration-fast)] group-hover:-translate-y-0.5 motion-reduce:transition-none ${tone.arrow}`}
                         aria-hidden="true"
                       />
                     </div>

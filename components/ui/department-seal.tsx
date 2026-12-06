@@ -10,6 +10,7 @@ interface DepartmentSealProps {
   size?: "sm" | "md" | "lg" | "xl";
   motion?: DepartmentSealMotion;
   logoFit?: LogoFit;
+  preload?: boolean;
 }
 
 const sizeClasses = {
@@ -45,6 +46,7 @@ export function DepartmentSeal({
   size = "md",
   motion = "interactive",
   logoFit = "standard",
+  preload = false,
 }: DepartmentSealProps) {
   if (!logo) {
     return (
@@ -68,7 +70,7 @@ export function DepartmentSeal({
         src={logo}
         alt={alt}
         sizes={imageSizes[size]}
-        priority
+        preload={preload}
         className={`h-full w-full rounded-full object-contain ${logoFitClasses[logoFit]}`}
       />
     </span>

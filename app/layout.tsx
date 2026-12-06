@@ -10,6 +10,7 @@ import {
   Playfair_Display,
   Plus_Jakarta_Sans,
 } from "next/font/google";
+import { GatewayLaunchOverlay } from "@/components/ui/gateway-launch-overlay";
 import { RouteProgressBar } from "@/components/ui/route-progress-bar";
 import { RouteTransitionLoader } from "@/components/ui/route-transition-loader";
 import { SkipLink } from "@/components/ui/skip-link";
@@ -40,6 +41,7 @@ const cinzel = Cinzel({
   subsets: ["latin"],
   weight: ["500", "600", "700"],
   display: "swap",
+  preload: false,
 });
 
 const manrope = Manrope({
@@ -47,6 +49,7 @@ const manrope = Manrope({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
+  preload: false,
 });
 
 const dmSerifDisplay = DM_Serif_Display({
@@ -55,6 +58,7 @@ const dmSerifDisplay = DM_Serif_Display({
   weight: ["400"],
   style: ["normal", "italic"],
   display: "swap",
+  preload: false,
 });
 
 const inter = Inter({
@@ -62,6 +66,7 @@ const inter = Inter({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
+  preload: false,
 });
 
 const outfit = Outfit({
@@ -69,12 +74,14 @@ const outfit = Outfit({
   subsets: ["latin"],
   weight: ["500", "600", "700"],
   display: "swap",
+  preload: false,
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-code",
   subsets: ["latin"],
   display: "swap",
+  preload: false,
 });
 
 const fontVariables = [
@@ -111,6 +118,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SkipLink />
         <Suspense fallback={null}>
           <RouteProgressBar />
+          <GatewayLaunchOverlay />
           <RouteTransitionLoader />
         </Suspense>
         {children}

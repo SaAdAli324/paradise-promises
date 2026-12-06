@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import type { HeroSlide } from "@/types/formation";
 
@@ -15,8 +18,31 @@ const slideClasses = [
 export function FormationHeroBackground({
   slides,
 }: FormationHeroBackgroundProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry) {
+          el.dataset.heroPaused = entry.isIntersecting ? "false" : "true";
+        }
+      },
+      { threshold: 0 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div
+      ref={containerRef}
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden bg-primary-deep"
     >
@@ -31,7 +57,9 @@ export function FormationHeroBackground({
             fill
             sizes="100vw"
             placeholder="blur"
-            priority={index === 0}
+            preload={index === 0}
+            loading={index === 0 ? "eager" : "lazy"}
+            decoding="async"
             className="object-cover object-center"
           />
         </div>

@@ -95,7 +95,7 @@ export function FormationDirectoryGrid({
                   <div>
                     <div className="flex items-start justify-between">
                       <Icon className={`h-8 w-8 shrink-0 transition-colors ${tone.icon}`} strokeWidth={1.65} aria-hidden="true" />
-                      <ArrowUpRight className={`h-4 w-4 transition-all group-hover:-translate-y-0.5 ${tone.arrow}`} aria-hidden="true" />
+                      <ArrowUpRight className={`h-4 w-4 transition-[transform,color] group-hover:-translate-y-0.5 ${tone.arrow}`} aria-hidden="true" />
                     </div>
                     {item.badgeText ? (
                       <p className={`mt-4 text-[11px] font-semibold tracking-[0.14em] uppercase transition-colors ${tone.badge}`}>

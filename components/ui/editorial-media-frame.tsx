@@ -61,7 +61,7 @@ export function EditorialMediaFrame({
         fill
         sizes={sizes}
         placeholder="blur"
-        priority={priority}
+        preload={priority}
         className={`object-cover ${objectPosition === "top" ? "object-top" : "object-center"}`}
       />
     </div>

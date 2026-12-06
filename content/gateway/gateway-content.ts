@@ -25,7 +25,7 @@ const gatewayCtas = {
 
 export function getGatewayContent(): GatewayContent {
   return {
-    eyebrow: `${siteConfig.brandName} · Kingdom of ${siteConfig.marketLabel}`,
+    eyebrow: `${siteConfig.groupName} · Kingdom of ${siteConfig.marketLabel}`,
     headingLead: "One Corporate Group.",
     headingAccent: "Three Dedicated Divisions.",
     summary:
@@ -42,7 +42,7 @@ export function getGatewayContent(): GatewayContent {
 export function getGatewayHeaderMeta(): DepartmentHeaderContent {
   const formation = getDepartmentById("formation");
   return {
-    departmentName: siteConfig.brandName,
+    departmentName: siteConfig.groupName,
     backLabel: formation.shortName,
     backHref: formation.href,
     statusLabel: `Kingdom of ${siteConfig.marketLabel}`,

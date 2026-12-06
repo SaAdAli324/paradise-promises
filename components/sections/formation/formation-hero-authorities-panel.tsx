@@ -16,7 +16,7 @@ export function FormationHeroAuthoritiesPanel({
         return (
           <li
             key={portal.name}
-            className="group relative flex flex-col justify-between overflow-hidden rounded-[var(--radius-sm)] border border-border-strong/70 bg-card px-5 py-5 text-start shadow-[var(--shadow-panel)] transition-all duration-[var(--duration-base)] ease-[var(--ease-standard)] hover:-translate-y-1 hover:border-gold hover:shadow-[var(--shadow-panel-hover)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:last:col-span-2 md:last:col-span-1 xl:px-6 xl:py-5"
+            className="group relative flex flex-col justify-between overflow-hidden rounded-[var(--radius-sm)] border border-border-strong/70 bg-card px-5 py-5 text-start shadow-[var(--shadow-panel)] transition-[transform,border-color,box-shadow] duration-[var(--duration-base)] ease-[var(--ease-standard)] hover:-translate-y-1 hover:border-gold hover:shadow-[var(--shadow-panel-hover)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:last:col-span-2 md:last:col-span-1 xl:px-6 xl:py-5"
           >
             <span
               aria-hidden="true"

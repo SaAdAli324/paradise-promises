@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { AnimatedMetricValue } from "@/components/ui/animated-metric-value";
 import { EditorialMediaFrame } from "@/components/ui/editorial-media-frame";
 import type { FormationHomeData } from "@/types/formation";
 
@@ -76,7 +77,7 @@ export function FormationAboutMissionSection({
                   }
                 >
                   <dd className="font-serif text-3xl leading-none font-semibold tracking-tight text-primary sm:text-4xl">
-                    {metric.value}
+                    <AnimatedMetricValue value={metric.value} />
                   </dd>
                   <dt className="mt-2.5 text-xs leading-relaxed font-medium text-ink-secondary">
                     {metric.label}

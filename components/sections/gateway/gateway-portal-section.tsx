@@ -24,7 +24,7 @@ export function GatewayPortalSection({ content }: GatewayPortalSectionProps) {
           fill
           sizes="100vw"
           placeholder="blur"
-          priority
+          preload
           className="object-cover object-bottom"
         />
         <div className="pp-custom-horizon-veil absolute inset-0" />
@@ -40,7 +40,6 @@ export function GatewayPortalSection({ content }: GatewayPortalSectionProps) {
           fill
           sizes="100vw"
           placeholder="blur"
-          priority
           className="object-cover object-bottom"
         />
         <div className="pp-horizon-veil absolute inset-0" />

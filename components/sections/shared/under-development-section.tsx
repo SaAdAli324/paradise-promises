@@ -30,7 +30,7 @@ export function UnderDevelopmentSection({
             fill
             sizes="(max-width: 767px) 100vw, 40vw"
             placeholder="blur"
-            priority
+            preload
             className="object-cover object-center"
           />
           <div
@@ -44,6 +44,7 @@ export function UnderDevelopmentSection({
               monogram={department.monogram}
               logoFit={department.logoFit}
               size="lg"
+              preload
             />
           </div>
         </div>

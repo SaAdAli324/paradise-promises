@@ -1,5 +1,5 @@
+import Image from "next/image";
 import { getFormationIcon } from "@/lib/formation-icons";
-import { buildOptimizedBackgroundImage } from "@/lib/image-background";
 import type { FormationHomeData } from "@/types/formation";
 
 interface FormationProcessSectionProps {
@@ -9,21 +9,21 @@ interface FormationProcessSectionProps {
 export function FormationProcessSection({
   data,
 }: FormationProcessSectionProps) {
-  const backgroundImage = data.backgroundPhoto
-    ? buildOptimizedBackgroundImage(data.backgroundPhoto)
-    : undefined;
-
   return (
     <section
       data-surface="dark"
       aria-labelledby="process-heading"
       className="relative overflow-hidden border-y border-border-gold-soft bg-primary py-20 text-on-primary transition-colors duration-[var(--duration-base)] motion-reduce:transition-none lg:py-32"
     >
-      {backgroundImage ? (
+      {data.backgroundPhoto ? (
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div
-            className="pp-fixed-bg absolute inset-0 opacity-40"
-            style={{ backgroundImage }}
+          <Image
+            src={data.backgroundPhoto}
+            alt=""
+            fill
+            sizes="100vw"
+            placeholder="blur"
+            className="object-cover object-center opacity-40"
           />
           <div className="absolute inset-0 bg-linear-to-b from-primary/78 via-primary/65 to-primary-deep/88" />
         </div>

@@ -30,6 +30,7 @@ export interface SocialLinkItem {
 
 export interface SiteConfig {
   brandName: string;
+  groupName: string;
   marketLabel: string;
   copyrightYear: number;
   logo: StaticImageData;
@@ -46,6 +47,7 @@ export interface SiteConfig {
 
 export const siteConfig: SiteConfig = {
   brandName: "Paradise Promises",
+  groupName: "Paradise Promises Group",
   marketLabel: "Saudi Arabia",
   copyrightYear: 2026,
   logo: paradisePromisesGroupLogo,
