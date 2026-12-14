@@ -51,7 +51,7 @@ export function GatewayPortalSection({ content }: GatewayPortalSectionProps) {
           </p>
         </div>
 
-        <div className="flex flex-1 flex-col gap-3.5 lg:h-[calc(100dvh-230px)] lg:min-h-[480px] lg:max-h-[720px] lg:flex-row">
+        <div className="flex flex-1 flex-col gap-3.5 lg:h-[calc(100dvh-230px)] lg:min-h-[500px] lg:max-h-[720px] lg:flex-row">
           {content.cards.map((card, index) => (
             <DepartmentCard
               key={card.department.id}

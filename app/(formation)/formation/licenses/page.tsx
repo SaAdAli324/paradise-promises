@@ -19,10 +19,18 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Licenses Overview — Paradise Formations",
+  title: "Saudi MISA Investment & Business Licenses Guide — Paradise Formations",
   description:
-    "Compare all ten Saudi business and MISA investment licenses: issuing authorities, allowed activities, eligibility, and application steps.",
+    "Compare all ten Saudi business and MISA investment licenses: Services, Trading, Entrepreneur, Professional, Industrial, Mining, Real Estate, Agricultural, and TGA transport licenses.",
   canonicalPath: "/formation/licenses",
+  keywords: [
+    "MISA license Saudi Arabia",
+    "Saudi investment license types",
+    "Saudi trading license foreign ownership",
+    "Saudi entrepreneur license MISA",
+    "TGA transport license Saudi Arabia",
+    "Saudi services license",
+  ],
 });
 
 export default function FormationLicensesPage() {

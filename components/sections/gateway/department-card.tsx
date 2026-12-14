@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { GatewayLaunchCard } from "@/components/sections/gateway/gateway-launch-card";
+import Link from "next/link";
 import { DepartmentSeal } from "@/components/ui/department-seal";
 import { StatusBadge } from "@/components/ui/status-badge";
 import type { GatewayDepartmentCardContent } from "@/types/department";
@@ -21,10 +21,9 @@ export function DepartmentCard({ card, staggerIndex }: DepartmentCardProps) {
   const revealClass = staggerClasses[staggerIndex] ?? "pp-reveal";
 
   return (
-    <GatewayLaunchCard
-      departmentId={department.id}
+    <Link
       href={department.href}
-      className={`group relative flex min-h-[380px] min-w-0 basis-0 flex-col justify-between overflow-hidden rounded-[var(--radius-md)] border border-border-primary-subtle bg-primary-deep text-start shadow-[var(--shadow-panel)] lg:transition-[flex-grow,border-color,box-shadow] lg:duration-[var(--duration-accordion)] lg:ease-[var(--ease-silky)] hover:border-gold hover:shadow-[var(--shadow-panel-hover)] focus-visible:border-gold motion-reduce:transition-none sm:min-h-[420px] lg:min-h-0 ${revealClass} ${
+      className={`group relative flex min-h-[380px] min-w-0 flex-col justify-between overflow-hidden rounded-[var(--radius-md)] border border-border-primary-subtle bg-primary-deep text-start shadow-[var(--shadow-panel)] lg:basis-0 lg:transition-[flex-grow,border-color,box-shadow] lg:duration-[var(--duration-accordion)] lg:ease-[var(--ease-silky)] hover:border-gold hover:shadow-[var(--shadow-panel-hover)] focus-visible:border-gold motion-reduce:transition-none sm:min-h-[420px] lg:min-h-0 ${revealClass} ${
         isActive
           ? "lg:flex-[1.3] lg:hover:flex-[1.72] lg:focus-visible:flex-[1.72]"
           : "lg:flex-1 lg:hover:flex-[1.58] lg:focus-visible:flex-[1.58]"
@@ -76,7 +75,7 @@ export function DepartmentCard({ card, staggerIndex }: DepartmentCardProps) {
         </div>
       </div>
 
-      <div className="relative z-10 mt-auto p-5 pt-14 sm:p-6 sm:pt-16">
+      <div className="relative z-10 mt-auto p-5 pt-8 sm:p-6 sm:pt-12">
         <p className="text-[11px] font-semibold tracking-[0.2em] text-gold-bright uppercase">
           {categoryLabel}
         </p>
@@ -119,6 +118,6 @@ export function DepartmentCard({ card, staggerIndex }: DepartmentCardProps) {
           </span>
         </div>
       </div>
-    </GatewayLaunchCard>
+    </Link>
   );
 }

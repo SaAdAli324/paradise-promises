@@ -13,10 +13,16 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Contact Us — Paradise Formations",
+  title: "Contact Paradise Formations — Madinah Saudi Business Setup Desk",
   description:
-    "Send an inquiry or reach our Madinah office directly by phone, WhatsApp, or email to plan your Saudi Arabia company formation.",
+    "Book a Saudi company formation consultation or contact our Madinah office (+966 59 829 3578) by phone, WhatsApp, or email for MISA licensing and CR registration guidance.",
   canonicalPath: "/formation/contact",
+  keywords: [
+    "contact Paradise Formations",
+    "Saudi company formation consultation",
+    "Madinah business setup office",
+    "MISA license advisor Saudi Arabia",
+  ],
 });
 
 export default function FormationContactPage() {

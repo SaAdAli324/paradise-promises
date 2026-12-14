@@ -38,10 +38,21 @@ export async function generateMetadata({
     });
   }
 
+  const seoTitle = /saudi/i.test(service.title)
+    ? `${service.title} — Paradise Formations`
+    : `${service.title} in Saudi Arabia — Paradise Formations`;
+
   return buildPageMetadata({
-    title: `${service.title} — Paradise Formations`,
+    title: seoTitle,
     description: service.shortSummary,
     canonicalPath: `/formation/services/${service.slug}`,
+    keywords: [
+      service.title,
+      `${service.title} Saudi Arabia`,
+      `${service.title} KSA`,
+      "Saudi company formation",
+      "Paradise Formations",
+    ],
   });
 }
 

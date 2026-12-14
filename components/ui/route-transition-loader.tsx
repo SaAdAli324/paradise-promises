@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { DepartmentLoader } from "@/components/ui/department-loader";
 import { departmentsConfig } from "@/config/departments";
 import { siteConfig } from "@/config/site";
-import { consumeCardLaunchSuppression } from "@/lib/gateway-launch";
 
 type DepartmentBucket = "gateway" | "formation" | "travel" | "third";
 
@@ -55,10 +54,8 @@ export function RouteTransitionLoader() {
 
   if (bucket !== prevBucket) {
     setPrevBucket(bucket);
-    if (!consumeCardLaunchSuppression()) {
-      setActiveBucket(bucket);
-      setIsExiting(false);
-    }
+    setActiveBucket(bucket);
+    setIsExiting(false);
   }
 
   useEffect(() => {
@@ -77,11 +74,11 @@ export function RouteTransitionLoader() {
       return () => window.clearTimeout(immediateTimer);
     }
 
-    const exitTimer = window.setTimeout(() => setIsExiting(true), 420);
+    const exitTimer = window.setTimeout(() => setIsExiting(true), 220);
     const unmountTimer = window.setTimeout(() => {
       setActiveBucket(null);
       setIsExiting(false);
-    }, 680);
+    }, 420);
 
     return () => {
       window.clearTimeout(exitTimer);

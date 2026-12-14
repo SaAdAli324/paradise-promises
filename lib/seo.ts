@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import { siteConfig } from "@/config/site";
+import { getDepartmentContact, siteConfig } from "@/config/site";
 
 interface PageMetadataInput {
   title: string;
   description: string;
   canonicalPath: string;
+  keywords?: readonly string[];
+  openGraphType?: "website" | "article";
 }
 
 export interface BreadcrumbItem {
@@ -19,6 +21,13 @@ export interface ServiceJsonLdInput {
   path: string;
 }
 
+export interface ArticleJsonLdInput {
+  title: string;
+  description: string;
+  authorName: string;
+  path: string;
+}
+
 export interface FaqJsonLdItem {
   question: string;
   answer: string;
@@ -28,18 +37,36 @@ export function buildPageMetadata({
   title,
   description,
   canonicalPath,
+  keywords,
+  openGraphType = "website",
 }: PageMetadataInput): Metadata {
+  const absoluteUrl = `${siteConfig.canonicalBaseUrl}${canonicalPath}`;
+
   return {
     title,
     description,
+    ...(keywords && keywords.length > 0 ? { keywords: [...keywords] } : {}),
     alternates: {
       canonical: canonicalPath,
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
     },
     openGraph: {
       title,
       description,
-      type: "website",
-      siteName: siteConfig.brandName,
+      url: absoluteUrl,
+      type: openGraphType,
+      locale: "en_US",
+      siteName: siteConfig.groupName,
     },
     twitter: {
       card: "summary_large_image",
@@ -49,16 +76,35 @@ export function buildPageMetadata({
   };
 }
 
-export function buildOrganizationJsonLd() {
-  const primaryOffice = siteConfig.offices[0];
+export function buildWebSiteJsonLd() {
   return {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": "WebSite",
     name: siteConfig.groupName,
-    alternateName: siteConfig.brandName,
+    alternateName: [siteConfig.brandName, "Paradise Formations", "شركة ضمان الملاذ"],
+    url: siteConfig.canonicalBaseUrl,
+  };
+}
+
+export function buildOrganizationJsonLd() {
+  const primaryOffice = siteConfig.offices[0];
+  const formationContact = getDepartmentContact("formation");
+  const primaryPhone = formationContact.phones[0]?.display;
+  const socialUrls = formationContact.socials
+    .map((social) => social.href)
+    .filter((href): href is string => Boolean(href));
+
+  return {
+    "@context": "https://schema.org",
+    "@type": ["Organization", "ProfessionalService"],
+    name: siteConfig.groupName,
+    alternateName: [siteConfig.brandName, "Paradise Formations", "شركة ضمان الملاذ"],
     url: siteConfig.canonicalBaseUrl,
     logo: `${siteConfig.canonicalBaseUrl}/icons/icon-512.png`,
+    areaServed: siteConfig.marketLabel,
     ...(siteConfig.contactEmailHref ? { email: siteConfig.contactEmail } : {}),
+    ...(primaryPhone ? { telephone: primaryPhone } : {}),
+    ...(socialUrls.length > 0 ? { sameAs: socialUrls } : {}),
     ...(primaryOffice
       ? {
           address: {
@@ -98,9 +144,33 @@ export function buildServiceJsonLd(input: ServiceJsonLdInput) {
     areaServed: input.areaServed,
     provider: {
       "@type": "Organization",
-      name: siteConfig.brandName,
+      name: siteConfig.groupName,
+      url: baseUrl,
     },
     url: `${baseUrl}${input.path}`,
+  };
+}
+
+export function buildArticleJsonLd(input: ArticleJsonLdInput) {
+  const baseUrl = siteConfig.canonicalBaseUrl;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: input.title,
+    description: input.description,
+    author: {
+      "@type": "Person",
+      name: input.authorName,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: siteConfig.groupName,
+      logo: {
+        "@type": "ImageObject",
+        url: `${baseUrl}/icons/icon-512.png`,
+      },
+    },
+    mainEntityOfPage: `${baseUrl}${input.path}`,
   };
 }
 

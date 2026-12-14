@@ -37,10 +37,22 @@ export async function generateMetadata({
     });
   }
 
+  const seoTitle = /saudi/i.test(license.title)
+    ? `${license.title} — Paradise Formations`
+    : `${license.title} in Saudi Arabia — Paradise Formations`;
+
   return buildPageMetadata({
-    title: `${license.title} — Paradise Formations`,
+    title: seoTitle,
     description: license.shortSummary,
     canonicalPath: `/formation/licenses/${license.slug}`,
+    keywords: [
+      license.title,
+      `${license.title} Saudi Arabia`,
+      license.issuingAuthority,
+      "MISA license Saudi Arabia",
+      "Saudi business license",
+      "Paradise Formations",
+    ],
   });
 }
 

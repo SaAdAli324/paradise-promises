@@ -14,10 +14,17 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Pricing — Paradise Formations",
+  title: "Saudi Company Formation Cost & MISA Pricing — Paradise Formations",
   description:
-    "How Paradise Formations scopes advisory quotes across MISA licensing, registration, PRO, and ongoing compliance, with official government fees itemized separately.",
+    "Transparent Saudi company formation pricing and MISA license fee breakdown covering Services, Trading, Entrepreneur packages, PRO, and compliance, with government fees itemized separately.",
   canonicalPath: "/formation/pricing",
+  keywords: [
+    "Saudi company formation cost",
+    "MISA license cost Saudi Arabia",
+    "business setup price Saudi Arabia",
+    "Saudi CR registration fee",
+    "Paradise Formations pricing",
+  ],
 });
 
 export default function FormationPricingPage() {

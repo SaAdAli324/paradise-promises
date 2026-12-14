@@ -9,10 +9,15 @@ import { getFormationInnerFinalCta } from "@/content/formation/formation-shared-
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Gallery — Paradise Formations",
+  title: "Madinah Office & Saudi Business Gallery — Paradise Formations",
   description:
-    "Explore Saudi commercial hubs, advisory consultations, and office environments across Paradise Formations.",
+    "View our Madinah advisory office, executive consultation rooms, and the Saudi commercial districts where Paradise Formations clients establish their companies.",
   canonicalPath: "/formation/gallery",
+  keywords: [
+    "Paradise Formations Madinah office",
+    "Paradise Promises office Saudi Arabia",
+    "Saudi business setup advisors gallery",
+  ],
 });
 
 export default function FormationGalleryPage() {

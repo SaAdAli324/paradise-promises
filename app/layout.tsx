@@ -5,7 +5,6 @@ import {
   Playfair_Display,
   Plus_Jakarta_Sans,
 } from "next/font/google";
-import { GatewayLaunchOverlay } from "@/components/ui/gateway-launch-overlay";
 import { RouteProgressBar } from "@/components/ui/route-progress-bar";
 import { RouteTransitionLoader } from "@/components/ui/route-transition-loader";
 import { SkipLink } from "@/components/ui/skip-link";
@@ -43,11 +42,19 @@ const fontVariables = [
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.canonicalBaseUrl),
   title: {
-    default: siteConfig.brandName,
-    template: `%s | ${siteConfig.brandName}`,
+    default: siteConfig.groupName,
+    template: `%s | ${siteConfig.groupName}`,
   },
   description:
     "Paradise Promises corporate platform connecting Paradise Formations, Paradise Promises Travels and Tours, and Shirka Daman Almaladh.",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icons/icon-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    shortcut: [{ url: "/favicon.ico" }],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -57,7 +64,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SkipLink />
         <Suspense fallback={null}>
           <RouteProgressBar />
-          <GatewayLaunchOverlay />
           <RouteTransitionLoader />
         </Suspense>
         {children}

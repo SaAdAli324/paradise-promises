@@ -24,10 +24,19 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Services Overview — Paradise Formations",
+  title: "Saudi Business Setup & Corporate Services — Paradise Formations",
   description:
-    "Explore all sixteen Saudi company formation services: entity setup, LLC incorporation, activity registration, Transport, Real Estate, Balady, Travel & Tour, PRO, HR, payroll, banking readiness, and corporate compliance.",
+    "Explore all sixteen Saudi company formation services: LLC incorporation, MISA & CR registration, Transport, Real Estate, Balady, Travel & Tour, PRO, HR, payroll, banking, and corporate compliance.",
   canonicalPath: "/formation/services",
+  keywords: [
+    "Saudi company formation services",
+    "business setup services Saudi Arabia",
+    "LLC formation Saudi Arabia",
+    "PRO services Saudi Arabia",
+    "Balady license Saudi Arabia",
+    "Saudi corporate bank account opening",
+    "Transport license Saudi Arabia",
+  ],
 });
 
 export default function FormationServicesPage() {

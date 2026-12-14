@@ -6,10 +6,15 @@ export function GatewayFooter() {
   return (
     <footer className="border-t border-footer-border bg-footer-bg transition-colors duration-[var(--duration-base)] motion-reduce:transition-none">
       <div className="mx-auto flex max-w-[1440px] flex-col gap-3 px-5 py-4 sm:px-8 md:flex-row md:items-center md:justify-between">
-        <p className="text-start text-xs font-medium tracking-[0.12em] text-footer-muted uppercase">
-          © {siteConfig.copyrightYear} {siteConfig.groupName} · Kingdom of{" "}
-          {siteConfig.marketLabel}
-        </p>
+        <div className="text-start">
+          <p className="text-xs font-medium tracking-[0.12em] text-footer-muted uppercase">
+            © {siteConfig.copyrightYear} {siteConfig.groupName} · Kingdom of{" "}
+            {siteConfig.marketLabel}
+          </p>
+          <p className="mt-1 text-[10px] tracking-[0.08em] text-footer-muted/75">
+            {siteConfig.developerCredit}
+          </p>
+        </div>
 
         <nav
           aria-label="Department portals"

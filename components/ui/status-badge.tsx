@@ -37,11 +37,11 @@ export function StatusBadge({
 
   return (
     <span
-      className={`inline-flex items-center gap-2 rounded-[var(--radius-pill)] border px-3 py-1 text-[11px] font-semibold tracking-[0.14em] uppercase ${toneClass}`}
+      className={`inline-flex items-center gap-1.5 rounded-[var(--radius-pill)] border px-2.5 py-1 text-[10px] font-semibold tracking-[0.12em] whitespace-nowrap uppercase sm:gap-2 sm:px-3 sm:text-[11px] sm:tracking-[0.14em] ${toneClass}`}
     >
       <span
         aria-hidden="true"
-        className={`h-1.5 w-1.5 rounded-full ${dotClass}`}
+        className={`h-1.5 w-1.5 shrink-0 rounded-full ${dotClass}`}
       />
       {label}
     </span>

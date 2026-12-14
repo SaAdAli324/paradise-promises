@@ -77,7 +77,7 @@ export function FormationHeader() {
               {nav.headerCtaLabel}
             </ActionLink>
           </div>
-          <FormationMobileDrawer nav={nav} />
+          <FormationMobileDrawer nav={nav} brandName={department.name} />
         </div>
       </div>
     </header>

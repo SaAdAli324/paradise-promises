@@ -15,10 +15,17 @@ import { getFormationInnerFinalCta } from "@/content/formation/formation-shared-
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Blog & Setup Guides — Paradise Formations",
+  title: "Saudi Company Formation Guides & MISA Blog — Paradise Formations",
   description:
-    "Guides on MISA investment licensing, Saudi LLC vs. foreign branch structure, document attestation, and post-registration compliance.",
+    "Practical guides on Saudi MISA investment licensing, LLC vs. foreign branch structure, document attestation from Pakistan and abroad, and ZATCA/Qiwa/GOSI compliance.",
   canonicalPath: "/formation/blog",
+  keywords: [
+    "Saudi company formation guide",
+    "MISA license requirements guide",
+    "Saudi LLC vs foreign branch",
+    "Saudi document attestation Pakistan",
+    "ZATCA Qiwa GOSI registration guide",
+  ],
 });
 
 export default function FormationBlogIndexPage() {

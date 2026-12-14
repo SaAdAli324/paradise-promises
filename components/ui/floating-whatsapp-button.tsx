@@ -18,7 +18,7 @@ export function FloatingWhatsAppButton({
   }
 
   return (
-    <div className="fixed end-4 bottom-20 z-[var(--z-header)] print:hidden">
+    <div className="fixed end-4 bottom-6 z-[var(--z-header)] print:hidden">
       <a
         href={href}
         target="_blank"

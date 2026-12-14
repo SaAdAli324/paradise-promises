@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import type { HeroSlide } from "@/types/formation";
 
@@ -19,6 +19,13 @@ export function FormationHeroBackground({
   slides,
 }: FormationHeroBackgroundProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [mountExtraSlides, setMountExtraSlides] = useState(false);
+
+  useEffect(() => {
+    // Defer extra hero slides so initial load downloads only slide 0 (LCP).
+    const timer = window.setTimeout(() => setMountExtraSlides(true), 2400);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -40,16 +47,20 @@ export function FormationHeroBackground({
     return () => observer.disconnect();
   }, []);
 
+  const visibleSlides = mountExtraSlides
+    ? slides.slice(0, slideClasses.length)
+    : slides.slice(0, 1);
+
   return (
     <div
       ref={containerRef}
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden bg-primary-deep"
     >
-      {slides.slice(0, slideClasses.length).map((slide, index) => (
+      {visibleSlides.map((slide, index) => (
         <div
           key={slide.alt}
-          className={`pp-hero-slide ${slideClasses[index]} absolute inset-0`}
+          className={`${mountExtraSlides ? `pp-hero-slide ${slideClasses[index]}` : ""} absolute inset-0`}
         >
           <Image
             src={slide.image}
@@ -58,6 +69,7 @@ export function FormationHeroBackground({
             sizes="100vw"
             placeholder="blur"
             preload={index === 0}
+            fetchPriority={index === 0 ? "high" : "low"}
             loading={index === 0 ? "eager" : "lazy"}
             decoding="async"
             className="object-cover object-center"

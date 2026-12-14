@@ -14,10 +14,17 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Formation Packages — Paradise Formations",
+  title: "Saudi Company Formation Packages (SAR 23,000+) — Paradise Formations",
   description:
-    "Compare structured Saudi company formation packages covering Core CR registration, Complete Launch, and ongoing first-year compliance care.",
+    "Compare Saudi Arabia MISA company setup packages: Services License (SAR 23,000), Trade License (SAR 32,000), and Entrepreneur License (SAR 35,000) covering CR, AoA, and portal registrations.",
   canonicalPath: "/formation/packages",
+  keywords: [
+    "Saudi company formation packages",
+    "MISA services license package SAR 23000",
+    "Saudi trade license package SAR 32000",
+    "Saudi entrepreneur license package SAR 35000",
+    "Saudi business setup packages",
+  ],
 });
 
 export default function FormationPackagesPage() {

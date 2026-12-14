@@ -22,10 +22,19 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Paradise Formations — Saudi Arabia Company Formation",
+  title: "Saudi Arabia Company Formation & MISA License — Paradise Formations",
   description:
-    "Paradise Promises guides foreign and Pakistani investors through Saudi Arabia company formation, licensing, registration, and business setup.",
+    "Start a company in Saudi Arabia with 100% foreign ownership. Paradise Formations handles MISA licenses, CR registration, PRO, banking, and corporate compliance from Madinah across KSA.",
   canonicalPath: "/formation",
+  keywords: [
+    "company formation Saudi Arabia",
+    "business setup in Saudi Arabia",
+    "MISA license Saudi Arabia",
+    "CR registration Saudi Arabia",
+    "100% foreign ownership Saudi Arabia",
+    "Pakistani business setup Saudi Arabia",
+    "Paradise Formations",
+  ],
 });
 
 export default function FormationHomePage() {

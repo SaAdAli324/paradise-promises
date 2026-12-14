@@ -9,10 +9,16 @@ import { getFormationInnerFinalCta } from "@/content/formation/formation-shared-
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Our Clients — Paradise Formations",
+  title: "Our Clients & Verified Reviews — Paradise Formations Saudi Arabia",
   description:
-    "Client engagements, permissioned client logo directory slots, structured case story outlines, and verified feedback framework.",
+    "Explore companies served by Paradise Formations across Saudi Arabia, real formation engagement scenarios, and verified client reviews on Facebook.",
   canonicalPath: "/formation/clients",
+  keywords: [
+    "Paradise Formations reviews",
+    "Saudi company formation clients",
+    "Paradise Formations client testimonials",
+    "Saudi business setup case studies",
+  ],
 });
 
 export default function FormationClientsPage() {

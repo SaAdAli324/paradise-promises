@@ -14,10 +14,17 @@ import {
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "About Us — Paradise Formations",
+  title: "About Paradise Formations — Saudi Company Formation Advisors in Madinah",
   description:
-    "Learn about Paradise Formations' advisory desk in Madinah, our process, core standards, and corporate formation guidance across Saudi Arabia.",
+    "With 11 years of experience and 50K+ clients, Paradise Formations (CR 7054627349) guides Pakistani and international founders through Saudi company formation, MISA licensing, and compliance.",
   canonicalPath: "/formation/about",
+  keywords: [
+    "About Paradise Formations",
+    "Saudi company formation consultants Madinah",
+    "MISA business setup advisors Saudi Arabia",
+    "CR 7054627349",
+    "Paradise Promises Group",
+  ],
 });
 
 export default function FormationAboutPage() {

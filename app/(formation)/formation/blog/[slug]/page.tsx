@@ -9,7 +9,11 @@ import {
   getBlogPostBySlug,
   getRelatedBlogPosts,
 } from "@/content/formation/blog-data";
-import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import {
+  buildArticleJsonLd,
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+} from "@/lib/seo";
 
 interface BlogRouteProps {
   params: Promise<{ slug: string }>;
@@ -36,6 +40,14 @@ export async function generateMetadata({
     title: `${post.title} — Paradise Formations`,
     description: post.summary,
     canonicalPath: `/formation/blog/${post.slug}`,
+    openGraphType: "article",
+    keywords: [
+      post.title,
+      post.category,
+      "Saudi company formation",
+      "MISA license Saudi Arabia",
+      "Paradise Formations",
+    ],
   });
 }
 
@@ -49,20 +61,26 @@ async function BlogArticleContent({ params }: BlogRouteProps) {
   const related = getRelatedBlogPosts(post.relatedSlugs);
   const path = `/formation/blog/${post.slug}`;
 
-  const breadcrumbJson = JSON.stringify([
+  const structuredData = JSON.stringify([
     buildBreadcrumbJsonLd([
-      { name: siteConfig.brandName, path: "/" },
+      { name: siteConfig.groupName, path: "/" },
       { name: "Paradise Formations", path: "/formation" },
       { name: "Blog", path: "/formation/blog" },
       { name: post.title, path },
     ]),
+    buildArticleJsonLd({
+      title: post.title,
+      description: post.summary,
+      authorName: post.authorName,
+      path,
+    }),
   ]).replace(/</g, "\\u003c");
 
   return (
     <PageTransition>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: breadcrumbJson }}
+        dangerouslySetInnerHTML={{ __html: structuredData }}
       />
       <BlogArticleTemplate post={post} relatedPosts={related} />
     </PageTransition>

@@ -21,33 +21,39 @@ const FORMATION_STATIC_PATHS = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.canonicalBaseUrl;
+  const lastModified = new Date("2026-12-14");
 
   return [
-    { url: baseUrl, changeFrequency: "weekly", priority: 1 },
+    { url: baseUrl, lastModified, changeFrequency: "weekly", priority: 1 },
     ...departmentsConfig.map((department) => ({
       url: `${baseUrl}${department.href}`,
+      lastModified,
       changeFrequency: "weekly" as const,
-      priority: department.status === "active" ? 0.9 : 0.4,
+      priority: department.status === "active" ? 0.95 : 0.8,
     })),
     ...FORMATION_STATIC_PATHS.map((path) => ({
       url: `${baseUrl}${path}`,
+      lastModified,
       changeFrequency: "monthly" as const,
-      priority: 0.7,
+      priority: 0.75,
     })),
     ...getAllFormationServiceSlugs().map((slug) => ({
       url: `${baseUrl}/formation/services/${slug}`,
+      lastModified,
       changeFrequency: "monthly" as const,
-      priority: 0.8,
+      priority: 0.85,
     })),
     ...getAllFormationLicenseSlugs().map((slug) => ({
       url: `${baseUrl}/formation/licenses/${slug}`,
+      lastModified,
       changeFrequency: "monthly" as const,
-      priority: 0.8,
+      priority: 0.85,
     })),
     ...getAllBlogSlugs().map((slug) => ({
       url: `${baseUrl}/formation/blog/${slug}`,
+      lastModified,
       changeFrequency: "monthly" as const,
-      priority: 0.6,
+      priority: 0.7,
     })),
   ];
 }

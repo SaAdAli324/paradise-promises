@@ -33,6 +33,7 @@ export interface SiteConfig {
   groupName: string;
   marketLabel: string;
   copyrightYear: number;
+  developerCredit: string;
   logo: StaticImageData;
   logoAlt: string;
   canonicalBaseUrl: string;
@@ -49,6 +50,7 @@ export const siteConfig: SiteConfig = {
   groupName: "Paradise Promises Group",
   marketLabel: "Saudi Arabia",
   copyrightYear: 2026,
+  developerCredit: "Developed by Saad Ali · SM IT Agency",
   logo: paradisePromisesGroupLogo,
   logoAlt: "Paradise Promises Group gold crest logo",
   canonicalBaseUrl: "https://paradisepromisesgroup.com",
