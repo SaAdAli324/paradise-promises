@@ -54,8 +54,10 @@ export function buildOrganizationJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: siteConfig.brandName,
+    name: siteConfig.groupName,
+    alternateName: siteConfig.brandName,
     url: siteConfig.canonicalBaseUrl,
+    logo: `${siteConfig.canonicalBaseUrl}/icons/icon-512.png`,
     ...(siteConfig.contactEmailHref ? { email: siteConfig.contactEmail } : {}),
     ...(primaryOffice
       ? {
