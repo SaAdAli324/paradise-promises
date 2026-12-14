@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { DepartmentCard } from "@/components/sections/gateway/department-card";
-import horizonSkySand from "@/public/images/gateway/horizon-sky-sand.jpg";
 import horizonsky from "@/public/images/gateway/Untitled design.webp";
 import type { GatewayContent } from "@/types/department";
 
@@ -16,7 +15,7 @@ export function GatewayPortalSection({ content }: GatewayPortalSectionProps) {
     >
       <div
         aria-hidden="true"
-        className="pp-gateway-custom-horizon pointer-events-none absolute inset-0 motion-reduce:transition-none"
+        className="pointer-events-none absolute inset-0"
       >
         <Image
           src={horizonsky}
@@ -28,21 +27,6 @@ export function GatewayPortalSection({ content }: GatewayPortalSectionProps) {
           className="object-cover object-bottom"
         />
         <div className="pp-custom-horizon-veil absolute inset-0" />
-      </div>
-
-      <div
-        aria-hidden="true"
-        className="pp-gateway-horizon pointer-events-none absolute inset-0 motion-reduce:transition-none"
-      >
-        <Image
-          src={horizonSkySand}
-          alt=""
-          fill
-          sizes="100vw"
-          placeholder="blur"
-          className="object-cover object-bottom"
-        />
-        <div className="pp-horizon-veil absolute inset-0" />
       </div>
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col px-4 pt-5 pb-5 sm:px-8 sm:pt-6 sm:pb-6">

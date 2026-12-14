@@ -1,14 +1,18 @@
 :root {
-  /* Default Palette: Saudi Emerald & Burnished Gold (Warm Alabaster Canvas) */
-  --surface-page: #faf8f3;
+  /* Locked Brand Palette: Royal Saudi Emerald & Burnished Gold (Warm Ivory Canvas) */
+  --surface-page: #f5f0e6;
   --surface-card: #ffffff;
   --surface-subtle: #ece5d6;
   --surface-seal: #050506;
 
+  /* Brand Typography Pairing: Playfair Display + Plus Jakarta Sans */
+  --font-display: var(--font-playfair);
+  --font-body: var(--font-jakarta);
+
   /* Header & Footer Surfaces (harmonized with logo gold & dark seal) */
   --header-bg: #0b3d2e;
   --header-top-stripe: #c89b3c;
-  --header-border: rgba(200, 155, 60, 0.36);
+  --header-border: rgba(200, 155, 60, 0.38);
   --header-brand-text: #f3dc9b;
   --header-muted: #c4d6cf;
   --header-cta-bg: #d8a850;
@@ -20,7 +24,7 @@
   --header-outline-hover-bg: rgba(231, 200, 123, 0.14);
 
   --footer-bg: #07291f;
-  --footer-border: rgba(200, 155, 60, 0.3);
+  --footer-border: rgba(200, 155, 60, 0.32);
   --footer-text: #dce6e1;
   --footer-muted: #a8bfb6;
   --footer-link-hover: #f0d090;

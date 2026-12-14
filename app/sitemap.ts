@@ -20,11 +20,6 @@ const FORMATION_STATIC_PATHS = [
 ] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  if (!siteConfig.canonicalBaseUrl) {
-    // TODO: set siteConfig.canonicalBaseUrl once the production domain is confirmed.
-    return [];
-  }
-
   const baseUrl = siteConfig.canonicalBaseUrl;
 
   return [

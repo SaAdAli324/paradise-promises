@@ -357,7 +357,7 @@ const formationHomeData: FormationHomeData = {
     label: "Client Reviews",
     heading: "Verified feedback from our clients",
     intro:
-      "Real messages shared by clients we have served across Saudi Arabia and internationally.",
+      "Real recommendations from clients who set up their Saudi businesses with Paradise Formations.",
     items: verifiedClientReviews,
   },
   faq: {

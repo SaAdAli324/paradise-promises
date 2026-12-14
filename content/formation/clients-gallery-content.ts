@@ -1,10 +1,14 @@
 import type { StaticImageData } from "next/image";
+import alFalahHorizonLogo from "@/public/images/our client logo/WhatsApp Image 2026-12-13 at 6.17.54 PM.jpeg";
 import alKiswatAlManarLogo from "@/public/images/our client logo/WhatsApp Image 2026-11-30 at 8.49.49 PM.jpeg";
+import edenAlAfnanLogo from "@/public/images/our client logo/WhatsApp Image 2026-12-06 at 8.42.18 PM.jpeg";
 import faqDealSigning from "@/public/images/formation/faq-deal-signing.jpg";
 import heroExecutiveHandshakeDaylight from "@/public/images/formation/hero-executive-handshake-daylight.jpg";
 import heroRiyadhDaylight from "@/public/images/formation/hero-riyadh-daylight.jpg";
 import heroSaudiBusinessPlaza from "@/public/images/formation/hero-saudi-business-plaza.jpg";
 import industriesSaudiBoulevard from "@/public/images/formation/industries-saudi-boulevard.jpg";
+import madinahExecutiveOffice from "@/public/images/gallery/WhatsApp Image 2026-12-13 at 6.17.26 PM.jpeg";
+import madinahOfficeReception from "@/public/images/gallery/WhatsApp Image 2026-12-13 at 6.17.24 PM.jpeg";
 import whoWeArePartnership from "@/public/images/formation/who-we-are-partnership.jpg";
 import type { TestimonialItem } from "@/types/formation";
 import type {
@@ -19,6 +23,7 @@ export interface ClientLogoSlotItem {
   sectorHint: string;
   logo?: StaticImageData;
   logoAlt?: string;
+  trimEdge?: boolean;
 }
 
 export interface ClientsPageData {
@@ -51,68 +56,26 @@ export interface GalleryPageData {
 
 export const verifiedClientReviews: readonly TestimonialItem[] = [
   {
-    id: "review-faizan",
-    ratingLabel: "Verified WhatsApp Review",
+    id: "review-khamosh-musafir",
+    ratingLabel: "Recommended on Facebook",
     ratingValue: 0,
-    icon: "message-square",
+    icon: "badge-check",
     quote:
-      "Very good service. Next time when Allah wills and we come, I will contact you again and also if someone in my circle needs service! Thank you for replying promptly.",
-    photoLabel: "Faizan",
-    clientName: "Faizan",
-    clientRole: "Verified Client · WhatsApp Review",
+      "Really happy with the service from Paradise Formations! The team was friendly, professional, and very helpful throughout the process. I'd definitely recommend them to anyone looking to set up a business in Saudi Arabia.",
+    photoLabel: "Khamosh Musafir",
+    clientName: "Khamosh Musafir",
+    clientRole: "Verified Facebook Review · 12 Oct",
   },
   {
-    id: "review-gazmend-ismail",
-    ratingLabel: "Verified WhatsApp Review",
+    id: "review-sonia-warriach",
+    ratingLabel: "Recommended on Facebook",
     ratingValue: 0,
-    icon: "message-square",
+    icon: "badge-check",
     quote:
-      "I would like to sincerely thank you. All the trips were excellently organized, and everything went perfectly. I will definitely recommend you to others. Once again, thank you very much for the excellent service and great cooperation!",
-    photoLabel: "Gazmend Ismail",
-    clientName: "Gazmend Ismail",
-    clientRole: "Verified Client · WhatsApp Review",
-  },
-  {
-    id: "review-international-client",
-    ratingLabel: "Verified WhatsApp Review",
-    ratingValue: 0,
-    icon: "message-square",
-    quote:
-      "We have received the gift and are deeply touched. Your thoughtfulness and professionalism have made a real impression on us. Thank you so very much.",
-    photoLabel: "Verified Client",
-    clientName: "Verified International Client",
-    clientRole: "Verified Client · WhatsApp Review",
-  },
-  {
-    id: "review-bs-consulting",
-    ratingLabel: "Verified WhatsApp Review",
-    ratingValue: 0,
-    icon: "message-square",
-    quote:
-      "I liked the service—you have comfortable new vehicles, the pricing is fair, and the team does very professional work.",
-    photoLabel: "BS Consulting",
-    clientName: "BS Consulting",
-    clientRole: "Verified Client · Translated from French",
-  },
-  {
-    id: "review-uzair",
-    ratingLabel: "Verified WhatsApp Review",
-    ratingValue: 0,
-    icon: "message-square",
-    quote: "It was a wonderful experience, Alhamdulillah.",
-    photoLabel: "Uzair",
-    clientName: "Uzair",
-    clientRole: "Verified Client · WhatsApp Review",
-  },
-  {
-    id: "review-hammad-ahmed",
-    ratingLabel: "Verified WhatsApp Review",
-    ratingValue: 0,
-    icon: "message-square",
-    quote: "Reached safely, Alhamdulillah. Everything was good.",
-    photoLabel: "M Hammad Ahmed",
-    clientName: "M Hammad Ahmed",
-    clientRole: "Verified Client · WhatsApp Review",
+      "Great service, very helpful and professional. Highly recommend Paradise Formations for business setup in Saudi Arabia.",
+    photoLabel: "Sonia Warriach",
+    clientName: "Sonia Warriach",
+    clientRole: "Verified Facebook Review · 26 Sep",
   },
 ];
 
@@ -139,67 +102,67 @@ const clientsData: ClientsPageData = {
         logoAlt: "Al Kiswat Al Manar — Travel, Services & Hospitality logo",
       },
       {
-        id: "logo-slot-2",
-        label: "Client Logo Slot 02",
-        sectorHint: "Construction & Contracting · Pending release",
+        id: "eden-al-afnan",
+        label: "Eden Al Afnan",
+        sectorHint: "Saudi Corporate Client",
+        logo: edenAlAfnanLogo,
+        logoAlt: "Eden Al Afnan corporate logo",
       },
       {
-        id: "logo-slot-3",
-        label: "Client Logo Slot 03",
-        sectorHint: "Commercial Trading Group · Pending release",
-      },
-      {
-        id: "logo-slot-4",
-        label: "Client Logo Slot 04",
-        sectorHint: "Consulting & Professional Services · Pending release",
+        id: "al-falah-horizon",
+        label: "Al Falah Horizon",
+        sectorHint: "Saudi Corporate Client",
+        logo: alFalahHorizonLogo,
+        logoAlt: "Al Falah Horizon corporate logo",
+        trimEdge: true,
       },
     ],
   },
   caseStories: {
-    eyebrow: "Case Story Framework",
-    heading: "Structured project outlines (ready for verified client cases)",
+    eyebrow: "Common Formation Scenarios",
+    heading: "How we resolve recurring Saudi market-entry challenges",
     intro:
-      "Each case study follows a factual three-part record—challenge, execution steps taken, and verified outcome—published only with confirmed client facts.",
+      "International and Pakistani founders frequently run into connected regulatory bottlenecks across MISA, corporate banking, and labor portals. Here is how our advisory process addresses the three most common setup obstacles.",
     items: [
       {
-        id: "case-slot-1",
-        sectorLabel: "Foreign Subsidiary Structure · Template Slot",
-        clientLabel: "International Technology & Consulting Parent (TODO: Client approval)",
+        id: "case-misa-attestation",
+        sectorLabel: "MISA Licensing & Legalization",
+        clientLabel: "Foreign Parent Subsidiary Setup",
         challenge:
-          "Needed 100% foreign-owned Saudi LLC structure, verified ISIC activity codes, and coordinated parent-company document attestations before local tender timelines.",
+          "Foreign parent companies routinely face MISA rejections caused by mismatched English-to-Arabic company transliterations, incomplete home-country MOFA and Saudi Embassy attestations, or restricted ISIC4 activity codes that trigger unexpected capital or local-partner thresholds.",
         whatWeDid:
-          "Conducted upfront activity alignment, pre-audited corporate attestations, managed MISA Services filing and Ministry of Commerce CR, and prepared ZATCA/Qiwa portal activation.",
+          "We verify every ISIC4 activity code against MISA's Excluded Activities List upfront, audit parent incorporation certificates and audited financials before embassy legalization, and coordinate certified Arabic translation prior to filing MISA and Ministry of Commerce CR.",
         result:
-          "TODO: Record exact verified outcome and client-confirmed completion timeline upon permission.",
+          "A clean first-pass MISA and Commercial Registration filing that avoids repeated embassy legalization cycles, lapsed fee windows, and costly post-setup activity amendments.",
       },
       {
-        id: "case-slot-2",
-        sectorLabel: "Operational Launch & Banking · Template Slot",
-        clientLabel: "Pakistani Commercial & Services Group (TODO: Client approval)",
+        id: "case-bank-kyc-gm",
+        sectorLabel: "Banking Readiness & Residency",
+        clientLabel: "Cross-Border LLC Operational Launch",
         challenge:
-          "Required clarity linking Commercial Registration authority clauses to corporate bank KYC expectations and investor General Manager residency sequencing.",
+          "Opening a Saudi corporate bank account is often the longest delay after CR issuance. Local banks enforce strict Ultimate Beneficial Ownership (UBO) checks, scrutinize signatory powers inside the Articles of Association, and require an in-person resident General Manager with an active Iqama.",
         whatWeDid:
-          "Structured bilingual Articles of Association wording upfront, compiled full UBO and corporate KYC documentation pack, and coordinated PRO residency milestones.",
+          "We align banking and signatory authority clauses inside the bilingual Articles of Association from day one, assemble the complete UBO and corporate KYC dossier in advance, and sequence GM investor visa, medical, and Iqama activation alongside SPL National Address.",
         result:
-          "TODO: Record verified operational activation status upon client approval.",
+          "A bank-ready corporate file with compliant signatory authority and resident GM credentials so commercial banking and invoicing can proceed without structural amendments.",
       },
       {
-        id: "case-slot-3",
-        sectorLabel: "Ongoing Governance & Payroll · Template Slot",
-        clientLabel: "Regional Contracting & Engineering Firm (TODO: Client approval)",
+        id: "case-portals-governance",
+        sectorLabel: "Post-CR Portals & Governance",
+        clientLabel: "Operating Saudi Entity Compliance",
         challenge:
-          "Needed unified monthly coordination across Qiwa employment contracts, Mudad WPS payroll verification, GOSI reconciliation, and ZATCA VAT filings.",
+          "Saudi government platforms—CR, ZATCA, GOSI, Qiwa, and Mudad—are tightly linked. Missing an annual CR confirmation, failing to align GOSI wages with Qiwa contracts, or delaying establishment files can trigger cascading suspensions across visas, payroll, and tax clearance.",
         whatWeDid:
-          "Implemented monthly payroll/compliance calendar, reconciled employee records with GOSI wages, and monitored annual MISA and CR standing renewals.",
+          "We sequence establishment onboarding across ZATCA, GOSI, Qiwa, Muqeem, and Mudad WPS right after CR issuance, assign compliant portal administrators, and maintain a unified calendar covering VAT returns, Saudization (Nitaqat) ratios, and annual CR and MISA renewals.",
         result:
-          "TODO: Record verified compliance continuity notes upon client approval.",
+          "Continuous active standing across Saudi labor, tax, and commercial registries so hiring, monthly payroll runs, and contract renewals stay uninterrupted.",
       },
     ],
   },
   testimonials: {
     eyebrow: "Client Reviews",
     heading: "Verified client feedback",
-    note: "Real client messages received via WhatsApp, shared with client contact numbers kept private.",
+    note: "Real client recommendations published on Paradise Formations' official Facebook page.",
     items: verifiedClientReviews,
   },
 };
@@ -207,32 +170,42 @@ const clientsData: ClientsPageData = {
 const galleryData: GalleryPageData = {
   hero: {
     eyebrow: "Gallery",
-    title: "Our advisory environment and Saudi business districts",
+    title: "Our Madinah office and Saudi business districts",
     summary:
-      "A visual overview of our corporate advisory environments and the commercial districts where our clients operate across the Kingdom. Real office interior and team photographs can be added as they arrive.",
+      "A visual overview of our Madinah advisory office, client consultation spaces, and the commercial districts where our clients operate across the Kingdom.",
     ctaLabel: "Visit or contact our office",
     ctaHref: "/formation/contact",
     backgroundPhoto: industriesSaudiBoulevard,
   },
   categories: [
     "All",
-    "Business Districts",
+    "Madinah Office",
     "Advisory & Signing",
-    "Office & Team Slots",
+    "Business Districts",
   ],
   items: [
     {
       id: "gal-1",
-      title: "Riyadh Financial District Architecture",
-      category: "Business Districts",
+      title: "Madinah Office Reception & Client Lounge",
+      category: "Madinah Office",
       caption:
-        "Modern glass and limestone financial towers anchoring international headquarters and subsidiaries in Riyadh.",
-      image: heroRiyadhDaylight,
-      alt: "Sunlit Riyadh financial district towers in clear daytime sky",
-      placeholderLabel: "Riyadh Towers",
+        "Client welcome area at our Madinah office — Suite No. 4, Mezzanine Floor, 7637 King Abdullah Branch Rd, Al Fath, Madinah.",
+      image: madinahOfficeReception,
+      alt: "Paradise Promises Madinah office reception lounge featuring backlit gold emblem, glass entry door, and client seating",
+      placeholderLabel: "Madinah Office Reception",
     },
     {
       id: "gal-2",
+      title: "Executive Advisory Office — Madinah",
+      category: "Madinah Office",
+      caption:
+        "Private executive office where leadership reviews MISA licensing structures, entity documentation, and client setup roadmaps.",
+      image: madinahExecutiveOffice,
+      alt: "Executive desk inside the Paradise Promises Madinah office with General Manager nameplate, Saudi flag, and formal consultation setup",
+      placeholderLabel: "Madinah Executive Office",
+    },
+    {
+      id: "gal-3",
       title: "Corporate Advisory Suite",
       category: "Advisory & Signing",
       caption:
@@ -242,7 +215,7 @@ const galleryData: GalleryPageData = {
       placeholderLabel: "Advisory Consultation",
     },
     {
-      id: "gal-3",
+      id: "gal-4",
       title: "Incorporation Paperwork Review",
       category: "Advisory & Signing",
       caption:
@@ -252,7 +225,17 @@ const galleryData: GalleryPageData = {
       placeholderLabel: "Document Verification",
     },
     {
-      id: "gal-4",
+      id: "gal-5",
+      title: "Riyadh Financial District Architecture",
+      category: "Business Districts",
+      caption:
+        "Modern glass and limestone financial towers anchoring international headquarters and subsidiaries in Riyadh.",
+      image: heroRiyadhDaylight,
+      alt: "Sunlit Riyadh financial district towers in clear daytime sky",
+      placeholderLabel: "Riyadh Towers",
+    },
+    {
+      id: "gal-6",
       title: "Saudi Commercial Plaza",
       category: "Business Districts",
       caption:
@@ -260,25 +243,6 @@ const galleryData: GalleryPageData = {
       image: heroSaudiBusinessPlaza,
       alt: "Palm-lined commercial plaza in Saudi Arabia with professionals outside modern limestone buildings",
       placeholderLabel: "Commercial Plaza",
-    },
-    {
-      id: "gal-5",
-      title: "Riyadh Executive Corridor",
-      category: "Business Districts",
-      caption:
-        "Growing non-oil enterprise ecosystems expanding across contracting, logistics, consulting, and tech sectors.",
-      image: industriesSaudiBoulevard,
-      alt: "Walkable sunlit Saudi commercial boulevard surrounded by sandstone facades and palms",
-      placeholderLabel: "Executive Corridor",
-    },
-    {
-      id: "gal-6",
-      title: "Madinah Advisory Office (Pending Real Office Photos)",
-      category: "Office & Team Slots",
-      caption:
-        "Suite No. 4, Mezzanine Floor, 7637 King Abdullah Branch Rd, Al Fath, Madinah — real photography to be added by owner (`TODO`).",
-      alt: "Placeholder slot for Paradise Promises Madinah office interior photograph",
-      placeholderLabel: "Madinah Office Photo — Pending Client Upload",
     },
   ],
 };

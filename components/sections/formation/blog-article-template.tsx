@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Clock } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
@@ -39,6 +40,8 @@ export function BlogArticleTemplate({
             <div className="mt-7 flex flex-wrap items-center gap-4 text-xs font-semibold tracking-[0.16em] text-gold-bright uppercase">
               <span>{post.category}</span>
               <span aria-hidden="true">·</span>
+              <span>By {post.authorName}</span>
+              <span aria-hidden="true">·</span>
               <span>{post.publishedLabel}</span>
               <span aria-hidden="true">·</span>
               <span className="inline-flex items-center gap-1.5">
@@ -72,13 +75,25 @@ export function BlogArticleTemplate({
           </div>
 
           <aside className="mt-14 flex flex-col items-start gap-5 rounded-[var(--radius-sm)] border border-border-strong/60 border-s-4 border-s-gold bg-card p-7 shadow-[var(--shadow-card)] sm:flex-row sm:items-center">
-            <DepartmentSeal
-              logo={department.logo}
-              alt={department.logoAlt}
-              logoFit={department.logoFit}
-              monogram={department.monogram}
-              size="md"
-            />
+            {post.authorPhoto ? (
+              <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full border-2 border-gold bg-subtle shadow-[var(--shadow-seal)]">
+                <Image
+                  src={post.authorPhoto}
+                  alt={post.authorName}
+                  fill
+                  sizes="64px"
+                  className="object-cover object-top"
+                />
+              </div>
+            ) : (
+              <DepartmentSeal
+                logo={department.logo}
+                alt={department.logoAlt}
+                logoFit={department.logoFit}
+                monogram={department.monogram}
+                size="md"
+              />
+            )}
             <div>
               <p className="text-[11px] font-semibold tracking-[0.2em] text-gold-text uppercase">
                 Author

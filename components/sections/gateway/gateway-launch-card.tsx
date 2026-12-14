@@ -1,6 +1,6 @@
 "use client";
 
-import type { MouseEvent, ReactNode } from "react";
+import { useEffect, useRef, type MouseEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { triggerGatewayLaunch } from "@/lib/gateway-launch";
@@ -21,6 +21,15 @@ export function GatewayLaunchCard({
   children,
 }: GatewayLaunchCardProps) {
   const router = useRouter();
+  const pushTimerRef = useRef(0);
+
+  useEffect(() => {
+    return () => window.clearTimeout(pushTimerRef.current);
+  }, []);
+
+  function handlePrefetch() {
+    router.prefetch(href);
+  }
 
   function handleClick(event: MouseEvent<HTMLAnchorElement>) {
     if (
@@ -46,13 +55,17 @@ export function GatewayLaunchCard({
         height: r.height,
       },
     });
-    router.push(href);
+
+    window.clearTimeout(pushTimerRef.current);
+    pushTimerRef.current = window.setTimeout(() => router.push(href), 140);
   }
 
   return (
     <Link
       href={href}
       data-surface="dark"
+      onPointerEnter={handlePrefetch}
+      onTouchStart={handlePrefetch}
       onClick={handleClick}
       className={className}
     >

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowUpRight, MessageCircle, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, ShieldCheck } from "lucide-react";
+import { BrandIcon } from "@/components/ui/brand-icon";
 import { FormationHeroAuthoritiesPanel } from "@/components/sections/formation/formation-hero-authorities-panel";
 import { FormationHeroBackground } from "@/components/sections/formation/formation-hero-background";
 import { buildWhatsAppHref } from "@/config/site";
@@ -57,7 +58,7 @@ export function FormationHeroSection({ hero }: FormationHeroSectionProps) {
                 rel="noopener noreferrer"
                 className={primaryCtaClasses}
               >
-                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <BrandIcon name="whatsapp" className="h-[18px] w-[18px]" />
                 <span>{hero.whatsappCtaLabel}</span>
                 <span
                   aria-hidden="true"
@@ -66,7 +67,7 @@ export function FormationHeroSection({ hero }: FormationHeroSectionProps) {
               </a>
             ) : (
               <Link href={whatsappHref} className={primaryCtaClasses}>
-                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <BrandIcon name="whatsapp" className="h-[18px] w-[18px]" />
                 <span>{hero.whatsappCtaLabel}</span>
               </Link>
             )}

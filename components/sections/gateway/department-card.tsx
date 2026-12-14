@@ -24,7 +24,7 @@ export function DepartmentCard({ card, staggerIndex }: DepartmentCardProps) {
     <GatewayLaunchCard
       departmentId={department.id}
       href={department.href}
-      className={`group relative flex min-h-[380px] min-w-0 basis-0 flex-col justify-between overflow-hidden rounded-[var(--radius-md)] border border-border-primary-subtle bg-primary-deep text-start shadow-[var(--shadow-panel)] transition-[flex-grow,border-color,box-shadow] duration-[var(--duration-accordion)] ease-[var(--ease-silky)] hover:border-gold hover:shadow-[var(--shadow-panel-hover)] focus-visible:border-gold motion-reduce:transition-none sm:min-h-[420px] lg:min-h-0 ${revealClass} ${
+      className={`group relative flex min-h-[380px] min-w-0 basis-0 flex-col justify-between overflow-hidden rounded-[var(--radius-md)] border border-border-primary-subtle bg-primary-deep text-start shadow-[var(--shadow-panel)] lg:transition-[flex-grow,border-color,box-shadow] lg:duration-[var(--duration-accordion)] lg:ease-[var(--ease-silky)] hover:border-gold hover:shadow-[var(--shadow-panel-hover)] focus-visible:border-gold motion-reduce:transition-none sm:min-h-[420px] lg:min-h-0 ${revealClass} ${
         isActive
           ? "lg:flex-[1.3] lg:hover:flex-[1.72] lg:focus-visible:flex-[1.72]"
           : "lg:flex-1 lg:hover:flex-[1.58] lg:focus-visible:flex-[1.58]"

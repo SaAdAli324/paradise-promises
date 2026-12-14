@@ -1,11 +1,5 @@
+import { BrandIcon } from "@/components/ui/brand-icon";
 import type { SocialLinkItem } from "@/config/site";
-
-const socialGlyphs: Record<SocialLinkItem["id"], string> = {
-  linkedin: "in",
-  instagram: "IG",
-  x: "X",
-  facebook: "f",
-};
 
 interface SocialIconLinksProps {
   items: readonly SocialLinkItem[];
@@ -24,40 +18,30 @@ export function SocialIconLinks({
   items,
   tone = "dark",
 }: SocialIconLinksProps) {
+  const activeItems = items.filter(
+    (item): item is SocialLinkItem & { href: string } => Boolean(item.href)
+  );
+  if (activeItems.length === 0) {
+    return null;
+  }
+
   const baseClass = TONE_CLASSES[tone];
 
   return (
     <ul className="flex items-center gap-1.5" aria-label="Social links">
-      {items.map((item) => {
-        const glyph = socialGlyphs[item.id];
-        if (!item.href) {
-          return (
-            <li key={item.id}>
-              <span
-                title={`${item.label} profile link pending`}
-                aria-label={`${item.label} link pending`}
-                className={`inline-flex h-7 w-7 items-center justify-center rounded-[var(--radius-xs)] border font-mono text-[10px] font-semibold uppercase opacity-80 ${baseClass}`}
-              >
-                {glyph}
-              </span>
-            </li>
-          );
-        }
-
-        return (
-          <li key={item.id}>
-            <a
-              href={item.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={item.label}
-              className={`inline-flex h-7 w-7 items-center justify-center rounded-[var(--radius-xs)] border font-mono text-[10px] font-semibold uppercase transition-colors ${baseClass}`}
-            >
-              {glyph}
-            </a>
-          </li>
-        );
-      })}
+      {activeItems.map((item) => (
+        <li key={item.id}>
+          <a
+            href={item.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={item.label}
+            className={`inline-flex h-8 w-8 items-center justify-center rounded-full border transition-colors ${baseClass}`}
+          >
+            <BrandIcon name={item.id} className="h-3.5 w-3.5" />
+          </a>
+        </li>
+      ))}
     </ul>
   );
 }

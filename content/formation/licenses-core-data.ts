@@ -229,7 +229,7 @@ export const coreLicensesData: readonly FormationLicenseDetail[] = [
       "Export and re-export of registered commercial goods within licensed ISIC codes.",
     ],
     requirements: [
-      "Ownership structure check: 100% foreign-owned trading carries distinct MISA qualification thresholds (scale/multi-country presence) compared to Saudi-partnered trading structures (TODO: confirm exact applicable MISA trading criteria during review).",
+      "Ownership structure check: 100% foreign-owned trading carries distinct MISA qualification thresholds (scale and multi-country presence) compared to Saudi-partnered trading structures; exact applicable criteria are verified during your initial consultation.",
       "Clear classification of merchandise for SASO SABER, SFDA, and Saudi Customs importer readiness.",
       "Attested parent-company incorporation and audited financial standing.",
     ],

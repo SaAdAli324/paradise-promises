@@ -1,16 +1,24 @@
-import { Star } from "lucide-react";
 import { CornerDotWave } from "@/components/ui/corner-dot-wave";
 import { FormationClientLogosSection } from "@/components/sections/formation/formation-client-logos-section";
+import { FormationReviewCard } from "@/components/sections/formation/formation-review-card";
 import { FormationSectionHeader } from "@/components/sections/formation/formation-section-header";
+import { getDepartmentContact } from "@/config/site";
 import type { ClientsPageData } from "@/content/formation/clients-gallery-content";
-import { getFormationIcon } from "@/lib/formation-icons";
 
 interface FormationClientsSectionsProps {
   data: ClientsPageData;
 }
 
-/** Clients Sections 2–4: Permissioned logo slots, Case Story outlines, and Testimonial slots. */
+/** Clients Sections 2–4: Permissioned logo grid, engagement scenarios, and Facebook-verified reviews. */
 export function FormationClientsSections({ data }: FormationClientsSectionsProps) {
+  const facebookHref =
+    getDepartmentContact("formation").socials.find((s) => s.id === "facebook")
+      ?.href ?? null;
+  const reviewColsClass =
+    data.testimonials.items.length === 2
+      ? "md:grid-cols-2"
+      : "md:grid-cols-2 lg:grid-cols-3";
+
   return (
     <>
       <FormationClientLogosSection logoGrid={data.logoGrid} />
@@ -79,49 +87,15 @@ export function FormationClientsSections({ data }: FormationClientsSectionsProps
             heading={data.testimonials.heading}
             intro={data.testimonials.note}
           />
-          <div className="mt-12 grid grid-cols-1 gap-10 border-t border-border-strong/60 pt-10 md:grid-cols-3 md:gap-x-0 md:gap-y-12">
-            {data.testimonials.items.map((item, idx) => {
-              const hasRating = item.ratingValue > 0;
-              const ProfileIcon = item.icon ? getFormationIcon(item.icon) : null;
-              return (
-                <figure
-                  key={item.id}
-                  data-reveal="up"
-                  data-reveal-delay={String(idx % 3)}
-                  className={`flex flex-col justify-between text-start ${
-                    idx > 0 ? "border-t border-border-subtle pt-8" : ""
-                  } ${
-                    idx >= 3
-                      ? "md:border-t md:border-border-subtle md:pt-10"
-                      : "md:border-t-0 md:pt-0"
-                  } ${idx % 3 !== 0 ? "md:border-s md:ps-10" : ""} ${
-                    idx % 3 !== 2 ? "md:pe-10" : ""
-                  }`}
-                >
-                  <div>
-                    {hasRating ? (
-                      <div className="flex gap-1 text-gold" aria-label={item.ratingLabel}>
-                        {Array.from({ length: 5 }).map((_, starIdx) => (
-                          <Star key={starIdx} className="h-4 w-4 fill-current" aria-hidden="true" />
-                        ))}
-                      </div>
-                    ) : (
-                      <p className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.18em] text-gold-text uppercase">
-                        {ProfileIcon ? <ProfileIcon className="h-4 w-4" aria-hidden="true" /> : null}
-                        <span>{item.ratingLabel}</span>
-                      </p>
-                    )}
-                    <blockquote className="mt-5 font-serif text-lg leading-relaxed text-primary">
-                      {`“${item.quote}”`}
-                    </blockquote>
-                  </div>
-                  <figcaption className="mt-6 border-t border-border-subtle pt-4">
-                    <p className="text-sm font-semibold text-primary">{item.clientName}</p>
-                    <p className="mt-0.5 text-xs text-ink-secondary">{item.clientRole}</p>
-                  </figcaption>
-                </figure>
-              );
-            })}
+          <div className={`mt-12 grid auto-rows-fr grid-cols-1 gap-7 ${reviewColsClass}`}>
+            {data.testimonials.items.map((item, idx) => (
+              <FormationReviewCard
+                key={item.id}
+                item={item}
+                verifyHref={facebookHref}
+                revealDelay={idx % 3}
+              />
+            ))}
           </div>
         </div>
       </section>

@@ -11,6 +11,11 @@ interface FormationClientLogosSectionProps {
 export function FormationClientLogosSection({
   logoGrid,
 }: FormationClientLogosSectionProps) {
+  const gridColsClass =
+    logoGrid.slots.length === 3
+      ? "sm:grid-cols-2 lg:grid-cols-3"
+      : "sm:grid-cols-2 lg:grid-cols-4";
+
   return (
     <section aria-labelledby="client-logos-heading" className="bg-card py-20 lg:py-28">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
@@ -21,7 +26,7 @@ export function FormationClientLogosSection({
           intro={logoGrid.note}
         />
 
-        <div className="mt-12 grid auto-rows-fr grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className={`mt-12 grid auto-rows-fr grid-cols-1 gap-6 ${gridColsClass}`}>
           {logoGrid.slots.map((slot, index) =>
             slot.logo ? (
               <div
@@ -35,8 +40,12 @@ export function FormationClientLogosSection({
                     src={slot.logo}
                     alt={slot.logoAlt ?? `${slot.label} logo`}
                     fill
-                    sizes="(min-width: 1024px) 22vw, (min-width: 640px) 44vw, 90vw"
-                    className="object-contain p-1.5"
+                    sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw"
+                    className={
+                      slot.trimEdge
+                        ? "object-contain scale-[1.12] translate-y-[3%]"
+                        : "object-contain p-1.5"
+                    }
                   />
                 </div>
                 <div className="mt-4 border-t border-border-subtle pt-3.5">

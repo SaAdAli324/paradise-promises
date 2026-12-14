@@ -3,9 +3,9 @@ import {
   Clock,
   Mail,
   MapPin,
-  MessageCircle,
   Phone,
 } from "lucide-react";
+import { BrandIcon } from "@/components/ui/brand-icon";
 import { SocialIconLinks } from "@/components/ui/social-icon-links";
 import {
   buildWhatsAppHref,
@@ -60,7 +60,7 @@ export function FormationContactDetails({
 
           {whatsappHref.startsWith("https://") ? (
             <li className="flex items-start gap-3.5">
-              <MessageCircle className="mt-0.5 h-5 w-5 shrink-0 text-gold-text" aria-hidden="true" />
+              <BrandIcon name="whatsapp" className="mt-0.5 h-5 w-5 shrink-0 text-gold-text" />
               <div>
                 <p className="text-xs font-semibold text-primary uppercase tracking-[0.12em]">
                   WhatsApp Direct

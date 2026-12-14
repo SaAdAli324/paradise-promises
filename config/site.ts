@@ -35,8 +35,7 @@ export interface SiteConfig {
   copyrightYear: number;
   logo: StaticImageData;
   logoAlt: string;
-  // TODO: supply canonical production domain and remaining social/address details before launch.
-  canonicalBaseUrl: string | null;
+  canonicalBaseUrl: string;
   commercialRegistrationNumber: string;
   officeHours: string;
   contactEmail: string;
@@ -52,7 +51,7 @@ export const siteConfig: SiteConfig = {
   copyrightYear: 2026,
   logo: paradisePromisesGroupLogo,
   logoAlt: "Paradise Promises Group gold crest logo",
-  canonicalBaseUrl: null,
+  canonicalBaseUrl: "https://paradisepromisesgroup.com",
   commercialRegistrationNumber: "7054627349",
   officeHours: "10:00 AM – 10:00 PM (KSA Time)",
   contactEmail: "info@paradisepromisesgroup.com",
@@ -74,9 +73,6 @@ export const siteConfig: SiteConfig = {
           label: "Paradise Formations on Facebook",
           href: "https://www.facebook.com/ParadiseFortmation",
         },
-        { id: "linkedin", label: "LinkedIn", href: null },
-        { id: "instagram", label: "Instagram", href: null },
-        { id: "x", label: "X", href: null },
       ],
     },
     travel: {

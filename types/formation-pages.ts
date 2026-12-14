@@ -176,6 +176,7 @@ export interface FormationBlogPost {
   publishedLabel: string;
   authorName: string;
   authorRole: string;
+  authorPhoto?: StaticImageData;
   summary: string;
   featured?: boolean;
   sections: readonly { heading: string; paragraphs: readonly string[] }[];
@@ -187,7 +188,7 @@ export interface FormationLegalDocument {
   eyebrow: string;
   title: string;
   summary: string;
-  noticeBanner: string;
+  noticeBanner?: string;
   sections: readonly {
     heading: string;
     paragraphs: readonly string[];

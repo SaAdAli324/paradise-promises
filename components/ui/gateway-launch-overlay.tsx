@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { DepartmentSeal } from "@/components/ui/department-seal";
 import { getDepartmentById } from "@/config/departments";
@@ -12,15 +11,30 @@ import {
 
 type LaunchPhase = "start" | "expanded" | "exiting";
 
-function buildCardClipPath(rect: GatewayLaunchPayload["rect"]): string {
-  const top = Math.max(0, Math.round(rect.top));
-  const left = Math.max(0, Math.round(rect.left));
-  const right = Math.max(0, Math.round(window.innerWidth - (rect.left + rect.width)));
-  const bottom = Math.max(0, Math.round(window.innerHeight - (rect.top + rect.height)));
-  return `inset(${top}px ${right}px ${bottom}px ${left}px round 12px)`;
+interface LaunchVisualState {
+  payload: GatewayLaunchPayload;
+  surfaceTransform: string;
+  contentOffset: { dx: number; dy: number };
 }
 
-/** App-icon-style full-screen card expansion overlay for Gateway department launches. */
+function computeLaunchTransforms(rect: GatewayLaunchPayload["rect"]): {
+  surfaceTransform: string;
+  contentOffset: { dx: number; dy: number };
+} {
+  const vw = Math.max(window.innerWidth, 1);
+  const vh = Math.max(window.innerHeight, 1);
+  const sx = Math.max(rect.width / vw, 0.12).toFixed(4);
+  const sy = Math.max(rect.height / vh, 0.12).toFixed(4);
+  return {
+    surfaceTransform: `translate3d(${Math.round(rect.left)}px, ${Math.round(rect.top)}px, 0) scale(${sx}, ${sy})`,
+    contentOffset: {
+      dx: Math.round(rect.left + rect.width / 2 - vw / 2),
+      dy: Math.round(rect.top + rect.height / 2 - vh / 2),
+    },
+  };
+}
+
+/** Pure GPU transform full-screen card expansion overlay for Gateway department launches. */
 export function GatewayLaunchOverlay() {
   const pathname = usePathname();
   const pathnameRef = useRef(pathname);
@@ -28,10 +42,8 @@ export function GatewayLaunchOverlay() {
     pathnameRef.current = pathname;
   }, [pathname]);
 
-  const [launch, setLaunch] = useState<GatewayLaunchPayload | null>(null);
+  const [active, setActive] = useState<LaunchVisualState | null>(null);
   const [phase, setPhase] = useState<LaunchPhase>("start");
-  const [startClip, setStartClip] = useState("inset(0px 0px 0px 0px round 12px)");
-  const [startOffset, setStartOffset] = useState({ dx: 0, dy: 0 });
 
   useEffect(() => {
     let raf1 = 0;
@@ -51,18 +63,12 @@ export function GatewayLaunchOverlay() {
       if (!payload) return;
 
       clearTimers();
-      setStartClip(buildCardClipPath(payload.rect));
-      setStartOffset({
-        dx: Math.round(payload.rect.left + payload.rect.width / 2 - window.innerWidth / 2),
-        dy: Math.round(payload.rect.top + payload.rect.height / 2 - window.innerHeight / 2),
-      });
-      setLaunch(payload);
+      const { surfaceTransform, contentOffset } = computeLaunchTransforms(payload.rect);
+      setActive({ payload, surfaceTransform, contentOffset });
       setPhase("start");
 
       raf1 = window.requestAnimationFrame(() => {
-        raf2 = window.requestAnimationFrame(() => {
-          setPhase("expanded");
-        });
+        raf2 = window.requestAnimationFrame(() => setPhase("expanded"));
       });
 
       const startedAt = Date.now();
@@ -71,15 +77,15 @@ export function GatewayLaunchOverlay() {
         const routeArrived =
           pathnameRef.current === payload.href ||
           pathnameRef.current.startsWith(`${payload.href}/`);
-        if ((elapsed >= 460 && routeArrived) || elapsed >= 850) {
+        if ((elapsed >= 360 && routeArrived) || elapsed >= 680) {
           setPhase("exiting");
-          unmountTimer = window.setTimeout(() => setLaunch(null), 250);
+          unmountTimer = window.setTimeout(() => setActive(null), 210);
           return;
         }
-        pollTimer = window.setTimeout(checkReady, 50);
+        pollTimer = window.setTimeout(checkReady, 45);
       };
 
-      pollTimer = window.setTimeout(checkReady, 460);
+      pollTimer = window.setTimeout(checkReady, 360);
     };
 
     window.addEventListener(GATEWAY_LAUNCH_EVENT, handleLaunch);
@@ -89,11 +95,11 @@ export function GatewayLaunchOverlay() {
     };
   }, []);
 
-  if (!launch) {
+  if (!active) {
     return null;
   }
 
-  const department = getDepartmentById(launch.departmentId);
+  const department = getDepartmentById(active.payload.departmentId);
   const isStart = phase === "start";
   const isExiting = phase === "exiting";
 
@@ -101,39 +107,34 @@ export function GatewayLaunchOverlay() {
     <div
       aria-hidden="true"
       data-surface="dark"
-      style={{
-        clipPath: isStart ? startClip : "inset(0px 0px 0px 0px round 0px)",
-        transition:
-          "clip-path 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms cubic-bezier(0.22, 1, 0.36, 1), transform 240ms cubic-bezier(0.22, 1, 0.36, 1)",
-      }}
-      className={`fixed inset-0 z-[var(--z-curtain)] flex items-center justify-center overflow-hidden bg-primary-deep ${
-        isExiting
-          ? "pointer-events-none scale-[1.03] opacity-0"
-          : "pointer-events-auto scale-100 opacity-100"
+      className={`fixed inset-0 z-[var(--z-curtain)] flex items-center justify-center overflow-hidden transition-opacity duration-[200ms] ease-[var(--ease-standard)] ${
+        isExiting ? "pointer-events-none opacity-0" : "pointer-events-auto opacity-100"
       }`}
     >
-      <Image
-        src={department.showcaseImage}
-        alt=""
-        fill
-        sizes="100vw"
-        className="object-cover object-center opacity-30"
+      <div
+        style={{
+          transformOrigin: "0 0",
+          transform: isStart ? active.surfaceTransform : "translate3d(0, 0, 0) scale(1, 1)",
+          transition: "transform 320ms cubic-bezier(0.22, 1, 0.36, 1)",
+        }}
+        className="absolute inset-0 border-t-[3px] border-t-gold bg-primary-deep will-change-transform"
       />
-      <div className="pp-panel-scrim absolute inset-0" />
 
       <div
         style={{
           transform: isStart
-            ? `translate3d(${startOffset.dx}px, ${startOffset.dy}px, 0) scale(0.88)`
+            ? `translate3d(${active.contentOffset.dx}px, ${active.contentOffset.dy}px, 0) scale(0.88)`
             : "translate3d(0, 0, 0) scale(1)",
-          transition: "transform 420ms cubic-bezier(0.22, 1, 0.36, 1)",
+          opacity: isStart ? 0.9 : 1,
+          transition:
+            "transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms cubic-bezier(0.22, 1, 0.36, 1)",
         }}
-        className="relative z-10 flex flex-col items-center px-6 text-center"
+        className="relative z-10 flex flex-col items-center px-6 text-center will-change-transform"
       >
-      <DepartmentSeal
+        <DepartmentSeal
           logo={department.logo} alt={department.logoAlt}
           logoFit={department.logoFit} monogram={department.monogram}
-          size="lg" motion="none" preload
+          size="lg" motion="none"
         />
         <p className="mt-5 font-serif text-2xl font-semibold tracking-tight text-on-primary sm:text-4xl">
           {department.name}

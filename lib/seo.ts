@@ -55,7 +55,7 @@ export function buildOrganizationJsonLd() {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: siteConfig.brandName,
-    ...(siteConfig.canonicalBaseUrl ? { url: siteConfig.canonicalBaseUrl } : {}),
+    url: siteConfig.canonicalBaseUrl,
     ...(siteConfig.contactEmailHref ? { email: siteConfig.contactEmail } : {}),
     ...(primaryOffice
       ? {
@@ -73,7 +73,7 @@ export function buildOrganizationJsonLd() {
 }
 
 export function buildBreadcrumbJsonLd(items: readonly BreadcrumbItem[]) {
-  const baseUrl = siteConfig.canonicalBaseUrl ?? "";
+  const baseUrl = siteConfig.canonicalBaseUrl;
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -81,13 +81,13 @@ export function buildBreadcrumbJsonLd(items: readonly BreadcrumbItem[]) {
       "@type": "ListItem",
       position: index + 1,
       name: item.name,
-      ...(baseUrl ? { item: `${baseUrl}${item.path}` } : {}),
+      item: `${baseUrl}${item.path}`,
     })),
   };
 }
 
 export function buildServiceJsonLd(input: ServiceJsonLdInput) {
-  const baseUrl = siteConfig.canonicalBaseUrl ?? "";
+  const baseUrl = siteConfig.canonicalBaseUrl;
   return {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -98,7 +98,7 @@ export function buildServiceJsonLd(input: ServiceJsonLdInput) {
       "@type": "Organization",
       name: siteConfig.brandName,
     },
-    ...(baseUrl ? { url: `${baseUrl}${input.path}` } : {}),
+    url: `${baseUrl}${input.path}`,
   };
 }
 

@@ -1,5 +1,5 @@
-import { Star } from "lucide-react";
-import { getFormationIcon } from "@/lib/formation-icons";
+import { FormationReviewCard } from "@/components/sections/formation/formation-review-card";
+import { getDepartmentContact } from "@/config/site";
 import type { FormationHomeData } from "@/types/formation";
 
 interface FormationTestimonialsSectionProps {
@@ -9,6 +9,12 @@ interface FormationTestimonialsSectionProps {
 export function FormationTestimonialsSection({
   data,
 }: FormationTestimonialsSectionProps) {
+  const facebookHref =
+    getDepartmentContact("formation").socials.find((s) => s.id === "facebook")
+      ?.href ?? null;
+  const gridColsClass =
+    data.items.length === 2 ? "md:grid-cols-2" : "md:grid-cols-2 lg:grid-cols-3";
+
   return (
     <section
       aria-labelledby="testimonials-heading"
@@ -41,74 +47,15 @@ export function FormationTestimonialsSection({
           ) : null}
         </div>
 
-        <div className="mt-14 grid grid-cols-1 gap-10 border-t border-border-strong/60 pt-12 md:grid-cols-3 md:gap-x-0 md:gap-y-12">
-          {data.items.map((item, index) => {
-            const hasVerifiedRating = item.ratingValue > 0;
-            const filledStars = Math.max(0, Math.min(5, item.ratingValue));
-            const ProfileIcon = item.icon ? getFormationIcon(item.icon) : null;
-
-            return (
-              <figure
-                key={item.id}
-                data-reveal="up"
-                data-reveal-delay={String(index % 3)}
-                className={`flex flex-col justify-between text-start ${
-                  index > 0 ? "border-t border-border-strong/50 pt-10" : ""
-                } ${
-                  index >= 3
-                    ? "md:border-t md:border-border-strong/50 md:pt-10"
-                    : "md:border-t-0 md:pt-0"
-                } ${index % 3 !== 0 ? "md:border-s md:ps-10" : ""} ${
-                  index % 3 !== 2 ? "md:pe-10" : ""
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-4">
-                    {hasVerifiedRating ? (
-                      <div
-                        className="flex items-center gap-1 text-gold"
-                        aria-label={item.ratingLabel}
-                      >
-                        {Array.from({ length: 5 }).map((_, idx) => (
-                          <Star
-                            key={idx}
-                            className={`h-3.5 w-3.5 ${
-                              idx < filledStars ? "fill-current" : "opacity-45"
-                            }`}
-                            aria-hidden="true"
-                          />
-                        ))}
-                      </div>
-                    ) : (
-                      <span className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.18em] text-gold-text uppercase">
-                        {ProfileIcon ? (
-                          <ProfileIcon
-                            className="h-4 w-4 shrink-0"
-                            strokeWidth={1.75}
-                            aria-hidden="true"
-                          />
-                        ) : null}
-                        <span>{item.ratingLabel}</span>
-                      </span>
-                    )}
-                  </div>
-
-                  <blockquote className="mt-6 font-serif text-xl leading-[1.55] text-primary">
-                    {`“${item.quote}”`}
-                  </blockquote>
-                </div>
-
-                <figcaption className="mt-8 border-t border-border-strong/50 pt-5">
-                  <p className="text-sm font-semibold text-primary">
-                    {item.clientName}
-                  </p>
-                  <p className="mt-0.5 text-xs text-ink-secondary">
-                    {item.clientRole}
-                  </p>
-                </figcaption>
-              </figure>
-            );
-          })}
+        <div className={`mt-14 grid auto-rows-fr grid-cols-1 gap-7 ${gridColsClass}`}>
+          {data.items.map((item, index) => (
+            <FormationReviewCard
+              key={item.id}
+              item={item}
+              verifyHref={facebookHref}
+              revealDelay={index % 3}
+            />
+          ))}
         </div>
       </div>
     </section>

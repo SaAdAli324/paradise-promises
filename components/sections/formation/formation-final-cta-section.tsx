@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, MessageCircle } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { BrandIcon } from "@/components/ui/brand-icon";
 import { buildWhatsAppHref } from "@/config/site";
 import type { FormationHomeData } from "@/types/formation";
 
@@ -81,7 +82,7 @@ export function FormationFinalCtaSection({
                 rel="noopener noreferrer"
                 className="inline-flex min-h-12 items-center gap-2 border-b border-border-white-soft pb-1 text-xs font-semibold tracking-[0.16em] text-on-primary uppercase transition-colors hover:border-gold-bright hover:text-gold-bright"
               >
-                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <BrandIcon name="whatsapp" className="h-[18px] w-[18px]" />
                 <span>{data.whatsappCtaLabel}</span>
               </a>
             ) : null}

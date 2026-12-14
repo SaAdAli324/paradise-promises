@@ -57,16 +57,18 @@ export function ScrollRevealObserver() {
       el.addEventListener("transitionend", handleTransitionEnd);
       cleanupListeners.add(removeListener);
 
+      const isCompact = window.innerWidth < 768;
       const rawDelay = Number(el.dataset.revealDelay ?? "0");
       const delayStep = Number.isFinite(rawDelay) ? Math.max(0, rawDelay) : 0;
       const timerId = window.setTimeout(() => {
         fallbackTimers.delete(timerId);
         finishReveal();
-      }, 750 + delayStep * 70);
+      }, isCompact ? 520 : 750 + delayStep * 70);
 
       fallbackTimers.add(timerId);
     };
 
+    const isCompactViewport = window.innerWidth < 768;
     const foldLine = window.innerHeight * 0.94;
     const observer = new IntersectionObserver(
       (entries) => {
@@ -80,7 +82,10 @@ export function ScrollRevealObserver() {
           }
         }
       },
-      { rootMargin: "0px 0px -4% 0px", threshold: 0.01 }
+      {
+        rootMargin: isCompactViewport ? "0px 0px 40px 0px" : "0px 0px -4% 0px",
+        threshold: 0.01,
+      }
     );
 
     // Batch all layout reads before DOM writes to prevent forced synchronous reflows.

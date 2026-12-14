@@ -299,6 +299,24 @@
   animation-delay: -7s;
 }
 
+@media (max-width: 1023px) {
+  .pp-hero-slide {
+    animation-name: pp-hero-slide-mobile;
+  }
+}
+
+@keyframes pp-hero-slide-mobile {
+  0%,
+  25%,
+  100% {
+    opacity: 1;
+  }
+  29%,
+  96% {
+    opacity: 0;
+  }
+}
+
 @keyframes pp-hero-slide {
   0% {
     opacity: 1;
@@ -372,6 +390,41 @@
   --pp-reveal-delay: 325ms;
 }
 
+@media (max-width: 767px) {
+  [data-reveal="up"][data-reveal-state="hidden"],
+  [data-reveal="scale"][data-reveal-state="hidden"] {
+    transform: translate3d(0, 14px, 0);
+  }
+
+  [data-reveal][data-reveal-state="revealing"] {
+    --pp-reveal-delay: 0ms !important;
+    will-change: auto;
+    transition:
+      opacity 360ms var(--ease-standard),
+      transform 380ms var(--ease-standard);
+  }
+}
+
+/* Floating WhatsApp wave ripple */
+.pp-whatsapp-wave {
+  animation: pp-whatsapp-wave 2.4s var(--ease-standard) infinite;
+}
+
+.pp-whatsapp-wave-delayed {
+  animation-delay: 1.2s;
+}
+
+@keyframes pp-whatsapp-wave {
+  0% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(*),
   ::view-transition-new(*),
@@ -401,8 +454,10 @@
 
   .pp-seal-sheen::after,
   .pp-seal-halo,
-  .pp-route-rail-bar {
+  .pp-route-rail-bar,
+  .pp-whatsapp-wave {
     opacity: 0 !important;
+    animation: none !important;
   }
 
   .pp-hero-slide {

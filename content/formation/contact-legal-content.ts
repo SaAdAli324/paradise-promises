@@ -58,14 +58,11 @@ export const privacyPolicyData: FormationLegalDocument = {
   title: "Privacy Policy",
   summary:
     "How Paradise Promises collects, uses, safeguards, and handles inquiry information submitted through the Paradise Formations website.",
-  noticeBanner:
-    "Draft structure notice: Final legal wording, data controller registration identifiers, and retention periods should be reviewed and confirmed by legal counsel before production launch (`TODO: Client & legal counsel sign-off`).",
   sections: [
     {
       heading: "1. What data we collect",
       paragraphs: [
         "When you submit an inquiry form or initiate contact with Paradise Formations, we collect only the details you voluntarily provide—typically your name, phone/WhatsApp number, email address, selected service interest, message details, and the page URL from which your inquiry was submitted.",
-        "We also store minimal browser-side display preferences (such as selected preview typography or theme option in local storage where applicable).",
       ],
     },
     {
@@ -107,8 +104,6 @@ export const termsOfUseData: FormationLegalDocument = {
   title: "Terms of Use",
   summary:
     "Conditions governing access to informational guides, structural outlines, and corporate inquiry tools on Paradise Formations.",
-  noticeBanner:
-    "Draft structure notice: Have legal counsel confirm governing law clauses, Saudi commercial registration disclosures, and entity liability language prior to launch (`TODO: Legal counsel sign-off`).",
   sections: [
     {
       heading: "1. Acceptance and website use",

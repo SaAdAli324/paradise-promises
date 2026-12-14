@@ -36,12 +36,14 @@ export function FormationLegalTemplate({ doc }: FormationLegalTemplateProps) {
       </header>
 
       <div className="mx-auto max-w-[1040px] px-5 py-16 text-start sm:px-8 lg:py-24">
-        <aside className="flex items-start gap-3 rounded-[var(--radius-sm)] border border-border-gold-soft bg-status-dev-bg p-5 text-xs leading-relaxed text-status-dev-text">
-          <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-          <p>{doc.noticeBanner}</p>
-        </aside>
+        {doc.noticeBanner ? (
+          <aside className="mb-10 flex items-start gap-3 rounded-[var(--radius-sm)] border border-border-gold-soft bg-status-dev-bg p-5 text-xs leading-relaxed text-status-dev-text">
+            <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+            <p>{doc.noticeBanner}</p>
+          </aside>
+        ) : null}
 
-        <div className="mt-10 space-y-10 divide-y divide-border-subtle">
+        <div className="space-y-10 divide-y divide-border-subtle">
           {doc.sections.map((section) => (
             <section key={section.heading} className="pt-8 first:pt-0">
               <h2 className="font-serif text-2xl font-semibold text-primary">

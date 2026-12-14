@@ -221,7 +221,7 @@ export const sectorLicensesData: readonly FormationLicenseDetail[] = [
       "Facility management, commercial property operations, and approved REGA-regulated services.",
     ],
     requirements: [
-      "Compliance with MISA Real Estate Development thresholds (TODO: confirm current statutory minimum project value and city eligibility with client).",
+      "Compliance with MISA Real Estate Development statutory thresholds for project value and eligible cities, confirmed against your project brief prior to filing.",
       "Strict adherence to Non-Saudi Real Estate Ownership laws (including special restrictions inside Makkah and Madinah).",
       "REGA operational licensing for regulated brokerage (Ejar), off-plan sales (Wafi), or property management.",
     ],

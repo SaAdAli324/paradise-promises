@@ -1,4 +1,7 @@
 import heroRiyadhKingFahdRoad from "@/public/images/formation/hero-riyadh-king-fahd-road.jpg";
+import anabiyaMemonPhoto from "@/public/images/Team/Anabiya memon - operational & advisory manager.jpeg";
+import munazzaMehmoodPhoto from "@/public/images/Team/munazza mehmood- corporate business manager.jpeg";
+import salmanIqbalMemonPhoto from "@/public/images/Team/Salman iqbal memon -ceo.jpeg";
 import type {
   FormationBlogPost,
   FormationPageHeroData,
@@ -20,9 +23,10 @@ const blogPosts: readonly FormationBlogPost[] = [
     title: "Understanding the MISA Investment License before you file",
     category: "Licensing",
     readingTime: "5 min read",
-    publishedLabel: "Reference Guide · Date TBA",
-    authorName: "Paradise Formations Editorial Desk",
-    authorRole: "Corporate Advisory Team · TODO: Assign named advisor",
+    publishedLabel: "Reference Guide",
+    authorName: "Salman Iqbal Memon",
+    authorRole: "Chief Executive Officer (CEO) · Paradise Formations",
+    authorPhoto: salmanIqbalMemonPhoto,
     summary:
       "How the Ministry of Investment (MISA) dual-step licensing model works, how the Excluded Activities List affects eligibility, and why ISIC4 mapping comes first.",
     featured: true,
@@ -58,9 +62,10 @@ const blogPosts: readonly FormationBlogPost[] = [
     title: "Saudi Subsidiary LLC vs. Foreign Branch: Choosing an entity structure",
     category: "Company Setup",
     readingTime: "5 min read",
-    publishedLabel: "Reference Guide · Date TBA",
-    authorName: "Paradise Formations Editorial Desk",
-    authorRole: "Corporate Advisory Team · TODO: Assign named advisor",
+    publishedLabel: "Reference Guide",
+    authorName: "Munazza Mehmood",
+    authorRole: "Corporate Business Manager · Paradise Formations",
+    authorPhoto: munazzaMehmoodPhoto,
     summary:
       "Comparing liability protection, business scope, tax treatment, and tender positioning between a Limited Liability Company (LLC) and a foreign branch.",
     sections: [
@@ -95,9 +100,10 @@ const blogPosts: readonly FormationBlogPost[] = [
     title: "Preparing home-country documents and attestations for Saudi filing",
     category: "Documents",
     readingTime: "4 min read",
-    publishedLabel: "Reference Guide · Date TBA",
-    authorName: "Paradise Formations Editorial Desk",
-    authorRole: "Corporate Advisory Team · TODO: Assign named advisor",
+    publishedLabel: "Reference Guide",
+    authorName: "Anabiya Memon",
+    authorRole: "Operational & Advisory Manager · Paradise Formations",
+    authorPhoto: anabiyaMemonPhoto,
     summary:
       "How Pakistani and international founders prepare parent-company certificates, audited financial statements, resolutions, and Embassy/Apostille attestations cleanly.",
     sections: [
@@ -130,9 +136,10 @@ const blogPosts: readonly FormationBlogPost[] = [
     title: "Post-CR checklist: ZATCA, Qiwa, GOSI, Mudad, and bank readiness",
     category: "Compliance",
     readingTime: "5 min read",
-    publishedLabel: "Reference Guide · Date TBA",
-    authorName: "Paradise Formations Editorial Desk",
-    authorRole: "Corporate Advisory Team · TODO: Assign named advisor",
+    publishedLabel: "Reference Guide",
+    authorName: "Anabiya Memon",
+    authorRole: "Operational & Advisory Manager · Paradise Formations",
+    authorPhoto: anabiyaMemonPhoto,
     summary:
       "Commercial Registration is day one—here is the exact portal and banking sequence every foreign-owned Saudi entity completes before full operations.",
     sections: [
