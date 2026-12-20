@@ -62,7 +62,17 @@ export async function POST(request: Request) {
   }
 
   try {
-    await dispatchLeadNotifications(validation.data);
+    const outcome = await dispatchLeadNotifications(validation.data);
+    if (!outcome.deliveredEmail && !outcome.deliveredSheet) {
+      return NextResponse.json(
+        {
+          ok: false,
+          message:
+            "Email delivery is not configured on the server yet. Please contact us directly on WhatsApp or phone.",
+        },
+        { status: 503 }
+      );
+    }
   } catch {
     return NextResponse.json(
       {

@@ -1,3 +1,5 @@
+import { z } from "zod";
+
 export interface ContactFormPayload {
   name: string;
   phone: string;
@@ -30,66 +32,78 @@ export interface ContactValidationResult {
   errors: ContactFieldErrors;
 }
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_DIGIT_PATTERN = /\d/g;
 
-function normalizeText(value: unknown, maxLength: number): string {
-  if (typeof value !== "string") {
-    return "";
-  }
-  return value.trim().slice(0, maxLength);
-}
+const contactPayloadSchema = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(2, "Please enter your full name (at least 2 characters).")
+    .max(120, "Name must be 120 characters or fewer."),
+  phone: z
+    .string()
+    .trim()
+    .max(40, "Phone number must be 40 characters or fewer.")
+    .refine(
+      (value) => (value.match(PHONE_DIGIT_PATTERN)?.length ?? 0) >= 7,
+      "Please provide a valid phone or WhatsApp number."
+    ),
+  email: z
+    .string()
+    .trim()
+    .max(160, "Email address must be 160 characters or fewer.")
+    .email("Please enter a valid email address."),
+  service: z
+    .string()
+    .trim()
+    .min(2, "Please select the service or license of interest.")
+    .max(160, "Service selection must be 160 characters or fewer."),
+  message: z
+    .string()
+    .trim()
+    .min(
+      10,
+      "Please share a brief overview of your business inquiry (at least 10 characters)."
+    )
+    .max(2500, "Message must be 2,500 characters or fewer."),
+  sourcePage: z
+    .string()
+    .trim()
+    .max(250)
+    .optional()
+    .transform((value) => (value && value.length > 0 ? value : "/formation/contact")),
+});
 
-/**
- * Shared client/server validation for Formation inquiry payloads.
- * TODO: Replace manual field checks with a zod schema once owner approves installing zod.
- */
+/** Shared client/server Zod validation for Formation inquiry payloads. */
 export function validateContactPayload(
   rawInput: unknown
 ): ContactValidationResult {
   const input =
-    typeof rawInput === "object" && rawInput !== null
-      ? (rawInput as Record<string, unknown>)
-      : {};
+    typeof rawInput === "object" && rawInput !== null ? rawInput : {};
+  const parsed = contactPayloadSchema.safeParse(input);
 
-  const name = normalizeText(input.name, 120);
-  const phone = normalizeText(input.phone, 40);
-  const email = normalizeText(input.email, 160);
-  const service = normalizeText(input.service, 160);
-  const message = normalizeText(input.message, 2500);
-  const sourcePage = normalizeText(input.sourcePage, 250) || "/formation/contact";
-
-  const errors: ContactFieldErrors = {};
-
-  if (name.length < 2) {
-    errors.name = "Please enter your full name (at least 2 characters).";
-  }
-
-  const digitCount = phone.match(PHONE_DIGIT_PATTERN)?.length ?? 0;
-  if (digitCount < 7) {
-    errors.phone = "Please provide a valid phone or WhatsApp number.";
-  }
-
-  if (!EMAIL_PATTERN.test(email)) {
-    errors.email = "Please enter a valid email address.";
-  }
-
-  if (service.length < 2) {
-    errors.service = "Please select the service or license of interest.";
-  }
-
-  if (message.length < 10) {
-    errors.message =
-      "Please share a brief overview of your business inquiry (at least 10 characters).";
-  }
-
-  if (Object.keys(errors).length > 0) {
+  if (!parsed.success) {
+    const errors: ContactFieldErrors = {};
+    for (const issue of parsed.error.issues) {
+      const field = issue.path[0];
+      if (
+        field === "name" ||
+        field === "phone" ||
+        field === "email" ||
+        field === "service" ||
+        field === "message"
+      ) {
+        if (!errors[field]) {
+          errors[field] = issue.message;
+        }
+      }
+    }
     return { valid: false, errors };
   }
 
   return {
     valid: true,
-    data: { name, phone, email, service, message, sourcePage },
-    errors,
+    data: parsed.data,
+    errors: {},
   };
 }

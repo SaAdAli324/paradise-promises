@@ -1,3 +1,5 @@
+import nodemailer from "nodemailer";
+import { siteConfig } from "@/config/site";
 import { escapeHtml, neutralizeSpreadsheetCell } from "@/lib/sanitize";
 
 export interface ValidatedLeadData {
@@ -12,6 +14,25 @@ export interface ValidatedLeadData {
 export interface LeadDispatchOutcome {
   deliveredEmail: boolean;
   deliveredSheet: boolean;
+}
+
+function stripHeaderBreaks(value: string): string {
+  return value.replace(/[\r\n]+/g, " ").trim();
+}
+
+function buildPlainTextBody(lead: ValidatedLeadData): string {
+  return [
+    "New Paradise Formations Inquiry",
+    "",
+    `Name: ${lead.name}`,
+    `Phone / WhatsApp: ${lead.phone}`,
+    `Email: ${lead.email}`,
+    `Service of Interest: ${lead.service}`,
+    `Source Page: ${lead.sourcePage}`,
+    "",
+    "Message:",
+    lead.message,
+  ].join("\n");
 }
 
 function buildHtmlNotificationBody(lead: ValidatedLeadData): string {
@@ -54,31 +75,46 @@ async function sendGoogleSheetWebhook(lead: ValidatedLeadData): Promise<boolean>
 }
 
 async function sendEmailNotification(lead: ValidatedLeadData): Promise<boolean> {
-  const emailWebhookUrl = process.env.LEAD_EMAIL_WEBHOOK_URL;
-  if (!emailWebhookUrl || !emailWebhookUrl.startsWith("https://")) {
-    // TODO: Wire production mail webhook / SMTP credentials via .env.local once owner supplies target inbox.
+  const host = process.env.SMTP_HOST?.trim();
+  const user = process.env.SMTP_USER?.trim();
+  const pass = process.env.SMTP_PASS;
+
+  if (!host || !user || !pass) {
     return false;
   }
 
-  const response = await fetch(emailWebhookUrl, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      subject: `New Formation Inquiry: ${lead.service} — ${lead.name}`,
-      replyTo: lead.email,
-      html: buildHtmlNotificationBody(lead),
-      sourcePage: lead.sourcePage,
-    }),
+  const parsedPort = Number(process.env.SMTP_PORT ?? "465");
+  const port = Number.isFinite(parsedPort) && parsedPort > 0 ? parsedPort : 465;
+  const secure =
+    process.env.SMTP_SECURE !== undefined
+      ? process.env.SMTP_SECURE === "true"
+      : port === 465;
+  const recipient = process.env.LEAD_TO_EMAIL?.trim() || siteConfig.contactEmail;
+
+  const transporter = nodemailer.createTransport({
+    host,
+    port,
+    secure,
+    auth: { user, pass },
   });
 
-  if (!response.ok) {
-    throw new Error(`Email webhook failed with status ${response.status}`);
-  }
+  const subject = stripHeaderBreaks(
+    `New Formation Inquiry: ${lead.service} — ${lead.name}`
+  );
+
+  await transporter.sendMail({
+    from: `"${siteConfig.brandName} Website" <${user}>`,
+    to: recipient,
+    replyTo: stripHeaderBreaks(lead.email),
+    subject,
+    text: buildPlainTextBody(lead),
+    html: buildHtmlNotificationBody(lead),
+  });
 
   return true;
 }
 
-/** Dispatches sanitized inquiry notifications to configured team email and Google Sheet webhooks. */
+/** Dispatches sanitized inquiry notifications via Hostinger SMTP and optional Google Sheet webhook. */
 export async function dispatchLeadNotifications(
   lead: ValidatedLeadData
 ): Promise<LeadDispatchOutcome> {
