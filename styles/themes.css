@@ -1,4 +1,4 @@
-/* Vertical theme hooks (scoped per business layout for future overrides) */
+/* Vertical theme hooks (scoped per business layout) */
 [data-vertical="gateway"],
 [data-vertical="formation"],
 [data-vertical="travel"],

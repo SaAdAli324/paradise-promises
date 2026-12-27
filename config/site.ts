@@ -94,10 +94,11 @@ export const siteConfig: SiteConfig = {
       ],
       whatsappDigits: "966572797428",
       socials: [
-        { id: "facebook", label: "Facebook", href: null },
-        { id: "linkedin", label: "LinkedIn", href: null },
-        { id: "instagram", label: "Instagram", href: null },
-        { id: "x", label: "X", href: null },
+        {
+          id: "facebook",
+          label: "Paradise Promises Travels and Tours on Facebook",
+          href: "https://www.facebook.com/profile.php?id=61561360292377",
+        },
       ],
     },
     third: {

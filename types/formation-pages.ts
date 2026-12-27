@@ -6,10 +6,9 @@ import type {
   NumberedPoint,
 } from "@/types/formation";
 
-export interface BreadcrumbLinkItem {
-  label: string;
-  href?: string;
-}
+import type { BreadcrumbLinkItem } from "@/types/common";
+
+export type { BreadcrumbLinkItem };
 
 export interface PageHeroMetaPill {
   label: string;

@@ -27,8 +27,8 @@ export const departmentsConfig: readonly DepartmentConfig[] = [
     name: "Paradise Promises Travels and Tours",
     shortName: "Travels & Tours",
     href: "/travel",
-    status: "under-development",
-    statusLabel: "Under Development",
+    status: "active",
+    statusLabel: "Active Portal",
     logo: shirkaLogo,
     logoAlt:
       "Paradise Promises Travels and Tours circular gold crest with aircraft",

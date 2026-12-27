@@ -12,14 +12,14 @@ const gatewayDescriptions = {
   formation:
     "Saudi company setup, licensing, and corporate structuring for Pakistani and international business owners.",
   travel:
-    "Travel and tour services division under Paradise Promises. Dedicated portal currently in development.",
+    "Private Umrah transfers, airport pickups, Makkah–Madinah inter-city travel, Haramain rail pickups, and curated Ziyarat across Saudi Arabia.",
   third:
     "Shirka Daman Almaladh corporate division. Dedicated portal currently in development.",
 } as const;
 
 const gatewayCtas = {
   formation: "Enter Paradise Formations",
-  travel: "View Portal Status",
+  travel: "Enter Travels & Tours",
   third: "View Portal Status",
 } as const;
 
@@ -29,7 +29,7 @@ export function getGatewayContent(): GatewayContent {
     headingLead: "One Corporate Group.",
     headingAccent: "Three Dedicated Divisions.",
     summary:
-      "Select a division to open its dedicated portal. Paradise Formations is active first.",
+      "Select a division to open its dedicated portal. Paradise Formations and Travels & Tours are active.",
     cards: departmentsConfig.map((department) => ({
       department,
       categoryLabel: gatewayCategories[department.id],

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-import type { BreadcrumbLinkItem } from "@/types/formation-pages";
+import type { BreadcrumbLinkItem } from "@/types/common";
 
 interface BreadcrumbsProps {
   items: readonly BreadcrumbLinkItem[];

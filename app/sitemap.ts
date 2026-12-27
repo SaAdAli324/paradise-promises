@@ -4,6 +4,11 @@ import { siteConfig } from "@/config/site";
 import { getAllBlogSlugs } from "@/content/formation/blog-data";
 import { getAllFormationLicenseSlugs } from "@/content/formation/licenses-data";
 import { getAllFormationServiceSlugs } from "@/content/formation/services-data";
+import { getAllTravelAboutSlugs } from "@/content/travel/about-data";
+import { getAllTravelVehicleSlugs } from "@/content/travel/fleet-data";
+import { getAllTravelGuideSlugs } from "@/content/travel/guide-data";
+import { getAllTravelServiceSlugs } from "@/content/travel/services-data";
+import { getAllTravelZiyaratSlugs } from "@/content/travel/ziyarat-data";
 
 const FORMATION_STATIC_PATHS = [
   "/formation/about",
@@ -19,9 +24,26 @@ const FORMATION_STATIC_PATHS = [
   "/formation/terms-of-use",
 ] as const;
 
+const TRAVEL_STATIC_PATHS = [
+  "/travel/services",
+  "/travel/routes",
+  "/travel/round-trips",
+  "/travel/cities",
+  "/travel/fleet",
+  "/travel/ziyarat",
+  "/travel/about",
+  "/travel/partners",
+  "/travel/partners/terms",
+  "/travel/reviews",
+  "/travel/faq",
+  "/travel/privacy-policy",
+  "/travel/refund-policy",
+  "/travel/contact",
+] as const;
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.canonicalBaseUrl;
-  const lastModified = new Date("2026-12-14");
+  const lastModified = new Date("2026-12-26");
 
   return [
     { url: baseUrl, lastModified, changeFrequency: "weekly", priority: 1 },
@@ -51,6 +73,42 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...getAllBlogSlugs().map((slug) => ({
       url: `${baseUrl}/formation/blog/${slug}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+    ...TRAVEL_STATIC_PATHS.map((path) => ({
+      url: `${baseUrl}${path}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.75,
+    })),
+    ...getAllTravelServiceSlugs().map((slug) => ({
+      url: `${baseUrl}/travel/services/${slug}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
+    })),
+    ...getAllTravelVehicleSlugs().map((slug) => ({
+      url: `${baseUrl}/travel/fleet/${slug}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+    ...getAllTravelZiyaratSlugs().map((slug) => ({
+      url: `${baseUrl}/travel/ziyarat/${slug}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+    ...getAllTravelGuideSlugs().map((slug) => ({
+      url: `${baseUrl}/travel/guide/${slug}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+    ...getAllTravelAboutSlugs().map((slug) => ({
+      url: `${baseUrl}/travel/about/${slug}`,
       lastModified,
       changeFrequency: "monthly" as const,
       priority: 0.7,
